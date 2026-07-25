@@ -2,221 +2,236 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { 
-  GraduationCap, BookOpen, MapPin, Award, 
-  CheckCircle, Landmark, Heart, Quote
-} from 'lucide-react';
+import { BookOpen, GraduationCap, Sparkles, Heart, Compass, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 const EDUCATION_PROGRAMS = [
   {
-    name: 'TRC Primary Education Initiative',
-    sub: 'Foundational Knowledge & Values',
-    desc: 'Bringing quality learning, character development, and biblical values to children in underserved communities. Students receive tuition support, uniforms, books, and nutrition.',
+    title: 'Zero Child Dropout Initiative',
+    badge: 'Scholarships & Support',
+    description: 'Providing scholarships, sponsorships, and educational support to talented children from vulnerable families, ensuring access to quality education.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259941/BestKidsGoshen_qxbl8a.jpg',
-    stats: { primary: 'Primary Level', focus: 'Literacy & Faith' }
+    highlights: ['Tuition Sponsorship', 'School Supplies & Books', 'Family Support', 'Academic Guidance']
   },
   {
-    name: 'Youth Mentorship & STEM Preparation',
-    sub: 'Leadership & Digital Literacy',
-    desc: 'Preparing young minds through computer skills, mathematics, problem-solving, and leadership mentorship to equip them for secondary and higher academic success.',
+    title: 'Goshen English Pathway',
+    badge: 'Language & Communication',
+    description: 'Equipping students with practical English communication skills, enabling them to access global opportunities and confidently engage with the wider world.',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/KidsinclassStuding_ho9xap.jpg',
+    highlights: ['Conversational Practice', 'Public Speaking Skills', 'Global Opportunities', 'Reading & Writing']
+  },
+  {
+    title: 'High School Outreaches',
+    badge: 'Mentorship & Values',
+    description: 'School-based programs inspiring students through biblical values, servant leadership, life skills, purity, career guidance, and positive decision-making.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.36.49_1_hfkjdl.jpg',
-    stats: { primary: 'Secondary Level', focus: 'STEM & Character' }
-  },
-  {
-    name: 'TRC Zero Dropout Fund',
-    sub: 'Academic Support',
-    desc: 'Targeted support ensuring no student abandons education due to household poverty. We provide complete school supplies, tuition assistance, and family counseling.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.34.35_wvrgrz.jpg',
-    stats: { primary: 'Community Level', focus: 'Material Grants' }
-  }
-];
-
-const PATHWAY_STEPS = [
-  {
-    step: '01',
-    label: 'Enrollment & Care',
-    desc: 'Children from vulnerable households receive complete tuition support, learning supplies, and a warm learning environment.'
-  },
-  {
-    step: '02',
-    label: 'Academic Growth',
-    desc: 'Mastering core subjects, literacy, and digital skills through quality teaching and interactive learning tools.'
-  },
-  {
-    step: '03',
-    label: 'Character Leadership',
-    desc: 'Undergoing moral and scriptural mentorship to develop personal integrity, self-respect, and community dedication.'
-  },
-  {
-    step: '04',
-    label: 'Generational Impact',
-    desc: 'Graduating as skilled, principled leaders who uplift their families and contribute meaningfully to society.'
+    highlights: ['Servant Leadership', 'Career Counseling', 'Purity & Life Skills', 'Biblical Foundations']
   }
 ];
 
 export default function EducationPage() {
   return (
-    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-24 text-[#1E293B]">
+    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-20 text-left font-sans">
       
-      {/* Education Hero */}
-      <div className="relative h-[60vh] pt-20 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
+      {/* Hero Header */}
+      <div className="relative h-[65vh] pt-24 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
         <Image
           src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259941/BestKidsGoshen_qxbl8a.jpg"
-          alt="The Return Celebration Education Department"
+          alt="Education Department Classroom Learning"
           fill
           priority
           className="object-cover object-center opacity-40"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF9F6] via-[#0E3975]/80 to-[#0E3975]/40 z-0" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 text-center space-y-6">
-          <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest block font-bold bg-white/10 px-4 py-1 rounded-full w-fit mx-auto border border-white/15">
-            TRC Department
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-white">Education Department</h1>
-          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/90 max-w-2xl mx-auto mt-4 leading-relaxed font-sans">
-            Empowering minds through knowledge, character mentorship, digital skills, and biblical values.
-          </p>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0E3975] via-[#0E3975]/60 to-transparent z-0" />
+        
+        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-6">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full border border-white/20 text-[#EAF2FC] text-xs font-mono font-bold uppercase tracking-widest"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-[#EAF2FC]" />
+            <span>Genesis 2:16–17</span>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-white leading-tight"
+          >
+            Education Department
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-base sm:text-xl font-light text-[#EAF2FC]/90 max-w-2xl mx-auto leading-relaxed"
+          >
+            Equipping individuals with knowledge, character, and practical skills that prepare them for lifelong success while honouring God.
+          </motion.p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 text-left">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
         
-        {/* Philosophy */}
-        <section className="bg-white rounded-[32px] p-8 sm:p-12 border border-neutral-200/80 shadow-sm space-y-8">
+        {/* Intro Section */}
+        <section className="bg-white rounded-[32px] p-8 sm:p-14 border border-neutral-200/80 shadow-sm space-y-8">
           <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-3 py-1 rounded-full w-fit border border-[#0E3975]/15">
-                Our Foundation
+            <div className="lg:col-span-7 space-y-6">
+              <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-3.5 py-1 rounded-full w-fit border border-[#0E3975]/15">
+                Department Overview
               </span>
-              <h2 className="text-3xl font-display font-bold text-[#0E3975]">Education Philosophy</h2>
-              <p className="text-[#475569] text-xs sm:text-sm leading-relaxed font-light">
-                At The Return Celebration, we believe education is one of the most effective tools for raising a generation that knows God and walks in divine purpose.
+              <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] leading-tight">
+                Building A Generation Through Education
+              </h2>
+              <p className="text-[#475569] text-sm sm:text-base leading-relaxed font-light font-sans">
+                The Education Department exists to provide opportunities that develop knowledge, character, confidence, and practical skills. Through education support and mentorship, we help individuals discover their God-given potential.
               </p>
-              <p className="text-[#475569] text-xs sm:text-sm leading-relaxed font-light">
-                By providing student sponsorship, quality learning materials, and character mentorship, we enable young people to excel academically and grow into responsible, faith-filled leaders.
-              </p>
+              <div className="p-4 bg-[#EAF2FC]/60 border border-[#0E3975]/15 rounded-2xl flex items-center gap-3">
+                <Compass className="w-5 h-5 text-[#0E3975] shrink-0" />
+                <p className="text-xs sm:text-sm font-semibold text-[#0E3975] font-display">
+                  &ldquo;And the Lord God commanded the man, saying, Of every tree of the garden thou mayest freely eat...&rdquo; — Genesis 2:16–17
+                </p>
+              </div>
             </div>
-            <div className="lg:col-span-6 relative aspect-video rounded-2xl overflow-hidden shadow-lg border border-neutral-200">
+
+            <div className="lg:col-span-5 relative aspect-square sm:aspect-video lg:aspect-square rounded-3xl overflow-hidden shadow-md border border-neutral-200 bg-[#0E3975]">
               <Image
                 src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/KidsinclassStuding_ho9xap.jpg"
-                alt="Students studying in classroom"
+                alt="Children learning in classroom"
                 fill
                 className="object-cover"
                 referrerPolicy="no-referrer"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E3975]/60 via-transparent to-transparent" />
             </div>
           </div>
         </section>
 
         {/* Programs */}
-        <section className="space-y-12">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block mb-2 bg-[#EAF2FC] px-3 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-              Initiatives
+        <section className="space-y-16">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
+              Core Initiatives
             </span>
-            <h2 className="text-3xl font-display font-bold text-[#0E3975]">Department Programs</h2>
-            <p className="text-xs sm:text-sm text-[#64748B] mt-3 font-light leading-relaxed">
-              Cultivating intellectual and moral excellence through structured academic support.
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
+              Education Programs
+            </h2>
+            <p className="text-xs sm:text-sm text-[#64748B] font-light leading-relaxed">
+              Empowering students from early learning through secondary mentorship and communication pathways.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {EDUCATION_PROGRAMS.map((prog, idx) => (
-              <motion.div
-                key={prog.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-white rounded-[32px] overflow-hidden border border-neutral-200/80 hover:border-[#0E3975]/30 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
-              >
-                {/* Image */}
-                <div className="relative aspect-[4/3] bg-[#0E3975]">
-                  <Image
-                    src={prog.image}
-                    alt={prog.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 30vw"
-                    className="object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                  <div className="absolute top-4 left-4 bg-[#0E3975]/90 backdrop-blur-md text-white text-[10px] font-mono px-3 py-1.5 rounded-lg border border-white/20 flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-[#EAF2FC]" />
-                    <span>{prog.stats.primary}</span>
-                  </div>
-                </div>
+          <div className="space-y-16">
+            {EDUCATION_PROGRAMS.map((prog, idx) => {
+              const isEven = idx % 2 === 0;
 
-                {/* Content */}
-                <div className="p-6 sm:p-8 flex-grow flex flex-col justify-between space-y-6">
-                  <div className="space-y-3">
-                    <span className="text-[10px] font-mono tracking-wider text-[#0E3975] uppercase font-bold block">
-                      {prog.sub}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-display font-bold text-[#0E3975] leading-tight">
-                      {prog.name}
+              return (
+                <motion.div
+                  key={prog.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6 }}
+                  className={`bg-white rounded-[32px] overflow-hidden border border-neutral-200/80 shadow-sm p-6 sm:p-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
+                    !isEven ? 'lg:flex-row-reverse' : ''
+                  }`}
+                >
+                  <div className={`lg:col-span-6 relative aspect-video sm:aspect-[4/3] rounded-2xl overflow-hidden bg-[#0E3975] shadow-md ${!isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <Image
+                      src={prog.image}
+                      alt={prog.title}
+                      fill
+                      className="object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-neutral-200 text-[#0E3975] text-xs font-mono font-bold flex items-center gap-1.5 shadow-sm">
+                      <GraduationCap className="w-4 h-4 text-[#0E3975]" />
+                      <span>{prog.badge}</span>
+                    </div>
+                  </div>
+
+                  <div className={`lg:col-span-6 space-y-6 text-left ${!isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl w-fit border border-[#0E3975]/15">
+                      <BookOpen className="w-6 h-6" />
+                    </div>
+
+                    <h3 className="text-2xl sm:text-3xl font-display font-bold text-[#0E3975]">
+                      {prog.title}
                     </h3>
-                    <p className="text-[#475569] text-xs sm:text-sm font-light leading-relaxed">
-                      {prog.desc}
+
+                    <p className="text-[#475569] text-sm sm:text-base font-light leading-relaxed font-sans">
+                      {prog.description}
                     </p>
-                  </div>
 
-                  <div className="pt-4 border-t border-neutral-100 flex items-center gap-2 text-xs font-mono font-medium text-[#0E3975]">
-                    <span className="px-2.5 py-1 rounded-full bg-[#EAF2FC] text-[#0E3975] border border-[#0E3975]/15 text-[10px] font-bold">
-                      Focus: {prog.stats.focus}
-                    </span>
+                    <div className="pt-2 grid grid-cols-2 gap-2.5">
+                      {prog.highlights.map((item) => (
+                        <div key={item} className="flex items-center gap-2 text-xs font-semibold text-[#0E3975] bg-[#FAF9F6] p-2.5 rounded-xl border border-neutral-200/70">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0E3975] shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </section>
 
-        {/* Success Journey */}
-        <section className="space-y-12">
-          <div className="text-center max-w-2xl mx-auto">
-            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block mb-2 bg-[#EAF2FC] px-3 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-              The Journey
-            </span>
-            <h2 className="text-3xl font-display font-bold text-[#0E3975]">Student Growth Journey</h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PATHWAY_STEPS.map((step) => (
-              <div key={step.step} className="bg-white border border-neutral-200/80 rounded-3xl p-6 shadow-sm hover:border-[#0E3975]/25 transition-all">
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-3xl font-display font-bold text-[#0E3975]">{step.step}</span>
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#0E3975]" />
-                </div>
-                <h4 className="font-display font-bold text-[#0E3975] text-base mb-2">{step.label}</h4>
-                <p className="text-[#64748B] text-xs leading-relaxed font-light font-sans">{step.desc}</p>
-              </div>
-            ))}
-          </div>
+        {/* Education Impact Section */}
+        <section className="bg-[#EAF2FC] rounded-[32px] p-8 sm:p-12 border border-[#0E3975]/15 text-center space-y-4">
+          <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-white px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
+            Generational Transformation
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
+            Education Impact
+          </h2>
+          <p className="text-[#475569] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
+            Through education, TRC helps create a generation equipped with knowledge, faith and responsibility.
+          </p>
         </section>
 
-        {/* CTA */}
-        <section className="bg-[#0E3975] text-white rounded-[32px] p-8 sm:p-12 text-center shadow-2xl max-w-4xl mx-auto space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#EAF2FC]/10 rounded-full blur-[100px] pointer-events-none" />
-          <div className="relative z-10 space-y-4">
-            <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block">Support A Student</span>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-white">Empower A Child&apos;s Future</h2>
-            <p className="text-[#EAF2FC]/90 text-xs sm:text-sm leading-relaxed max-w-2xl mx-auto font-sans font-light">
-              Your partnership enables TRC to sponsor student tuition, supply learning materials, and mentor the next generation.
-            </p>
+        {/* Ending CTA */}
+        <section className="bg-[#0E3975] text-white border border-[#0E3975] rounded-[32px] p-8 sm:p-14 text-center shadow-xl max-w-5xl mx-auto space-y-6 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] pointer-events-none" />
+          
+          <div className="p-3 bg-white/10 border border-white/20 rounded-full w-fit mx-auto text-white">
+            <Heart className="w-6 h-6 fill-white text-white" />
+          </div>
 
-            <div className="pt-4 flex justify-center">
-              <button 
-                onClick={() => {
-                  const cBtn = document.querySelector('[id="partner-btn"]');
-                  if (cBtn) (cBtn as HTMLElement).click();
-                }} 
-                className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-white text-[#0E3975] font-bold px-8 py-4 rounded-full text-sm shadow-md transition-all hover:scale-[1.03] cursor-pointer"
-              >
-                <Heart className="w-4 h-4 fill-[#0E3975]" />
-                <span>Partner With TRC</span>
-              </button>
-            </div>
+          <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block bg-white/10 px-4 py-1 rounded-full w-fit mx-auto border border-white/15">
+            Support Student Education
+          </span>
+
+          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
+            Empower A Child&apos;s Future Today
+          </h2>
+
+          <p className="text-[#EAF2FC]/90 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
+            Your partnership enables TRC to sponsor student tuition, supply learning materials, and mentor the next generation.
+          </p>
+
+          <div className="pt-4 flex justify-center">
+            <a 
+              href="#contact-form"
+              onClick={() => {
+                const el = document.getElementById('contact-form');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  window.location.hash = 'contact';
+                }
+              }} 
+              className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-white text-[#0E3975] font-bold px-8 py-4 rounded-full text-sm shadow-xl transition-all hover:scale-[1.02] cursor-pointer group"
+            >
+              <Heart className="w-4 h-4 fill-[#0E3975] text-[#0E3975]" />
+              <span>Partner With Education</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
           </div>
         </section>
 
