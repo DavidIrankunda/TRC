@@ -3,8 +3,8 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Mail, Phone, MapPin, CheckCircle, Sparkles, Send, HelpCircle, 
-  ChevronDown, Heart, ShieldCheck, Star, Users, Briefcase, AlertCircle, Quote
+  Mail, MapPin, CheckCircle, Send, 
+  ChevronDown, Heart, Briefcase, AlertCircle, Quote, Phone, Users
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -15,7 +15,7 @@ const FAQS = [
   },
   {
     q: 'What are the primary focus areas of TRC?',
-    a: 'TRC serves through four dedicated departments: 1) Fellowship Department, 2) Education Department, 3) Economic Development, and 4) Body as God\'s Temple (Health & Community Wellbeing).'
+    a: 'TRC serves through four dedicated departments: 1) Fellowship Department, 2) Education Department, 3) Economic Development Department, and 4) Body as God\'s Temple Department (Health & Community Wellbeing).'
   },
   {
     q: 'How can our church or organization partner with TRC?',
@@ -31,6 +31,7 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     subject: 'General Inquiry',
     message: ''
   });
@@ -47,7 +48,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name || !formData.email || !formData.subject || !formData.message) {
       setSubmitStatus('error');
       return;
     }
@@ -59,24 +60,25 @@ export default function ContactPage() {
     setSubmitStatus('submitting');
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/contact@thereturncelebration.org", {
+      const response = await fetch("https://formsubmit.co/ajax/info@thereturncelebration.org", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          name: formData.name,
+          fullName: formData.name,
           email: formData.email,
+          phone: formData.phone || 'N/A',
           subject: formData.subject === 'Other' ? `Other: ${subjectOther}` : formData.subject,
           message: formData.message,
-          _subject: `New Contact Form Submission from ${formData.name}`
+          _subject: `New TRC Website Contact Form Submission from ${formData.name}`
         })
       });
 
       if (response.ok) {
         setSubmitStatus('success');
-        setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
+        setFormData({ name: '', email: '', phone: '', subject: 'General Inquiry', message: '' });
         setSubjectOther('');
 
         setTimeout(() => {
@@ -96,24 +98,49 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-24 text-[#1E293B]">
+    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-20 text-[#1E293B]">
       
       {/* Contact Hero */}
       <div className="relative bg-[#0E3975] text-white pt-32 pb-20 text-center overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-[#EAF2FC]/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 relative z-10 space-y-4">
+        <div className="max-w-5xl mx-auto px-4 relative z-10 space-y-4">
           <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest block font-bold bg-white/10 px-4 py-1 rounded-full w-fit mx-auto border border-white/15">
             Connect With TRC
           </span>
-          <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight">Contact The Return Celebration</h1>
-          <p className="text-sm font-light text-[#EAF2FC]/90 max-w-xl mx-auto mt-4 leading-relaxed font-sans">
-            Because Every Return Deserves A Celebration. Have a question or want to partner with us? We are ready to assist.
+          <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight">
+            Contact The Return Celebration
+          </h1>
+          <p className="text-sm font-light text-[#EAF2FC]/90 max-w-2xl mx-auto mt-4 leading-relaxed font-sans">
+            We would love to connect with you and hear how we can serve together.
           </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         
+        {/* Sections Highlights */}
+        <section className="grid md:grid-cols-2 gap-8">
+          <div className="bg-white rounded-3xl p-8 border border-neutral-200/80 shadow-sm space-y-4 text-left">
+            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl w-fit border border-[#0E3975]/15">
+              <Mail className="w-5 h-5" />
+            </div>
+            <h3 className="text-xl font-display font-bold text-[#0E3975]">Get In Touch</h3>
+            <p className="text-xs sm:text-sm text-[#475569] font-light leading-relaxed font-sans">
+              Whether you want to learn more, partner with us, support our mission or request information, our team is ready to connect.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl p-8 border border-neutral-200/80 shadow-sm space-y-4 text-left">
+            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl w-fit border border-[#0E3975]/15">
+              <Users className="w-5 h-5" />
+            </div>
+            <h3 className="text-xl font-display font-bold text-[#0E3975]">Prayer &amp; Ministry Connection</h3>
+            <p className="text-xs sm:text-sm text-[#475569] font-light leading-relaxed font-sans">
+              We believe in the power of prayer and community. Reach out and connect with our ministry family.
+            </p>
+          </div>
+        </section>
+
         {/* Contact Information & Form Grid */}
         <section className="grid lg:grid-cols-12 gap-12 items-start">
           
@@ -134,7 +161,9 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h4 className="text-xs uppercase tracking-widest text-[#64748B] font-mono font-bold">Location</h4>
-                    <p className="text-[#1E293B] text-sm font-medium mt-1">The Return Celebration Ministry International Headquarters</p>
+                    <p className="text-[#1E293B] text-sm font-medium mt-1">
+                      The Return Celebration Ministry International Headquarters
+                    </p>
                   </div>
                 </div>
 
@@ -143,9 +172,11 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5 text-[#0E3975]" />
                   </div>
                   <div>
-                    <h4 className="text-xs uppercase tracking-widest text-[#64748B] font-mono font-bold">Email Secretariat</h4>
+                    <h4 className="text-xs uppercase tracking-widest text-[#64748B] font-mono font-bold">Official Email</h4>
                     <p className="text-[#1E293B] text-sm font-medium mt-1">
-                      <a href="mailto:contact@thereturncelebration.org" className="hover:text-[#0E3975] hover:underline">contact@thereturncelebration.org</a>
+                      <a href="mailto:info@thereturncelebration.org" className="hover:text-[#0E3975] hover:underline">
+                        info@thereturncelebration.org
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -167,7 +198,9 @@ export default function ContactPage() {
             <div className="bg-[#0E3975] text-white rounded-3xl p-8 border border-white/10 shadow-xl space-y-4">
               <div className="flex items-center gap-2">
                 <Briefcase className="w-5 h-5 text-[#EAF2FC]" />
-                <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block">Church &amp; Ministry Partnerships</span>
+                <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block">
+                  Church &amp; Ministry Partnerships
+                </span>
               </div>
               <h3 className="text-lg font-display font-bold text-white">Partnering With TRC</h3>
               <p className="text-[#EAF2FC]/90 text-xs sm:text-sm leading-relaxed font-light">
@@ -194,10 +227,10 @@ export default function ContactPage() {
                   
                   <div className="space-y-3">
                     <h4 className="text-2xl font-display font-bold text-[#0E3975]">
-                      Message Received
+                      Message Sent
                     </h4>
                     <p className="text-[#475569] text-sm font-light leading-relaxed max-w-lg mx-auto">
-                      Thank you for contacting The Return Celebration (TRC). Your message has been received. Our team will review your inquiry and respond shortly.
+                      Thank you for contacting The Return Celebration. Your message has been received and our team will respond soon.
                     </p>
                   </div>
 
@@ -206,7 +239,7 @@ export default function ContactPage() {
                       onClick={() => setSubmitStatus('idle')}
                       className="bg-[#0E3975] hover:bg-[#082652] text-white font-bold px-8 py-3 rounded-full text-sm transition-all duration-300 cursor-pointer shadow-md"
                     >
-                      Send Another Message
+                      Send Message
                     </button>
                   </div>
                 </motion.div>
@@ -219,16 +252,18 @@ export default function ContactPage() {
                     <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-3 py-1 rounded-full w-fit border border-[#0E3975]/15">
                       Direct Message
                     </span>
-                    <h3 className="text-2xl font-display font-bold text-[#0E3975]">Send Us A Message</h3>
+                    <h3 className="text-2xl font-display font-bold text-[#0E3975]">Send Message</h3>
                     <p className="text-[#64748B] text-xs sm:text-sm font-light font-sans leading-relaxed">
-                      Fill out the form below. Our secretariat will respond to your message promptly.
+                      Fill out the form below. Our team is ready to connect with you.
                     </p>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div>
-                        <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">Full Name</label>
+                        <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">
+                          Full Name <span className="text-rose-500">*</span>
+                        </label>
                         <input
                           type="text"
                           name="name"
@@ -240,7 +275,9 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">Email Address</label>
+                        <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">
+                          Email Address <span className="text-rose-500">*</span>
+                        </label>
                         <input
                           type="email"
                           name="email"
@@ -253,22 +290,42 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div>
-                      <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">Inquiry Department</label>
-                      <select
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleInputChange}
-                        className="w-full bg-[#FAF9F6] border border-neutral-200 focus:bg-white focus:border-[#0E3975] px-4 py-3.5 rounded-xl text-xs sm:text-sm focus:outline-none text-[#1E293B] transition-all font-sans"
-                      >
-                        <option value="General Inquiry">General Inquiry</option>
-                        <option value="Fellowship Department">Fellowship Department</option>
-                        <option value="Education Department">Education Department</option>
-                        <option value="Economic Development">Economic Development</option>
-                        <option value="Body as God's Temple">Body as God&apos;s Temple</option>
-                        <option value="Partnership & Sponsorship">Partnership &amp; Sponsorship</option>
-                        <option value="Other">Other (Please Specify)</option>
-                      </select>
+                    <div className="grid sm:grid-cols-2 gap-6">
+                      <div>
+                        <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">
+                          Phone Number (Optional)
+                        </label>
+                        <input
+                          type="tel"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          placeholder="Your phone number"
+                          className="w-full bg-[#FAF9F6] border border-neutral-200 focus:bg-white focus:border-[#0E3975] px-4 py-3.5 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-[#0E3975] text-[#1E293B] transition-all"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">
+                          Subject <span className="text-rose-500">*</span>
+                        </label>
+                        <select
+                          name="subject"
+                          required
+                          value={formData.subject}
+                          onChange={handleInputChange}
+                          className="w-full bg-[#FAF9F6] border border-neutral-200 focus:bg-white focus:border-[#0E3975] px-4 py-3.5 rounded-xl text-xs sm:text-sm focus:outline-none text-[#1E293B] transition-all font-sans"
+                        >
+                          <option value="General Inquiry">General Inquiry</option>
+                          <option value="Fellowship Department">Fellowship Department</option>
+                          <option value="Education Department">Education Department</option>
+                          <option value="Economic Development Department">Economic Development Department</option>
+                          <option value="Body As God's Temple Department">Body As God&apos;s Temple Department</option>
+                          <option value="Partnership & Sponsorship">Partnership &amp; Sponsorship</option>
+                          <option value="Prayer Request">Prayer Request</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
                     </div>
 
                     <AnimatePresence>
@@ -298,7 +355,9 @@ export default function ContactPage() {
                     </AnimatePresence>
 
                     <div>
-                      <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">Your Message</label>
+                      <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">
+                        Message <span className="text-rose-500">*</span>
+                      </label>
                       <textarea
                         name="message"
                         required
@@ -321,7 +380,7 @@ export default function ContactPage() {
                               className="inline-flex items-center gap-1.5 text-rose-600 text-xs font-semibold"
                             >
                               <AlertCircle className="w-4 h-4 text-rose-500" />
-                              <span>Please fill out all required fields.</span>
+                              <span>Something went wrong. Please try again.</span>
                             </motion.div>
                           )}
                         </AnimatePresence>

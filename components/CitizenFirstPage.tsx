@@ -22,7 +22,7 @@ const TEMPLE_PROGRAMS = [
     highlights: ['Safe Home Construction', 'Decent Living Conditions', 'Family Dignity', 'Generational Hope']
   },
   {
-    title: 'Goshen FC',
+    title: 'TRC Youth Athletics & FC',
     badge: 'Sports Ministry & Youth',
     description: 'A football ministry developing physical fitness, discipline, teamwork, leadership and Christian character among young people.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782829995/fcgoshen_tcpzj5.jpg',

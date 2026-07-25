@@ -13,7 +13,7 @@ const EDUCATION_PROGRAMS = [
     highlights: ['Tuition Sponsorship', 'School Supplies & Books', 'Family Support', 'Academic Guidance']
   },
   {
-    title: 'Goshen English Pathway',
+    title: 'TRC English Pathway',
     badge: 'Language & Communication',
     description: 'Equipping students with practical English communication skills, enabling them to access global opportunities and confidently engage with the wider world.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/KidsinclassStuding_ho9xap.jpg',

@@ -17,6 +17,7 @@ import CitizenFirstPage from '@/components/CitizenFirstPage';
 import SpiritualGrowthPage from '@/components/SpiritualGrowthPage';
 import ImpactPage from '@/components/ImpactPage';
 import ContactPage from '@/components/ContactPage';
+import PartnerPage from '@/components/PartnerPage';
 
 // Home Page Section Components
 import HomePillarsSection from '@/components/HomePillarsSection';
@@ -78,7 +79,7 @@ export default function Home() {
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['home', 'about', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact'].includes(hash)) {
+    if (hash && ['home', 'about', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
       const timer = setTimeout(() => {
         setActivePage(hash);
       }, 0);
@@ -289,6 +290,18 @@ export default function Home() {
               transition={{ duration: 0.4 }}
             >
               <ContactPage />
+            </motion.div>
+          )}
+
+          {activePage === 'partner' && (
+            <motion.div
+              key="partner"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.4 }}
+            >
+              <PartnerPage />
             </motion.div>
           )}
         </AnimatePresence>

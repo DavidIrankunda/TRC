@@ -6,7 +6,7 @@ import { Landmark, Coins, Sparkles, Heart, Compass, ArrowRight, CheckCircle2, Aw
 
 const ECONOMIC_PROGRAMS = [
   {
-    title: 'Goshen Christian Fund',
+    title: 'TRC Christian Fund',
     badge: 'Entrepreneurship & Micro-Capital',
     description: 'A Christian economic empowerment initiative providing business start-up support, entrepreneurship training, financial literacy, and mentoring for aspiring entrepreneurs.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782833408/businessclass_nfc4l3.jpg',

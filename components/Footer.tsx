@@ -67,19 +67,23 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
           {/* Section 2: Quick Links */}
           <div className="lg:col-span-2 space-y-4 text-left">
             <h4 className="text-xs font-mono font-bold text-[#0E3975] uppercase tracking-wider relative pb-2 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-6 after:bg-[#0E3975]">
-              Navigation
+              Quick Links
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               {[
-                { label: 'Home', value: 'home' },
-                { label: 'About Us', value: 'about' },
+                { label: 'About', value: 'about' },
                 { label: 'Departments', value: 'departments' },
-                { label: 'Contact Us', value: 'contact' }
+                { label: 'Partner With Us', value: 'partner' },
+                { label: 'Contact', value: 'contact' }
               ].map((link) => (
                 <li key={link.value} className="text-left">
                   <button
                     onClick={() => {
-                      onLinkClick(link.value);
+                      if (link.value === 'partner') {
+                        onPartnerClick();
+                      } else {
+                        onLinkClick(link.value);
+                      }
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="hover:text-[#0E3975] text-[#475569] transition-colors flex items-center gap-1 cursor-pointer text-left duration-200"
@@ -99,10 +103,10 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               {[
-                { label: 'Fellowship Department', value: 'spiritual-growth' },
-                { label: 'Education Department', value: 'education' },
+                { label: 'Fellowship', value: 'spiritual-growth' },
+                { label: 'Education', value: 'education' },
                 { label: 'Economic Development', value: 'economic-development' },
-                { label: 'Body as God\'s Temple', value: 'citizen-first' }
+                { label: 'Body As God\'s Temple', value: 'citizen-first' }
               ].map((link, idx) => (
                 <li key={idx} className="text-left">
                   <button
@@ -120,10 +124,10 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
             </ul>
           </div>
 
-          {/* Section 4: Contact & Secretariat */}
+          {/* Section 4: Contact & Follow Us */}
           <div className="lg:col-span-3 space-y-4 text-left">
             <h4 className="text-xs font-mono font-bold text-[#0E3975] uppercase tracking-wider relative pb-2 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-6 after:bg-[#0E3975]">
-              Get In Touch
+              Follow Us
             </h4>
             <ul className="space-y-3.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               <li className="flex gap-2.5 text-left items-start">
@@ -133,18 +137,30 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
               <li className="flex gap-2.5 text-left items-start">
                 <Mail className="w-4 h-4 text-[#0E3975] flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-1">
-                  <a href="mailto:contact@thereturncelebration.org" className="hover:text-[#0E3975] hover:underline">contact@thereturncelebration.org</a>
+                  <a href="mailto:info@thereturncelebration.org" className="hover:text-[#0E3975] hover:underline">info@thereturncelebration.org</a>
                 </div>
               </li>
             </ul>
 
-            <div className="pt-2">
+            <div className="pt-2 flex items-center gap-3">
+              <a href="#" className="p-2.5 bg-[#EAF2FC] hover:bg-[#0E3975] text-[#0E3975] hover:text-white rounded-full transition-colors border border-[#0E3975]/15" aria-label="Facebook">
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a href="#" className="p-2.5 bg-[#EAF2FC] hover:bg-[#0E3975] text-[#0E3975] hover:text-white rounded-full transition-colors border border-[#0E3975]/15" aria-label="Twitter">
+                <Twitter className="w-4 h-4" />
+              </a>
+              <a href="#" className="p-2.5 bg-[#EAF2FC] hover:bg-[#0E3975] text-[#0E3975] hover:text-white rounded-full transition-colors border border-[#0E3975]/15" aria-label="Instagram">
+                <Instagram className="w-4 h-4" />
+              </a>
+            </div>
+
+            <div className="pt-1">
               <button
                 onClick={onPartnerClick}
                 className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
               >
                 <Heart className="w-3.5 h-3.5 fill-white shrink-0" />
-                <span>Partner With TRC</span>
+                <span>Partner With Us</span>
               </button>
             </div>
           </div>
