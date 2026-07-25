@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0E3975;
+  --color-primary-dark: #082652;
+  --color-secondary: #0E3975;
+  --color-accent: #EAF2FC;
+  --color-gold: #C59B27;
+  --color-charcoal: #1E293B;
+  --font-sans: var(--font-sans), sans-serif;
+  --font-display: var(--font-display), sans-serif;
+}
+
+/* Premium smooth scrolls and key keyframes */
+html {
+  scroll-behavior: smooth;
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 12px rgba(234, 242, 252, 0.4);
+  }
+}

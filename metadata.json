@@ -1,0 +1,8 @@
+{
+  "name": "The Return Celebration (TRC)",
+  "description": "Because Every Return Deserves A Celebration. Restoring people to God's purpose through fellowship, education, economic empowerment, and healthy living.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
