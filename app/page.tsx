@@ -80,12 +80,22 @@ export default function Home() {
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
     if (hash && ['home', 'about', 'departments', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
+      const pageToSet = (hash === 'departments' || hash === 'programs') ? 'spiritual-growth' : hash;
       const timer = setTimeout(() => {
-        setActivePage(hash);
+        setActivePage(pageToSet);
       }, 0);
       return () => clearTimeout(timer);
     }
   }, []);
+
+  useEffect(() => {
+    if (activePage === 'departments' || activePage === 'programs') {
+      const timer = setTimeout(() => {
+        setActivePage('spiritual-growth');
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+  }, [activePage]);
 
   const changePage = (page: string) => {
     setActivePage(page);
@@ -206,18 +216,6 @@ export default function Home() {
               className="pt-20"
             >
               <HomeGallery />
-            </motion.div>
-          )}
-
-          {(activePage === 'departments' || activePage === 'programs') && (
-            <motion.div
-              key="departments"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.4 }}
-            >
-              <ProgramsPage />
             </motion.div>
           )}
 

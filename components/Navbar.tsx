@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Menu, X, Heart, ChevronRight, Compass, Shield, Users, Trophy, BookOpen, Star, Mail, Zap, Landmark, Leaf } from 'lucide-react';
+import { Menu, X, ChevronRight, ChevronDown, Compass, Shield, BookOpen, Star, Landmark } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
 
@@ -28,26 +28,26 @@ const MEGA_MENUS: Record<string, any> = {
   ],
   departments: [
     {
-      title: "Fellowship",
-      description: "Restore people into fellowship with God.",
+      title: "Fellowship Department",
+      description: "Restoring people into fellowship with God through worship, discipleship and Bible study.",
       link: "spiritual-growth",
       icon: Compass
     },
     {
-      title: "Education",
-      description: "Equipping minds with knowledge and godly wisdom.",
+      title: "Education Department",
+      description: "Equipping minds with godly wisdom, scholarship support and English pathway guidance.",
       link: "education",
       icon: BookOpen
     },
     {
-      title: "Economic Development",
-      description: "Creating financially responsible communities.",
+      title: "Economic Development Department",
+      description: "Empowering families through Christian micro-capital, entrepreneurship and job skills.",
       link: "economic-development",
       icon: Landmark
     },
     {
-      title: "Body as God's Temple",
-      description: "Healthy living, compassion and dignity.",
+      title: "Body as God's Temple Department",
+      description: "Promoting physical health, dignified home construction and youth athletics.",
       link: "citizen-first",
       icon: Shield
     }
@@ -58,20 +58,19 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
+  const [expandedMobileItem, setExpandedMobileItem] = useState<string | null>('departments');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [scrollTarget, setScrollTarget] = useState<{ id: string; block: ScrollIntoViewOptions['block'] } | null>(null);
 
   // Monitor Scroll Progress & Sticky Layout Navbar
   useEffect(() => {
     const handleScroll = () => {
-      // Sticky layout state
       if (window.scrollY > 10) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
       }
 
-      // Scroll Progress bar percentage
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
@@ -107,26 +106,19 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
     };
   }, [scrollTarget]);
 
-  const handleItemClick = (categoryTitle: string, itemTitle: string) => {
-    if (categoryTitle.toLowerCase().includes('education')) {
-      handleNavClick('education', itemTitle);
-    } else if (categoryTitle.toLowerCase().includes('impact') || categoryTitle.toLowerCase().includes('community')) {
-      handleNavClick('impact', itemTitle);
-    } else {
-      handleNavClick('programs', itemTitle);
-    }
-  };
-
   const handleProgramItemClick = (item: any) => {
+    setHoveredMenu(null);
+    setIsMobileMenuOpen(false);
     if (item.link === 'education') {
-      handleNavClick('education');
+      setActivePage('education');
     } else if (item.link === 'economic-development') {
-      handleNavClick('economic-development');
+      setActivePage('economic-development');
     } else if (item.link === 'spiritual-growth') {
-      handleNavClick('spiritual-growth');
+      setActivePage('spiritual-growth');
     } else if (item.link === 'citizen-first') {
-      handleNavClick('citizen-first');
+      setActivePage('citizen-first');
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleNavClick = (page: string, subItem?: string) => {
@@ -138,21 +130,12 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
       return;
     }
 
-    if (page === 'departments') {
-      setActivePage('departments');
-      setHoveredMenu('departments');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === 'departments' || page === 'programs') {
+      setHoveredMenu(prev => prev === 'departments' ? null : 'departments');
       return;
     }
 
     setHoveredMenu(null);
-
-    if (page === 'programs') {
-      setActivePage('departments');
-      setHoveredMenu('departments');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
 
     if (page === 'gallery') {
       setActivePage('gallery');
@@ -161,19 +144,18 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
     }
 
     if (page === 'about') {
-      setActivePage('about');
       if (subItem) {
+        setActivePage('about');
         const formattedId = subItem.toLowerCase().replace(/[^a-z0-9]/g, '-');
         setScrollTarget({ id: formattedId, block: 'start' });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setHoveredMenu(prev => prev === 'about' ? null : 'about');
       }
       return;
     }
 
     setActivePage(page);
 
-    // Scroll to specific content if subItem clicked
     if (subItem) {
       const formattedId = subItem.toLowerCase().replace(/[^a-z0-9]/g, '-');
       setScrollTarget({ id: formattedId, block: 'center' });
@@ -184,33 +166,45 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
 
   return (
     <>
-      {/* Premium Scroll Progress Bar */}
+      {/* Scroll Progress Bar */}
       <div 
-        className="fixed top-0 left-0 h-[4px] bg-primary z-[60] transition-all duration-100 ease-out shadow-lg shadow-primary/50"
+        className="fixed top-0 left-0 h-[4px] bg-[#0E3975] z-[60] transition-all duration-100 ease-out shadow-md"
         style={{ width: `${scrollProgress}%` }}
       />
+
+      {/* Outside backdrop for touch devices when dropdown is open */}
+      {hoveredMenu && (
+        <div 
+          className="fixed inset-0 z-30 bg-black/5 md:bg-transparent"
+          onClick={() => setHoveredMenu(null)}
+        />
+      )}
 
       {/* Primary Header Glassmorphic Wrapper */}
       <header
         onMouseLeave={() => setHoveredMenu(null)}
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full border-b px-6 sm:px-12 py-3',
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full border-b px-4 sm:px-8 md:px-12 py-3',
           'bg-[rgba(255,255,255,0.95)] backdrop-blur-md border-[rgba(0,0,0,0.06)] shadow-[0_4px_30px_rgba(0,0,0,0.08)]'
         )}
       >
-        <div className="max-w-7xl mx-auto w-full">
+        <div className="max-w-7xl mx-auto w-full relative">
           <div className="flex items-center justify-between h-14">
             {/* Logo and signature typography */}
             <div 
               className="flex items-center cursor-pointer group"
-              onClick={() => handleNavClick('home')}
+              onClick={() => {
+                setHoveredMenu(null);
+                setActivePage('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             >
-              <div className="relative w-[48px] h-[48px] md:w-[56px] md:h-[56px] mr-3 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative w-[44px] h-[44px] md:w-[52px] md:h-[52px] mr-3 transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png"
                   alt="The Return Celebration (TRC) Logo"
                   fill
-                  sizes="(max-width: 768px) 48px, 56px"
+                  sizes="(max-width: 768px) 44px, 52px"
                   priority
                   className="object-contain"
                   referrerPolicy="no-referrer"
@@ -227,11 +221,12 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
             </div>
 
             {/* Desktop Navigation Menu Links */}
-            <nav className="hidden md:flex items-center space-x-1 h-full">
+            <nav className="hidden md:flex items-center justify-center space-x-2 h-full md:absolute md:left-1/2 md:-translate-x-1/2">
               {NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.value || 
                   (item.value === 'departments' && ['education', 'economic-development', 'spiritual-growth', 'citizen-first'].includes(activePage));
                 const hasMega = !!MEGA_MENUS[item.value];
+                const isMenuOpen = hoveredMenu === item.value;
                 
                 return (
                   <div
@@ -240,15 +235,28 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                     onMouseEnter={() => hasMega ? setHoveredMenu(item.value) : setHoveredMenu(null)}
                   >
                     <button
-                      onClick={() => handleNavClick(item.value)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (hasMega) {
+                          setHoveredMenu(prev => prev === item.value ? null : item.value);
+                        } else {
+                          handleNavClick(item.value);
+                        }
+                      }}
                       className={cn(
-                        'relative px-4 py-2 text-sm font-semibold tracking-wide transition-all rounded-full cursor-pointer flex items-center gap-1 border duration-300',
-                        isActive 
+                        'relative px-4 py-2 text-sm font-semibold tracking-wide transition-all rounded-full cursor-pointer flex items-center gap-1.5 border duration-300',
+                        isActive || isMenuOpen
                           ? 'text-[#0E3975] bg-[#EAF2FC] border-[#0E3975]/30 shadow-sm shadow-[#0E3975]/10' 
                           : 'text-[#1E293B] hover:text-[#0E3975] hover:bg-[#EAF2FC]/50 border-transparent'
                       )}
                     >
                       <span>{item.label}</span>
+                      {hasMega && (
+                        <ChevronDown className={cn(
+                          "w-3.5 h-3.5 transition-transform duration-300 opacity-70 text-[#0E3975]",
+                          isMenuOpen && "rotate-180 opacity-100"
+                        )} />
+                      )}
                     </button>
                     {isActive && (
                       <motion.span
@@ -262,22 +270,11 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
               })}
             </nav>
 
-            {/* Action Covenants Button */}
-            <div className="hidden md:flex items-center">
-              <button
-                onClick={onPartnerClick}
-                className="bg-[#0E3975] hover:bg-[#082652] text-white font-semibold px-6 py-2.5 rounded-full inline-flex items-center gap-2 text-sm shadow-[0_4px_14px_rgba(14,57,117,0.25)] transition-all hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
-              >
-                <Heart className="w-4 h-4 fill-white shrink-0" />
-                <span>Partner With Us</span>
-              </button>
-            </div>
-
             {/* Mobile hamburger menu trigger */}
             <div className="md:hidden flex items-center">
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-[#0A2540] hover:text-[#4A90E2] p-2 rounded-lg hover:bg-neutral-100 focus:outline-none"
+                className="text-[#0E3975] hover:text-[#082652] p-2.5 rounded-xl bg-[#EAF2FC]/60 hover:bg-[#EAF2FC] focus:outline-none transition-colors"
                 aria-label="Toggle Menu"
               >
                 {isMobileMenuOpen ? (
@@ -293,7 +290,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
         {/* Dynamic Mega Dropdowns with Animation parameters */}
         <AnimatePresence>
           {hoveredMenu && MEGA_MENUS[hoveredMenu] && (
-            <div className="absolute left-0 right-0 w-full top-full flex justify-center z-40 pointer-events-none mt-2 px-6">
+            <div className="absolute left-0 right-0 w-full top-full flex justify-center z-40 pointer-events-none mt-2 px-4 sm:px-6">
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -304,7 +301,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                 onMouseLeave={() => setHoveredMenu(null)}
               >
                 {hoveredMenu === 'about' ? (
-                  <div className="max-w-7xl mx-auto px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                  <div className="max-w-7xl mx-auto px-6 sm:px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
                     {MEGA_MENUS.about.map((item: any) => {
                       const Icon = item.icon;
                       return (
@@ -336,14 +333,13 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                     })}
                   </div>
                 ) : (
-                  <div className="max-w-7xl mx-auto px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                  <div className="max-w-7xl mx-auto px-6 sm:px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
                     {MEGA_MENUS.departments.map((item: any) => {
                       const Icon = item.icon;
                       return (
                         <div
                           key={item.title}
                           onClick={() => {
-                            setHoveredMenu(null);
                             handleProgramItemClick(item);
                           }}
                           className="group relative bg-[#FAF9F6] hover:bg-white border border-neutral-100 hover:border-[#0E3975]/30 rounded-[20px] p-6 transition-all duration-300 cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_35px_rgba(14,57,117,0.06)] flex flex-col justify-between min-h-[170px]"
@@ -383,42 +379,54 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-x-4 top-24 z-40 md:hidden bg-white border border-neutral-200/60 rounded-3xl shadow-2xl overflow-y-auto max-h-[80vh] backdrop-blur-xl"
+            className="fixed inset-x-4 top-20 z-40 md:hidden bg-white border border-neutral-200/80 rounded-3xl shadow-2xl overflow-y-auto max-h-[82vh] backdrop-blur-xl"
           >
-            <div className="px-4 pt-4 pb-6 space-y-4 text-left">
+            <div className="px-5 pt-5 pb-6 space-y-3 text-left">
               {NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.value || 
                   (item.value === 'departments' && ['education', 'economic-development', 'spiritual-growth', 'citizen-first'].includes(activePage));
+                const hasMega = !!MEGA_MENUS[item.value];
+                const isExpanded = expandedMobileItem === item.value;
+
                 return (
                   <div key={item.value} className="space-y-1">
                     <button
-                      onClick={() => handleNavClick(item.value)}
+                      onClick={() => {
+                        if (hasMega) {
+                          setExpandedMobileItem(isExpanded ? null : item.value);
+                        } else {
+                          handleNavClick(item.value);
+                        }
+                      }}
                       className={cn(
-                        'flex items-center justify-between w-full px-4 py-2.5 text-base font-semibold rounded-lg transition-colors cursor-pointer',
+                        'flex items-center justify-between w-full px-4 py-3 text-base font-semibold rounded-xl transition-colors cursor-pointer',
                         isActive
                           ? 'text-[#0E3975] bg-[#EAF2FC]'
-                          : 'text-[#0A2540]'
+                          : 'text-[#0A2540] hover:bg-neutral-50'
                       )}
                     >
                       <span className="font-display">{item.label}</span>
-                      <ChevronRight className={cn('w-4 h-4 opacity-50 text-[#0A2540]', isActive && 'text-[#0E3975] opacity-100')} />
+                      {hasMega ? (
+                        <ChevronDown className={cn('w-4 h-4 transition-transform duration-300 text-[#0E3975]', isExpanded && 'rotate-180')} />
+                      ) : (
+                        <ChevronRight className={cn('w-4 h-4 opacity-50 text-[#0A2540]', isActive && 'text-[#0E3975] opacity-100')} />
+                      )}
                     </button>
 
                     {/* Submenu sections inside drawer mobile */}
-                    {MEGA_MENUS[item.value] && (
-                      <div className="pl-6 pt-1 pb-2 grid gap-1 border-l border-neutral-100 ml-4">
+                    {hasMega && isExpanded && (
+                      <div className="pl-4 pr-2 pt-1 pb-2 grid gap-1 border-l-2 border-[#0E3975]/20 ml-4 my-1">
                         {item.value === 'departments' ? (
                           MEGA_MENUS.departments.map((subItem: any) => (
                             <button
                               key={subItem.title}
                               onClick={() => {
-                                setIsMobileMenuOpen(false);
                                 handleProgramItemClick(subItem);
                               }}
-                              className="flex items-center gap-2 py-1.5 text-xs text-[#64748B] hover:text-[#0E3975] transition-colors text-left font-sans cursor-pointer"
+                              className="flex items-center gap-2.5 py-2.5 px-3 rounded-lg text-sm text-[#334155] hover:text-[#0E3975] hover:bg-[#EAF2FC]/60 transition-colors text-left font-sans cursor-pointer font-medium"
                             >
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#0E3975] shrink-0" />
-                              <span className="font-medium text-[#0A2540]">{subItem.title}</span>
+                              <span className="h-2 w-2 rounded-full bg-[#0E3975] shrink-0" />
+                              <span>{subItem.title}</span>
                             </button>
                           ))
                         ) : (
@@ -426,9 +434,9 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                             <button
                               key={subItem.title}
                               onClick={() => handleNavClick(item.value, subItem.title)}
-                              className="flex items-center gap-2 py-1.5 text-xs text-[#64748B] hover:text-[#0E3975] transition-colors text-left font-sans cursor-pointer"
+                              className="flex items-center gap-2.5 py-2.5 px-3 rounded-lg text-sm text-[#334155] hover:text-[#0E3975] hover:bg-[#EAF2FC]/60 transition-colors text-left font-sans cursor-pointer"
                             >
-                              <span className="h-1 w-1 rounded-full bg-[#0E3975] shrink-0" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#0E3975] shrink-0" />
                               <span>{subItem.title}</span>
                             </button>
                           ))
@@ -438,18 +446,6 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                   </div>
                 );
               })}
-              <div className="pt-4 border-t border-neutral-100">
-                <button
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onPartnerClick();
-                  }}
-                  className="w-full bg-[#4A90E2] hover:bg-[#357ABD] text-white font-semibold px-4 py-3 rounded-lg flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer font-sans"
-                >
-                  <Heart className="w-4 h-4 fill-white shrink-0" />
-                  <span>Partner With Us</span>
-                </button>
-              </div>
             </div>
           </motion.div>
         )}

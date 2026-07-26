@@ -72,7 +72,7 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
             <ul className="space-y-2.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               {[
                 { label: 'About', value: 'about' },
-                { label: 'Departments', value: 'departments' },
+                { label: 'Departments', value: 'spiritual-growth' },
                 { label: 'Partner With Us', value: 'partner' },
                 { label: 'Contact', value: 'contact' }
               ].map((link) => (
