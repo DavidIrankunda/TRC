@@ -16,7 +16,6 @@ const NAV_ITEMS = [
   { label: 'Home', value: 'home' },
   { label: 'About', value: 'about' },
   { label: 'Departments', value: 'departments' },
-  { label: 'Partner', value: 'partner' },
   { label: 'Contact', value: 'contact' },
 ];
 
@@ -131,16 +130,27 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
   };
 
   const handleNavClick = (page: string, subItem?: string) => {
-    setHoveredMenu(null);
     setIsMobileMenuOpen(false);
 
     if (page === 'partner') {
+      setHoveredMenu(null);
       onPartnerClick();
       return;
     }
 
+    if (page === 'departments') {
+      setActivePage('departments');
+      setHoveredMenu('departments');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    setHoveredMenu(null);
+
     if (page === 'programs') {
-      // Prevent navigating to the general programs page on parent click
+      setActivePage('departments');
+      setHoveredMenu('departments');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -378,7 +388,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
             <div className="px-4 pt-4 pb-6 space-y-4 text-left">
               {NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.value || 
-                  (item.value === 'programs' && ['education', 'economic-development', 'spiritual-growth', 'citizen-first'].includes(activePage));
+                  (item.value === 'departments' && ['education', 'economic-development', 'spiritual-growth', 'citizen-first'].includes(activePage));
                 return (
                   <div key={item.value} className="space-y-1">
                     <button
@@ -386,42 +396,29 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                       className={cn(
                         'flex items-center justify-between w-full px-4 py-2.5 text-base font-semibold rounded-lg transition-colors cursor-pointer',
                         isActive
-                          ? 'text-[#4A90E2] bg-[#4A90E2]/10'
+                          ? 'text-[#0E3975] bg-[#EAF2FC]'
                           : 'text-[#0A2540]'
                       )}
                     >
                       <span className="font-display">{item.label}</span>
-                      <ChevronRight className={cn('w-4 h-4 opacity-50 text-[#0A2540]', isActive && 'text-[#4A90E2] opacity-100')} />
+                      <ChevronRight className={cn('w-4 h-4 opacity-50 text-[#0A2540]', isActive && 'text-[#0E3975] opacity-100')} />
                     </button>
 
                     {/* Submenu sections inside drawer mobile */}
                     {MEGA_MENUS[item.value] && (
                       <div className="pl-6 pt-1 pb-2 grid gap-1 border-l border-neutral-100 ml-4">
-                        {item.value === 'programs' ? (
-                          MEGA_MENUS.programs.map((subItem: any) => (
+                        {item.value === 'departments' ? (
+                          MEGA_MENUS.departments.map((subItem: any) => (
                             <button
                               key={subItem.title}
                               onClick={() => {
                                 setIsMobileMenuOpen(false);
                                 handleProgramItemClick(subItem);
                               }}
-                              className="flex items-center gap-2 py-1.5 text-xs text-[#64748B] hover:text-[#4A90E2] transition-colors text-left font-sans cursor-pointer"
+                              className="flex items-center gap-2 py-1.5 text-xs text-[#64748B] hover:text-[#0E3975] transition-colors text-left font-sans cursor-pointer"
                             >
-                              <span className="h-1.5 w-1.5 rounded-full bg-[#4A90E2] shrink-0" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#0E3975] shrink-0" />
                               <span className="font-medium text-[#0A2540]">{subItem.title}</span>
-                            </button>
-                          ))
-                        ) : MEGA_MENUS[item.value].isCategorized ? (
-                          MEGA_MENUS[item.value].categories.flatMap((cat: any) => 
-                            cat.items.map((subItem: any) => ({ ...subItem, catTitle: cat.title }))
-                          ).map((subItem: any) => (
-                            <button
-                              key={subItem.title}
-                              onClick={() => handleItemClick(subItem.catTitle, subItem.title)}
-                              className="flex items-center gap-2 py-1.5 text-xs text-[#64748B] hover:text-[#4A90E2] transition-colors text-left font-sans cursor-pointer"
-                            >
-                              <span className="h-1 w-1 rounded-full bg-[#4A90E2] shrink-0" />
-                              <span>{subItem.title}</span>
                             </button>
                           ))
                         ) : (
@@ -429,9 +426,9 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                             <button
                               key={subItem.title}
                               onClick={() => handleNavClick(item.value, subItem.title)}
-                              className="flex items-center gap-2 py-1.5 text-xs text-[#64748B] hover:text-[#4A90E2] transition-colors text-left font-sans cursor-pointer"
+                              className="flex items-center gap-2 py-1.5 text-xs text-[#64748B] hover:text-[#0E3975] transition-colors text-left font-sans cursor-pointer"
                             >
-                              <span className="h-1 w-1 rounded-full bg-[#4A90E2] shrink-0" />
+                              <span className="h-1 w-1 rounded-full bg-[#0E3975] shrink-0" />
                               <span>{subItem.title}</span>
                             </button>
                           ))

@@ -79,7 +79,7 @@ export default function Home() {
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['home', 'about', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
+    if (hash && ['home', 'about', 'departments', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
       const timer = setTimeout(() => {
         setActivePage(hash);
       }, 0);
@@ -209,9 +209,9 @@ export default function Home() {
             </motion.div>
           )}
 
-          {activePage === 'programs' && (
+          {(activePage === 'departments' || activePage === 'programs') && (
             <motion.div
-              key="programs"
+              key="departments"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
