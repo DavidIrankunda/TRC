@@ -17,7 +17,7 @@ const CARDS = [
     title: 'Vision',
     icon: Target,
     heading: 'Our Vision',
-    text: 'Raising a generation that knows God and walks in His will.',
+    text: 'Raising a generation that knows God and walks in His word.',
     description: 'We envision communities transformed by divine wisdom, where restored individuals live out God’s intent in every aspect of family, career, and society.',
     badge: 'Transformed Lives',
     color: 'bg-[#EAF2FC] text-[#0E3975] shadow-lg border border-[#0E3975]/15'

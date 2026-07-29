@@ -63,7 +63,7 @@ const GALLERY_ITEMS = [
   {
     title: "Leadership Workshop",
     category: "Fellowship Department",
-    image: "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/goshenPasterTraining_aveyry.jpg",
+    image: "https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png",
     desc: "Equipping community leaders with biblical values and integrity."
   }
 ];

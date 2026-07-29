@@ -23,7 +23,7 @@ const ECONOMIC_PROGRAMS = [
     title: 'Gift Festival',
     badge: 'Creativity & Talent Showcase',
     description: 'A community celebration discovering and developing God-given talents, creativity, innovation, entrepreneurship, and leadership among youth and families.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen17.20.08_ppspib.jpg',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353742/f4d2ada7-9513-4142-8724-79e60f61d341.png',
     highlights: ['Talent Discovery', 'Youth Innovation', 'Creative Arts & Crafts', 'Leadership Recognition']
   }
 ];

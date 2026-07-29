@@ -40,7 +40,7 @@ export default function HomeWhyWeExist() {
           transition={{ duration: 0.8 }}
           className="text-2xl sm:text-4xl md:text-5xl font-display font-medium tracking-tight text-[#EAF2FC] leading-snug font-serif italic"
         >
-          &ldquo;For this son of mine was dead and is alive again; he was lost and is found.&rdquo;
+          &ldquo;For this son of mine was dead and is alive again; he was lost and is found.&rsquo; So they began to celebrate.&rdquo;
         </motion.h2>
 
         {/* Scripture Reference */}

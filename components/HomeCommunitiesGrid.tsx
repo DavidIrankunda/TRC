@@ -32,7 +32,7 @@ const CELLS = [
   {
     title: 'Leadership Mentorship',
     category: 'Fellowship Department',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.42.01_cchqsy.jpg',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png',
     sizeClass: 'md:col-span-1 lg:col-span-4'
   },
   {

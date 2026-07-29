@@ -156,7 +156,7 @@ export default function AboutPage() {
                 <h3 className="text-xl font-display font-bold text-[#0E3975]">Our Vision</h3>
               </div>
               <p className="text-sm sm:text-base text-[#0E3975]/90 font-bold leading-relaxed">
-                Raising a generation that knows God and walks in His will.
+                Raising a generation that knows God and walks in His word.
               </p>
             </motion.div>
           </div>
@@ -210,7 +210,7 @@ export default function AboutPage() {
             </h2>
             <div className="p-4 sm:p-6 bg-[#EAF2FC]/60 border border-[#0E3975]/15 rounded-2xl max-w-2xl mx-auto">
               <p className="text-base sm:text-lg font-serif italic text-[#0E3975] font-bold">
-                &ldquo;For this son of mine was dead and is alive again; he was lost and is found. And they began to celebrate.&rdquo;
+                &ldquo;For this son of mine was dead and is alive again; he was lost and is found.&rsquo; So they began to celebrate.&rdquo;
               </p>
               <span className="text-xs font-mono font-bold text-[#0E3975] block mt-2 uppercase tracking-wider">— Luke 15:24</span>
             </div>

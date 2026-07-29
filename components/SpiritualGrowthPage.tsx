@@ -25,7 +25,7 @@ const FELLOWSHIP_PROGRAMS = [
     title: 'Pastor For The People',
     badge: 'Leadership & Pastoral Ministry',
     description: "Leadership development initiative equipping pastors to faithfully preach God's Word and disciple believers.",
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/goshenPasterTraining_aveyry.jpg',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png',
     icon: Compass,
     highlights: ['Biblical Exegesis', 'Servant Leadership', 'Pastoral Care Training', 'Community Shepherding']
   }

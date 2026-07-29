@@ -14,7 +14,7 @@ const HERO_IMAGES = [
   "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781172385/GoshenMission17.50.23_k7jqv6.jpg",
   "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/gosheCommityImageTogether_ruqudi.jpg",
   "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/KidsinclassStuding_ho9xap.jpg",
-  "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/goshenPasterTraining_aveyry.jpg",
+  "https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png",
   "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781172386/GoshenMission17.50.24_1_kak8dy.jpg"
 ];
 
@@ -121,12 +121,25 @@ export default function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 bg-[#EAF2FC]/15 border border-[#EAF2FC]/30 px-4 py-1.5 rounded-full text-[#EAF2FC] mb-6 text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md"
+            className="inline-flex items-center gap-2 bg-[#EAF2FC]/15 border border-[#EAF2FC]/30 px-4 py-1.5 rounded-full text-[#EAF2FC] mb-4 text-xs sm:text-sm font-medium tracking-wide backdrop-blur-md"
           >
             <Quote className="w-3.5 h-3.5 text-[#EAF2FC]" />
             <span className="font-semibold text-white">Luke 15:24</span>
             <span className="opacity-40">|</span>
             <span className="uppercase tracking-[0.15em] text-[11px] font-mono">Because Every Return Deserves A Celebration</span>
+          </motion.div>
+
+          {/* Featured Scripture Quote */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mb-6 p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 max-w-2xl text-left"
+          >
+            <p className="text-sm sm:text-base font-serif italic text-[#EAF2FC] font-medium leading-relaxed">
+              &ldquo;For this son of mine was dead and is alive again; he was lost and is found.&rsquo; So they began to celebrate.&rdquo;
+            </p>
+            <span className="text-[11px] font-mono font-bold text-white/80 uppercase tracking-widest block mt-1.5">— Luke 15:24</span>
           </motion.div>
 
           {/* Headline */}
