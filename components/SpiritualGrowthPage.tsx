@@ -7,7 +7,7 @@ import { Heart, Users, BookOpen, Compass, Sparkles, ArrowRight } from 'lucide-re
 const FELLOWSHIP_PROGRAMS = [
   {
     title: 'Connect Service',
-    badge: 'Weekly Gathering',
+    badge: 'Monthly worship',
     description: "Weekly worship gatherings including Men's Fellowship, Women's Fellowship, Youth Fellowship and Children's Fellowship.",
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg',
     icon: Users,
