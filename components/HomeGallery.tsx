@@ -14,13 +14,13 @@ const GALLERY_ITEMS = [
   },
   {
     title: "Classroom Learning Hub",
-    category: "Education Department",
+    category: "Education Ministry",
     image: "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/KidsinclassStuding_ho9xap.jpg",
     desc: "Providing textbooks and computer hours to boost student literacy."
   },
   {
     title: "Fellowship Assembly",
-    category: "Fellowship Department",
+    category: "Fellowship Ministry",
     image: "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg",
     desc: "Community worship and Bible study assemblies."
   },
@@ -62,7 +62,7 @@ const GALLERY_ITEMS = [
   },
   {
     title: "Leadership Workshop",
-    category: "Fellowship Department",
+    category: "Fellowship Ministry",
     image: "https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png",
     desc: "Equipping community leaders with biblical values and integrity."
   }

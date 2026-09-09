@@ -10,13 +10,13 @@ import {
 const STORIES = [
   {
     id: "spiritual-growth",
-    title: "Fellowship Department",
+    title: "Fellowship Ministry",
     tagline: "Restoring God's Bond & Discipleship",
     purpose: "Dedicated to restoring individuals into a living relationship with God through structured Bible studies, prayer assemblies, worship gatherings, and small group discipleship frameworks.",
     targetAudience: "Youth, young adults, families, and community members seeking spiritual grounding and purpose.",
     visionForGrowth: "To expand regional discipleship groups across communities and train 100+ peer mentors for spiritual care.",
     communityVoice: {
-      text: "“Finding the Fellowship Department helped me reconnect with God. My character and family life have experienced a true celebration of renewal.”",
+      text: "“Finding the Fellowship Ministry helped me reconnect with God. My character and family life have experienced a true celebration of renewal.”",
       author: "Fellowship Participant",
       role: "Youth Discipleship Leader"
     },
@@ -27,7 +27,7 @@ const STORIES = [
   },
   {
     id: "education",
-    title: "Education Department",
+    title: "Education Ministry",
     tagline: "Knowledge, Literacy & Biblical Values",
     purpose: "Preparing individuals through knowledge and biblical values. We offer literacy development, student sponsorship, digital learning tools, and character building programs.",
     targetAudience: "Primary and secondary school students, youth, and adult learners in underserved communities.",
@@ -87,7 +87,7 @@ export default function ProgramsPage() {
       <div className="relative h-[55vh] pt-20 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
         <Image
           src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen17.20.08_ppspib.jpg"
-          alt="The Return Celebration Departments"
+          alt="The Return Celebration Ministries"
           fill
           priority
           sizes="100vw"
@@ -105,10 +105,10 @@ export default function ProgramsPage() {
             <span className="text-xs font-mono font-bold uppercase tracking-wider">Luke 15:24</span>
           </motion.div>
           <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight text-white">
-            Our Key Departments
+            Our Key Ministries
           </h1>
           <p className="text-sm sm:text-base font-light text-[#EAF2FC]/90 max-w-2xl mx-auto leading-relaxed font-sans">
-            The Return Celebration serves individuals and communities through four dedicated departments designed to bring holistic restoration and spiritual joy.
+            The Return Celebration serves individuals and communities through four dedicated ministries designed to bring holistic restoration and spiritual joy.
           </p>
         </div>
       </div>
@@ -267,7 +267,7 @@ export default function ProgramsPage() {
           <h2 className="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">Celebrate Every Return With Us</h2>
           
           <p className="text-[#EAF2FC]/90 text-xs sm:text-sm leading-relaxed font-light font-sans">
-            Your partnership empowers the Fellowship, Education, Economic Development, and Body as God&apos;s Temple departments to reach more lives and communities.
+            Your partnership empowers the Fellowship, Education, Economic Development, and Body as God&apos;s Temple ministries to reach more lives and communities.
           </p>
 
           <div className="pt-2">

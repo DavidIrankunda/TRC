@@ -54,7 +54,7 @@ export default function EducationInitiatives() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-16">
           <div className="lg:col-span-8 space-y-4">
             <span className="text-[#EAF2FC] font-mono text-xs tracking-widest uppercase font-bold block bg-white/10 px-3 py-1 rounded-full w-fit border border-white/15">
-              TRC Education Department
+              TRC Education Ministry
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-white">
               Empowering Minds Through Knowledge & Faith

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { Heart, Users, BookOpen, Compass, Sparkles, ArrowRight } from 'lucide-react';
+import { BookOpen, Flame, HeartHandshake } from 'lucide-react';
 
 const FELLOWSHIP_PROGRAMS = [
   {
@@ -10,7 +10,7 @@ const FELLOWSHIP_PROGRAMS = [
     badge: 'Monthly worship',
     description: "Weekly worship gatherings including Men's Fellowship, Women's Fellowship, Youth Fellowship and Children's Fellowship.",
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg',
-    icon: Users,
+    icon: HeartHandshake,
     highlights: ["Men's Fellowship", "Women's Fellowship", "Youth Fellowship", "Children's Fellowship"]
   },
   {
@@ -26,96 +26,68 @@ const FELLOWSHIP_PROGRAMS = [
     badge: 'Leadership & Pastoral Ministry',
     description: "Leadership development initiative equipping pastors to faithfully preach God's Word and disciple believers.",
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png',
-    icon: Compass,
+    icon: Flame,
     highlights: ['Biblical Exegesis', 'Servant Leadership', 'Pastoral Care Training', 'Community Shepherding']
   }
 ];
 
 export default function SpiritualGrowthPage() {
   return (
-    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-20 text-left font-sans">
+    <div className="bg-[#F0EBE5] min-h-screen pb-20 space-y-16 text-left font-sans">
       
-      {/* Hero Header */}
-      <div className="relative h-[65vh] pt-24 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
+      {/* Visual Ministry Header Banner */}
+      <div className="relative h-[50vh] min-h-[380px] pt-20 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
         <Image
-          src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg"
-          alt="Fellowship Department Worship Gathering"
+          src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen23.43.33_fh4xc0.jpg"
+          alt="Fellowship Ministry - The Return Celebration"
           fill
           priority
-          className="object-cover object-center opacity-40"
+          sizes="100vw"
+          className="object-cover object-center opacity-35"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E3975] via-[#0E3975]/60 to-transparent z-0" />
-        
-        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-6">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F0EBE5] via-[#0E3975]/80 to-[#0E3975]/50 z-0" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full border border-white/20 text-[#EAF2FC] text-xs font-mono font-bold uppercase tracking-widest"
+            className="inline-flex items-center gap-2 bg-[#EAF2FC] border border-[#0E3975]/20 px-4 py-1.5 rounded-full text-[#0E3975] mb-1 mx-auto"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#EAF2FC]" />
-            <span>Genesis 3:9</span>
+            <BookOpen className="w-3.5 h-3.5 text-[#0E3975]" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider">Biblical Ministry</span>
           </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-white leading-tight"
-          >
-            Fellowship Department
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-xl font-light text-[#EAF2FC]/90 max-w-2xl mx-auto leading-relaxed"
-          >
-            Restoring People Into A Living Relationship With God
-          </motion.p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
+            Fellowship Ministry
+          </h1>
+          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-2xl mx-auto leading-relaxed font-sans">
+            The Fellowship Ministry exists to restore people into a living relationship with God through worship, discipleship, biblical teaching and Christian community.
+          </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Overview Section */}
-        <section className="bg-white rounded-[32px] p-8 sm:p-14 border border-neutral-200/80 shadow-sm space-y-8">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-3.5 py-1 rounded-full w-fit border border-[#0E3975]/15">
-                Department Mission &amp; Overview
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] leading-tight">
-                Restoring Hearts &amp; Building Community
-              </h2>
-              <p className="text-[#475569] text-sm sm:text-base leading-relaxed font-light font-sans">
-                The Fellowship Department exists to restore people into a living relationship with God through worship, discipleship, biblical teaching and Christian community.
-              </p>
-              <div className="p-4 bg-[#EAF2FC]/60 border border-[#0E3975]/15 rounded-2xl flex items-center gap-3">
-                <Compass className="w-5 h-5 text-[#0E3975] shrink-0" />
-                <p className="text-xs sm:text-sm font-semibold text-[#0E3975] font-display">
-                  &ldquo;And the Lord God called unto Adam, and said unto him, Where art thou?&rdquo; — Genesis 3:9
-                </p>
-              </div>
+        {/* Biblical Foundation Scripture Callout */}
+        <section className="max-w-4xl mx-auto bg-white rounded-[24px] p-6 sm:p-8 border border-neutral-200/80 shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl shrink-0 mt-0.5">
+              <BookOpen className="w-5 h-5" />
             </div>
-
-            <div className="lg:col-span-5 relative aspect-square sm:aspect-video lg:aspect-square rounded-3xl overflow-hidden shadow-md border border-neutral-200 bg-[#0E3975]">
-              <Image
-                src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen23.43.33_fh4xc0.jpg"
-                alt="Worship and Christian community"
-                fill
-                className="object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E3975]/60 via-transparent to-transparent" />
+            <div className="space-y-1.5 text-left">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono uppercase font-bold tracking-wider text-[#0E3975] bg-[#EAF2FC] px-2.5 py-0.5 rounded-full">
+                  Biblical Foundation &mdash; Genesis 3:9
+                </span>
+              </div>
+              <p className="text-base sm:text-lg font-serif italic text-[#0E3975] font-semibold leading-relaxed">
+                &ldquo;But the Lord God called to the man, &lsquo;Where are you?&rsquo;&rdquo;
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Alternating Program Cards Section */}
-        <section className="space-y-16">
+        {/* Core Ministry Programs Section */}
+        <section className="space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
               Core Ministry Programs
@@ -128,7 +100,7 @@ export default function SpiritualGrowthPage() {
             </p>
           </div>
 
-          <div className="space-y-16">
+          <div className="space-y-12">
             {FELLOWSHIP_PROGRAMS.map((prog, idx) => {
               const Icon = prog.icon;
               const isEven = idx % 2 === 0;
@@ -144,7 +116,7 @@ export default function SpiritualGrowthPage() {
                     !isEven ? 'lg:flex-row-reverse' : ''
                   }`}
                 >
-                  {/* Large Image Side */}
+                  {/* Image Side */}
                   <div className={`lg:col-span-6 relative aspect-video sm:aspect-[4/3] rounded-2xl overflow-hidden bg-[#0E3975] shadow-md ${!isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                     <Image
                       src={prog.image}
@@ -160,9 +132,14 @@ export default function SpiritualGrowthPage() {
                   </div>
 
                   {/* Content Side */}
-                  <div className={`lg:col-span-6 space-y-6 text-left ${!isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl w-fit border border-[#0E3975]/15">
-                      <Icon className="w-6 h-6" />
+                  <div className={`lg:col-span-6 space-y-6 ${!isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] rounded-xl">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#0E3975]">
+                        {prog.badge}
+                      </span>
                     </div>
 
                     <h3 className="text-2xl sm:text-3xl font-display font-bold text-[#0E3975]">
@@ -186,46 +163,6 @@ export default function SpiritualGrowthPage() {
                 </motion.div>
               );
             })}
-          </div>
-        </section>
-
-        {/* Ending CTA Section */}
-        <section className="bg-[#0E3975] text-white border border-[#0E3975] rounded-[32px] p-8 sm:p-14 text-center shadow-xl max-w-5xl mx-auto space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] pointer-events-none" />
-          
-          <div className="p-3 bg-white/10 border border-white/20 rounded-full w-fit mx-auto text-white">
-            <Heart className="w-6 h-6 fill-white text-white" />
-          </div>
-
-          <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block bg-white/10 px-4 py-1 rounded-full w-fit mx-auto border border-white/15">
-            The Return Celebration
-          </span>
-
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
-            Grow Together In Christ
-          </h2>
-
-          <p className="text-[#EAF2FC]/90 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
-            Join our fellowship and become part of a community that follows God&apos;s purpose.
-          </p>
-
-          <div className="pt-4 flex justify-center">
-            <a 
-              href="#contact-form"
-              onClick={() => {
-                const el = document.getElementById('contact-form');
-                if (el) {
-                  el.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                  window.location.hash = 'contact';
-                }
-              }} 
-              className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-white text-[#0E3975] font-bold px-8 py-4 rounded-full text-sm shadow-xl transition-all hover:scale-[1.02] cursor-pointer group"
-            >
-              <Heart className="w-4 h-4 fill-[#0E3975] text-[#0E3975]" />
-              <span>Partner With Fellowship</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
           </div>
         </section>
 

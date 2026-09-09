@@ -149,8 +149,7 @@ export default function Hero({ onExploreClick, onPartnerClick }: HeroProps) {
             transition={{ duration: 0.8, delay: 0.4, type: 'spring', stiffness: 50 }}
             className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white mb-6 leading-[1.1]"
           >
-            Welcome to <br />
-            <span className="text-[#EAF2FC] underline decoration-[#EAF2FC]/40 underline-offset-8">The Return Celebration</span> <span className="text-xl sm:text-3xl text-[#EAF2FC]/80 font-mono font-normal">(TRC)</span>
+            Welcome to <span className="text-[#EAF2FC] underline decoration-[#EAF2FC]/40 underline-offset-8">TRC</span>
           </motion.h1>
 
           {/* Description */}

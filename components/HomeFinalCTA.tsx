@@ -10,7 +10,7 @@ interface HomeFinalCTAProps {
 
 export default function HomeFinalCTA({ onPartnerClick, onExploreClick }: HomeFinalCTAProps) {
   return (
-    <section id="final-cta" className="py-28 bg-[#0E3975] text-white relative overflow-hidden text-left">
+    <section id="final-cta" className="py-28 bg-[#0E3975] text-white relative overflow-hidden text-left border-t border-white/10">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-8">
         
         <motion.div

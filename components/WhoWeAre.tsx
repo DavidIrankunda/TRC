@@ -7,22 +7,22 @@ import { School, Users, Landmark, Flame } from 'lucide-react';
 const VALUES = [
   {
     icon: Flame,
-    title: 'Fellowship Department',
+    title: 'Fellowship Ministry',
     desc: 'Spiritual discipleship, scripture study, prayer assemblies, and youth character movements.'
   },
   {
     icon: School,
-    title: 'Education Department',
+    title: 'Education Ministry',
     desc: 'Tuition sponsorships, learning centers, literacy, and digital skill mentorship.'
   },
   {
     icon: Landmark,
-    title: 'Economic Development',
+    title: 'Economic Development Ministry',
     desc: 'Community savings circles, trade skill workshops, and seed micro-grants for families.'
   },
   {
     icon: Users,
-    title: 'Body as God\'s Temple',
+    title: 'Body as God\'s Temple Ministry',
     desc: 'Community wellbeing through nutrition support, housing care, elder assistance, and sports.'
   }
 ];
@@ -59,7 +59,7 @@ export default function WhoWeAre() {
                   </span>
                 </div>
                 <p className="text-[#0E3975] text-sm font-bold mt-1 font-display leading-tight">
-                  Empowering lives through four core departments of holistic restoration.
+                  Empowering lives through four core ministries of holistic restoration.
                 </p>
               </div>
             </motion.div>

@@ -8,15 +8,15 @@ const STORIES = [
   {
     name: "Restoration Story",
     tag: 'Body as God\'s Temple Beneficiary',
-    desc: "A vulnerable family faced extreme hardship and illness until TRC's Body as God's Temple department provided health guidance, practical household support, and compassionate care. Today, the family is restored in health and connected with the Fellowship Department.",
+    desc: "A vulnerable family faced extreme hardship and illness until TRC's Body as God's Temple ministry provided health guidance, practical household support, and compassionate care. Today, the family is restored in health and connected with the Fellowship Ministry.",
     quote: "TRC came into our home with real love and practical health support. They showed us that every life is valuable in God's eyes.",
     image: "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740271/Goshen23.41.16_ebaczx.jpg"
   },
   {
     name: "Youth Educational & Character Journey",
-    tag: 'Education Department',
+    tag: 'Education Ministry',
     desc: "A young learner struggling with school attendance and lack of learning materials was enrolled in TRC's educational support program. Equipped with supplies, tuition sponsorship, and mentorship, the student now achieves top marks.",
-    quote: "The Education Department opened my mind to what is possible through faith and hard work. Today I study with confidence and joy.",
+    quote: "The Education Ministry opened my mind to what is possible through faith and hard work. Today I study with confidence and joy.",
     image: "https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen17.20.08_ppspib.jpg"
   }
 ];
@@ -28,18 +28,18 @@ const TESTIMONIALS = [
     info: "Discipleship Program"
   },
   {
-    quote: "Seeing the Economic Development department support family savings circles has drastically increased self-reliance in our community.",
+    quote: "Seeing the Economic Development ministry support family savings circles has drastically increased self-reliance in our community.",
     author: "Community Representative",
     info: "Local Advisory Council"
   },
   {
-    quote: "The Body as God's Temple department brings health awareness, nutrition guidance, and genuine spiritual care to families.",
+    quote: "The Body as God's Temple ministry brings health awareness, nutrition guidance, and genuine spiritual care to families.",
     author: "Health Outreach Volunteer",
     info: "TRC Health Initiative"
   }
 ];
 
-const DEPARTMENT_IMPACTS = [
+const MINISTRY_IMPACTS = [
   {
     department: "Fellowship & Education",
     coordinates: "Spiritual & Academic Growth",
@@ -100,7 +100,7 @@ export default function ImpactPage() {
             </span>
             <h2 className="text-3xl font-display font-bold text-[#0E3975]">Lives Being Transformed</h2>
             <p className="text-xs sm:text-sm text-[#64748B] font-light mt-2 leading-relaxed">
-              Read accounts from individuals and families whose lives have been renewed through TRC departments.
+              Read accounts from individuals and families whose lives have been renewed through TRC ministries.
             </p>
           </div>
 
@@ -164,7 +164,7 @@ export default function ImpactPage() {
           <div className="absolute top-0 right-0 w-80 h-80 bg-[#EAF2FC]/10 rounded-full blur-[100px] pointer-events-none" />
           
           <div className="text-center max-w-2xl mx-auto space-y-3 relative z-10">
-            <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block">Department Dimensions</span>
+            <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block">Ministry Dimensions</span>
             <h2 className="text-3xl font-display font-bold text-white tracking-tight">Core Impact Focus</h2>
             <p className="text-xs sm:text-sm text-[#EAF2FC]/80 font-light leading-relaxed">
               Serving communities through integrated spiritual, educational, economic, and health frameworks.
@@ -172,7 +172,7 @@ export default function ImpactPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 relative z-10">
-            {DEPARTMENT_IMPACTS.map((dist, idx) => (
+            {MINISTRY_IMPACTS.map((dist, idx) => (
               <div 
                 key={idx}
                 className="bg-white/10 border border-white/15 rounded-2xl p-8 space-y-6 flex flex-col justify-between"
@@ -209,7 +209,7 @@ export default function ImpactPage() {
             </span>
             <h2 className="text-3xl font-display font-bold text-[#0E3975]">Voices From The Field</h2>
             <p className="text-xs sm:text-sm text-[#64748B] font-light mt-2 leading-relaxed">
-              Updates and reflections from participants across TRC departments.
+              Updates and reflections from participants across TRC ministries.
             </p>
           </div>
 

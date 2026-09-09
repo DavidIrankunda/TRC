@@ -31,7 +31,7 @@ const STATS = [
   {
     icon: Heart,
     count: '4',
-    label: 'Core Departments',
+    label: 'Core Ministries',
     sub: 'Fellowship, Education, Economic, Health'
   }
 ];

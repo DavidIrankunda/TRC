@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 const CATEGORIES = [
   {
     id: 'fellowship',
-    title: 'Fellowship Department',
+    title: 'Fellowship Ministry',
     subtitle: 'Spiritual Restoration & Discipleship',
     icon: Flame,
     programs: [
@@ -33,7 +33,7 @@ const CATEGORIES = [
   },
   {
     id: 'education',
-    title: 'Education Department',
+    title: 'Education Ministry',
     subtitle: 'Knowledge, Literacy & Biblical Values',
     icon: BookOpen,
     programs: [
@@ -117,13 +117,13 @@ export default function ProgramsOverview({ activeTabOverride, onTabChange }: { a
         {/* Header Text */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-[#0E3975] font-mono text-xs tracking-widest uppercase font-bold block mb-2 bg-[#EAF2FC] px-3 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-            TRC Departments
+            TRC Ministries
           </span>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] tracking-tight mb-4">
             Four Pillars of Ministry
           </h2>
           <p className="text-[#64748B] font-light text-sm sm:text-base leading-relaxed">
-            The Return Celebration operates through four key departments designed to bring spiritual, educational, economic, and physical restoration.
+            The Return Celebration operates through four key ministries designed to bring spiritual, educational, economic, and physical restoration.
           </p>
         </div>
 

@@ -6,7 +6,7 @@ import { CheckCircle2, Star, Users, Home, School, Landmark } from 'lucide-react'
 
 const CATEGORIES = [
   {
-    title: 'Fellowship Department',
+    title: 'Fellowship Ministry',
     desc: 'Guiding individuals into spiritual discipleship, scripture study, and prayer groups that establish firm biblical foundations.',
     statValue: '1,200+',
     statLabel: 'Discipled Members',
@@ -14,7 +14,7 @@ const CATEGORIES = [
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg'
   },
   {
-    title: 'Education Department',
+    title: 'Education Ministry',
     desc: 'Empowering children with tuition support, school books, literacy, digital competencies, and moral character mentorship.',
     statValue: '450+',
     statLabel: 'Students Supported',
@@ -22,7 +22,7 @@ const CATEGORIES = [
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen17.26.22_jqcs5c.jpg'
   },
   {
-    title: 'Economic Development',
+    title: 'Economic Development Ministry',
     desc: 'Fostering financial self-reliance through savings circles, seed capital micro-grants, and practical trade skill workshops.',
     statValue: '350+',
     statLabel: 'Families Empowered',
@@ -30,7 +30,7 @@ const CATEGORIES = [
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740267/Goshen17.14.40_yjn0he.jpg'
   },
   {
-    title: 'Body as God\'s Temple',
+    title: 'Body as God\'s Temple Ministry',
     desc: 'Promoting community wellbeing through child nutrition support, home housing care, eldercare visits, and family counseling.',
     statValue: '800+',
     statLabel: 'Families Reached',
@@ -52,7 +52,7 @@ export default function HomeImpactSection() {
           </div>
           
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] tracking-tight">
-            Our Departmental Impact
+            Our Ministry Impact
           </h2>
           
           <p className="text-xs sm:text-sm text-[#64748B] font-light mt-3 leading-relaxed">
@@ -110,7 +110,7 @@ export default function HomeImpactSection() {
                       </span>
                     </div>
                     <div className="ml-auto bg-[#EAF2FC] text-[#0E3975] border border-[#0E3975]/15 px-2.5 py-1 rounded-full text-[10px] font-bold font-mono flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> TRC Department
+                      <CheckCircle2 className="w-3.5 h-3.5" /> TRC Ministry
                     </div>
                   </div>
                 </div>

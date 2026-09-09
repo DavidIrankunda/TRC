@@ -2,32 +2,36 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { Heart, BookOpen, Landmark, Shield } from 'lucide-react';
+import { HeartHandshake, BookOpen, Landmark, Shield } from 'lucide-react';
 
-const DEPARTMENTS = [
+const MINISTRIES = [
   {
-    title: 'Fellowship Department',
-    icon: Heart,
+    title: 'Fellowship Ministry',
+    id: 'spiritual-growth',
+    icon: HeartHandshake,
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg',
     subtitle: 'Spiritual Restoration',
     desc: 'Restoring people into a living relationship with God through discipleship, prayer, worship, and Bible studies.'
   },
   {
-    title: 'Education Department',
+    title: 'Education Ministry',
+    id: 'education',
     icon: BookOpen,
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259941/BestKidsGoshen_qxbl8a.jpg',
     subtitle: 'Knowledge & Wisdom',
     desc: 'Preparing individuals through knowledge and biblical values, empowering the next generation with literacy, skills, and godly wisdom.'
   },
   {
-    title: 'Economic Development',
+    title: 'Economic Development Ministry',
+    id: 'economic-development',
     icon: Landmark,
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.36.49_u3dgnq.jpg',
     subtitle: 'Financial Resilience',
     desc: 'Creating self-reliant and financially responsible families through business training, savings groups, and community empowerment.'
   },
   {
-    title: 'Body as God\'s Temple',
+    title: 'Body as God\'s Temple Ministry',
+    id: 'citizen-first',
     icon: Shield,
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.42.01_cchqsy.jpg',
     subtitle: 'Health & Compassion',
@@ -35,9 +39,13 @@ const DEPARTMENTS = [
   }
 ];
 
-export default function HomePillarsSection() {
+interface HomePillarsSectionProps {
+  onMinistryClick?: (page: string) => void;
+}
+
+export default function HomePillarsSection({ onMinistryClick }: HomePillarsSectionProps) {
   return (
-    <section id="departments" className="py-24 bg-[#0E3975] text-white relative overflow-hidden">
+    <section id="ministries" className="py-24 bg-[#0E3975] text-white relative overflow-hidden">
       {/* Visual background elements */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#EAF2FC]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-[-100px] left-[-100px] w-96 h-96 bg-white/5 rounded-full blur-[100px] pointer-events-none" />
@@ -61,7 +69,7 @@ export default function HomePillarsSection() {
             transition={{ duration: 0.6 }}
             className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight mt-3 mb-4"
           >
-            Our Four Key Departments
+            Our Four Key Ministries
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
@@ -70,13 +78,13 @@ export default function HomePillarsSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-[#EAF2FC]/80 font-light text-sm sm:text-base leading-relaxed"
           >
-            Every return deserves a celebration. We restore lives through four interconnected departments built to serve individuals, families, and communities.
+            Every return deserves a celebration. We restore lives through four interconnected ministries built to serve individuals, families, and communities.
           </motion.p>
         </div>
 
         {/* Premium Glass Cards Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {DEPARTMENTS.map((dept, idx) => {
+          {MINISTRIES.map((dept, idx) => {
             const Icon = dept.icon;
             return (
               <motion.div
@@ -85,7 +93,8 @@ export default function HomePillarsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="bg-white/10 backdrop-blur-md rounded-[28px] overflow-hidden border border-white/20 hover:border-[#EAF2FC]/60 hover:bg-white/15 transition-all duration-300 flex flex-col justify-between group h-full shadow-2xl"
+                onClick={() => onMinistryClick?.(dept.id)}
+                className="bg-white/10 backdrop-blur-md rounded-[28px] overflow-hidden border border-white/20 hover:border-[#EAF2FC]/60 hover:bg-white/15 transition-all duration-300 flex flex-col justify-between group h-full shadow-2xl cursor-pointer"
               >
                 <div>
                   {/* Card Visual Header */}
@@ -112,7 +121,7 @@ export default function HomePillarsSection() {
                       <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] rounded-xl shrink-0">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <h3 className="font-display font-bold text-white text-base leading-snug">
+                      <h3 className="font-display font-bold text-white text-base leading-snug group-hover:text-[#EAF2FC] transition-colors">
                         {dept.title}
                       </h3>
                     </div>
@@ -124,8 +133,11 @@ export default function HomePillarsSection() {
                 </div>
 
                 <div className="px-6 pb-5 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-[#EAF2FC]/70 font-mono">
-                  <span>Department 0{idx + 1}</span>
-                  <span className="text-[#EAF2FC] group-hover:underline cursor-pointer">Learn More &rarr;</span>
+                  <span>Ministry 0{idx + 1}</span>
+                  <span className="text-[#EAF2FC] group-hover:underline flex items-center gap-1">
+                    <span>Explore Ministry</span>
+                    <span>&rarr;</span>
+                  </span>
                 </div>
               </motion.div>
             );

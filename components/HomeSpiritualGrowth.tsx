@@ -46,7 +46,7 @@ export default function HomeSpiritualGrowth() {
         {/* Header Block */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-[#0E3975] font-mono text-xs tracking-widest uppercase font-bold block mb-2 bg-[#EAF2FC] px-3 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-            Fellowship Department
+            Fellowship Ministry
           </span>
           
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] tracking-tight">

@@ -1,32 +1,33 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Heart, CheckCircle, Sparkles, Send, ShieldCheck, Users, BookOpen, Landmark, Activity, AlertCircle
+  Heart, CheckCircle, Sparkles, Send, ShieldCheck, Users, BookOpen, Landmark, Activity, AlertCircle, ExternalLink, ArrowRight
 } from 'lucide-react';
 
 const PARTNERSHIP_AREAS = [
   {
-    title: 'Fellowship Department',
+    title: 'Fellowship Ministry',
     icon: Users,
     description: 'Supporting discipleship, worship and spiritual growth.',
     highlights: ['Weekly Worship Gatherings', 'Bible Discipleship', 'Youth & Next-Gen', 'Pastoral Leadership']
   },
   {
-    title: 'Education Department',
+    title: 'Education Ministry',
     icon: BookOpen,
     description: 'Supporting children, students and educational opportunities.',
     highlights: ['Zero Child Dropout', 'English Pathway', 'High School Outreaches', 'Student Supplies']
   },
   {
-    title: 'Economic Development Department',
+    title: 'Economic Development Ministry',
     icon: Landmark,
     description: 'Supporting entrepreneurship, savings and financial empowerment.',
     highlights: ['TRC Christian Fund', 'Village Savings Groups', 'Gift Festival', 'Small Business Mentorship']
   },
   {
-    title: 'Body As God\'s Temple Department',
+    title: 'Body As God\'s Temple Ministry',
     icon: Activity,
     description: 'Supporting health, elderly care, housing and community wellbeing.',
     highlights: ['Elderly Nursing Home', 'Homes for Families', 'TRC Sports Outreach', 'Gospel Cup Tournament']
@@ -39,7 +40,7 @@ export default function PartnerPage() {
     organization: '',
     email: '',
     phone: '',
-    department: 'Fellowship Department',
+    department: 'Fellowship Ministry',
     departmentOther: '',
     supportType: 'Financial Support',
     supportTypeOther: '',
@@ -102,7 +103,7 @@ export default function PartnerPage() {
           organization: '',
           email: '',
           phone: '',
-          department: 'Fellowship Department',
+          department: 'Fellowship Ministry',
           departmentOther: '',
           supportType: 'Financial Support',
           supportTypeOther: '',
@@ -147,7 +148,7 @@ export default function PartnerPage() {
             Expand God&apos;s Work Together
           </h2>
           <p className="text-[#475569] text-sm sm:text-base font-light leading-relaxed font-sans max-w-2xl mx-auto">
-            Your partnership helps us expand discipleship, education, economic empowerment and community transformation initiatives across all four ministry departments.
+            Your partnership helps us expand discipleship, education, economic empowerment and community transformation initiatives across all four ministries.
           </p>
         </section>
 
@@ -158,7 +159,7 @@ export default function PartnerPage() {
               Impact Sectors
             </span>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#0E3975]">
-              Partnership Departments
+              Partnership Ministries
             </h2>
           </div>
 
@@ -190,6 +191,69 @@ export default function PartnerPage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+ 
+        {/* Official Ministry & Church Partners Section */}
+        <section className="bg-white rounded-[32px] p-8 sm:p-12 border border-neutral-200/80 shadow-sm max-w-4xl mx-auto text-left space-y-8">
+          <div className="text-center space-y-2 max-w-xl mx-auto">
+            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-3.5 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
+              Kingdom Alliances
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#0E3975]">
+              Official Ministry &amp; Church Partners
+            </h2>
+            <p className="text-[#64748B] text-xs sm:text-sm font-light leading-relaxed font-sans">
+              We collaborate with churches and strategic partners that share our commitment to spiritual restoration, youth sponsorship, and community care.
+            </p>
+          </div>
+
+          <div className="bg-[#FAF9F6] border border-neutral-200/80 rounded-[28px] p-6 sm:p-8 relative group">
+            <div className="absolute top-6 right-6 text-[#64748B] group-hover:text-[#0E3975] transition-colors">
+              <ExternalLink className="w-4 h-4" />
+            </div>
+
+            <div className="mb-6 flex items-center justify-start">
+              <a 
+                href="https://www.thepointlewiston.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="relative w-48 h-14 block hover:scale-102 transition-transform duration-300"
+              >
+                <Image
+                  src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781521345/wtp-logo_orig_iv5ue2.png"
+                  alt="The Point Church Logo"
+                  fill
+                  sizes="192px"
+                  className="object-contain object-left"
+                  referrerPolicy="no-referrer"
+                />
+              </a>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="text-lg sm:text-xl font-display font-bold text-[#0E3975] flex items-center gap-2">
+                The Point Church
+                <span className="text-[10px] bg-[#EAF2FC] text-[#0E3975] border border-[#0E3975]/15 font-mono font-bold tracking-wider px-2.5 py-0.5 rounded-full uppercase">
+                  Partner
+                </span>
+              </h3>
+              <p className="text-[#475569] font-light text-xs sm:text-sm leading-relaxed font-sans">
+                The Point Church is a faith-centered community collaborating with The Return Celebration (TRC) to bring spiritual hope, student sponsorships, and community care to families in Maine and globally.
+              </p>
+              
+              <div className="pt-3 border-t border-neutral-200">
+                <a 
+                  href="https://www.thepointlewiston.com/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#0E3975] font-bold hover:underline"
+                >
+                  <span>Visit website</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -308,7 +372,7 @@ export default function PartnerPage() {
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">
-                      Partnership Department <span className="text-rose-500">*</span>
+                      Partnership Ministry <span className="text-rose-500">*</span>
                     </label>
                     <select
                       name="department"
@@ -317,10 +381,10 @@ export default function PartnerPage() {
                       onChange={handleInputChange}
                       className="w-full bg-[#FAF9F6] border border-neutral-200 focus:bg-white focus:border-[#0E3975] px-4 py-3 rounded-xl text-xs sm:text-sm focus:outline-none text-[#1E293B]"
                     >
-                      <option value="Fellowship Department">Fellowship Department</option>
-                      <option value="Education Department">Education Department</option>
-                      <option value="Economic Development Department">Economic Development Department</option>
-                      <option value="Body As God's Temple Department">Body As God&apos;s Temple Department</option>
+                      <option value="Fellowship Ministry">Fellowship Ministry</option>
+                      <option value="Education Ministry">Education Ministry</option>
+                      <option value="Economic Development Ministry">Economic Development Ministry</option>
+                      <option value="Body As God's Temple Ministry">Body As God&apos;s Temple Ministry</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>
@@ -355,7 +419,7 @@ export default function PartnerPage() {
                       className="overflow-hidden"
                     >
                       <label className="text-xs uppercase font-mono tracking-wider text-[#64748B] font-bold block mb-1.5">
-                        Specify Department <span className="text-rose-500">*</span>
+                        Specify Ministry <span className="text-rose-500">*</span>
                       </label>
                       <input
                         type="text"

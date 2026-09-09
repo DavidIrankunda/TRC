@@ -7,37 +7,37 @@ import { Plus } from 'lucide-react';
 const CELLS = [
   {
     title: 'Worship & Prayer Assemblies',
-    category: 'Fellowship Department',
+    category: 'Fellowship Ministry',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.34.35_1_tbsdou.jpg',
     sizeClass: 'md:col-span-2 lg:col-span-4'
   },
   {
     title: 'Student Education & STEM',
-    category: 'Education Department',
+    category: 'Education Ministry',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259941/BestKidsGoshen_qxbl8a.jpg',
     sizeClass: 'md:col-span-1 lg:col-span-4'
   },
   {
     title: 'Family Micro-Grants & Trade',
-    category: 'Economic Development',
+    category: 'Economic Development Ministry',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740267/Goshen17.14.40_yjn0he.jpg',
     sizeClass: 'md:col-span-1 lg:col-span-4'
   },
   {
     title: 'Community Housing Support',
-    category: 'Body as God\'s Temple',
+    category: 'Body as God\'s Temple Ministry',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740271/Goshen23.41.16_ebaczx.jpg',
     sizeClass: 'md:col-span-1 lg:col-span-4'
   },
   {
     title: 'Leadership Mentorship',
-    category: 'Fellowship Department',
+    category: 'Fellowship Ministry',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png',
     sizeClass: 'md:col-span-1 lg:col-span-4'
   },
   {
     title: 'Youth Athletic Club',
-    category: 'Body as God\'s Temple',
+    category: 'Body as God\'s Temple Ministry',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782829995/fcgoshen_tcpzj5.jpg',
     sizeClass: 'md:col-span-2 lg:col-span-4'
   }
@@ -57,7 +57,7 @@ export default function HomeCommunitiesGrid() {
             Communities We Are Building
           </h2>
           <p className="text-xs sm:text-sm text-[#64748B] font-light leading-relaxed font-sans">
-            A visual overview of our four operational departments working in harmony to restore lives.
+            A visual overview of our four operational ministries working in harmony to restore lives.
           </p>
         </div>
 

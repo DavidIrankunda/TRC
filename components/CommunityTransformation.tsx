@@ -7,28 +7,28 @@ const HIGHLIGHTS = [
   {
     icon: Home,
     title: 'Spiritual Discipleship & Care',
-    subtitle: 'Fellowship Department',
+    subtitle: 'Fellowship Ministry',
     desc: 'Guiding individuals into deep spiritual renewal, regular scripture study, and prayer groups that build lasting faith.',
     stat: '1,200+ Discipled'
   },
   {
     icon: Trophy,
     title: 'Knowledge & Academic Values',
-    subtitle: 'Education Department',
+    subtitle: 'Education Ministry',
     desc: 'Empowering children and youth with literacy, tuition support, digital skills, and character mentorship.',
     stat: '450+ Students Supported'
   },
   {
     icon: Coins,
     title: 'Family Micro-Savings & Trade',
-    subtitle: 'Economic Development',
+    subtitle: 'Economic Development Ministry',
     desc: 'Forming local savings circles and supplying seed capital to help households achieve financial self-reliance.',
     stat: '350+ Families Empowered'
   },
   {
     icon: Users2,
     title: 'Health, Care & Elder Outreach',
-    subtitle: 'Body as God\'s Temple',
+    subtitle: 'Body as God\'s Temple Ministry',
     desc: 'Promoting community wellbeing through health outreach, elderly assistance, nutrition care, and family counseling.',
     stat: '800+ Families Reached'
   }
@@ -48,7 +48,7 @@ export default function CommunityTransformation() {
               Holistic Impact
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] tracking-tight leading-tight">
-              Transforming Communities Through Four Core Departments
+              Transforming Communities Through Four Core Ministries
             </h2>
             <p className="text-[#475569] font-light leading-relaxed text-sm sm:text-base">
               True Christian service manifests in holistic renewal. The Return Celebration (TRC) brings transformation across spiritual fellowship, education, family economics, and body wellbeing.

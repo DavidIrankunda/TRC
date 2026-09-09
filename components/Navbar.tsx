@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Menu, X, ChevronRight, ChevronDown, Compass, Shield, BookOpen, Star, Landmark } from 'lucide-react';
+import { Menu, X, ChevronRight, ChevronDown, Compass, Shield, BookOpen, Landmark } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
 
@@ -15,38 +15,32 @@ interface NavbarProps {
 const NAV_ITEMS = [
   { label: 'Home', value: 'home' },
   { label: 'About', value: 'about' },
-  { label: 'Departments', value: 'departments' },
+  { label: 'Ministries', value: 'departments' },
   { label: 'Contact', value: 'contact' },
 ];
 
 const MEGA_MENUS: Record<string, any> = {
-  about: [
-    { title: "Core Purpose", subtitle: "Returning people to God's agenda", icon: Compass },
-    { title: "Mission & Vision", subtitle: "Restoring fellowship & transforming lives", icon: Star },
-    { title: "Our Foundation", subtitle: "Anchored on Luke 15:24", icon: Landmark },
-    { title: "Global Impact", subtitle: "Building strong families and communities", icon: BookOpen }
-  ],
   departments: [
     {
-      title: "Fellowship Department",
+      title: "Fellowship Ministry",
       description: "Restoring people into fellowship with God through worship, discipleship and Bible study.",
       link: "spiritual-growth",
       icon: Compass
     },
     {
-      title: "Education Department",
+      title: "Education Ministry",
       description: "Equipping minds with godly wisdom, scholarship support and English pathway guidance.",
       link: "education",
       icon: BookOpen
     },
     {
-      title: "Economic Development Department",
+      title: "Economic Development Ministry",
       description: "Empowering families through Christian micro-capital, entrepreneurship and job skills.",
       link: "economic-development",
       icon: Landmark
     },
     {
-      title: "Body as God's Temple Department",
+      title: "Body as God's Temple Ministry",
       description: "Promoting physical health, dignified home construction and youth athletics.",
       link: "citizen-first",
       icon: Shield
@@ -126,7 +120,8 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
 
     if (page === 'partner') {
       setHoveredMenu(null);
-      onPartnerClick();
+      setActivePage('partner');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -144,13 +139,8 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
     }
 
     if (page === 'about') {
-      if (subItem) {
-        setActivePage('about');
-        const formattedId = subItem.toLowerCase().replace(/[^a-z0-9]/g, '-');
-        setScrollTarget({ id: formattedId, block: 'start' });
-      } else {
-        setHoveredMenu(prev => prev === 'about' ? null : 'about');
-      }
+      setActivePage('about');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
@@ -172,17 +162,16 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
         style={{ width: `${scrollProgress}%` }}
       />
 
-      {/* Outside backdrop for touch devices when dropdown is open */}
+      {/* Outside backdrop for touch/click outside to dismiss dropdown */}
       {hoveredMenu && (
         <div 
-          className="fixed inset-0 z-30 bg-black/5 md:bg-transparent"
+          className="fixed inset-0 z-30 bg-black/10"
           onClick={() => setHoveredMenu(null)}
         />
       )}
 
       {/* Primary Header Glassmorphic Wrapper */}
       <header
-        onMouseLeave={() => setHoveredMenu(null)}
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full border-b px-4 sm:px-8 md:px-12 py-3',
           'bg-[rgba(255,255,255,0.95)] backdrop-blur-md border-[rgba(0,0,0,0.06)] shadow-[0_4px_30px_rgba(0,0,0,0.08)]'
@@ -190,37 +179,29 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
       >
         <div className="max-w-7xl mx-auto w-full relative">
           <div className="flex items-center justify-between h-14">
-            {/* Logo and signature typography */}
+            {/* Brand Logo */}
             <div 
-              className="flex items-center cursor-pointer group"
+              className="flex items-center cursor-pointer group shrink-0"
               onClick={() => {
                 setHoveredMenu(null);
                 setActivePage('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
-              <div className="relative w-[44px] h-[44px] md:w-[52px] md:h-[52px] mr-3 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-10 sm:h-12 w-32 sm:w-40 transition-transform duration-300 group-hover:scale-[1.02]">
                 <Image
-                  src="https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png"
-                  alt="The Return Celebration (TRC) Logo"
+                  src="https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png"
+                  alt="TCM"
                   fill
-                  sizes="(max-width: 768px) 44px, 52px"
+                  sizes="(max-width: 640px) 128px, 160px"
                   priority
-                  className="object-contain"
+                  className="object-contain object-left"
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <div className="flex flex-col font-display">
-                <span className="text-xl font-bold tracking-wide text-[#0E3975] group-hover:text-[#082652] transition-colors">
-                  TRC
-                </span>
-                <span className="text-[10px] tracking-widest font-mono text-[#0E3975] -mt-1 uppercase font-bold">
-                  The Return Celebration
-                </span>
-              </div>
             </div>
 
-            {/* Desktop Navigation Menu Links */}
+            {/* Desktop Navigation Menu Links (Centered) */}
             <nav className="hidden md:flex items-center justify-center space-x-2 h-full md:absolute md:left-1/2 md:-translate-x-1/2">
               {NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.value || 
@@ -232,7 +213,6 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                   <div
                     key={item.value}
                     className="relative py-2"
-                    onMouseEnter={() => hasMega ? setHoveredMenu(item.value) : setHoveredMenu(null)}
                   >
                     <button
                       onClick={(e) => {
@@ -270,6 +250,21 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
               })}
             </nav>
 
+            {/* Desktop Right Action: Partner With Us */}
+            <div className="hidden md:flex items-center">
+              <button
+                onClick={() => handleNavClick('partner')}
+                className={cn(
+                  'px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer shadow-sm',
+                  activePage === 'partner'
+                    ? 'bg-[#0E3975] text-white ring-2 ring-[#0E3975]/30'
+                    : 'bg-[#0E3975] hover:bg-[#082652] text-white hover:shadow-md'
+                )}
+              >
+                Partner With Us
+              </button>
+            </div>
+
             {/* Mobile hamburger menu trigger */}
             <div className="md:hidden flex items-center">
               <button
@@ -297,74 +292,39 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
                 className="w-full max-w-[1200px] bg-white border border-neutral-100 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-[24px] pointer-events-auto overflow-hidden text-left"
-                onMouseEnter={() => setHoveredMenu(hoveredMenu)}
-                onMouseLeave={() => setHoveredMenu(null)}
               >
-                {hoveredMenu === 'about' ? (
-                  <div className="max-w-7xl mx-auto px-6 sm:px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-                    {MEGA_MENUS.about.map((item: any) => {
-                      const Icon = item.icon;
-                      return (
-                        <div
-                          key={item.title}
-                          onClick={() => {
-                            setHoveredMenu(null);
-                            handleNavClick('about', item.title);
-                          }}
-                          className="group relative bg-[#FAF9F6] hover:bg-white border border-neutral-100 hover:border-[#0E3975]/30 rounded-[20px] p-6 transition-all duration-300 cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_35px_rgba(14,57,117,0.06)] flex flex-col justify-between min-h-[140px]"
-                        >
-                          <div>
-                            <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] group-hover:bg-[#0E3975] group-hover:text-white rounded-xl w-fit mb-4 transition-all duration-300">
-                              <Icon className="w-4 h-4" />
-                            </div>
-                            <h4 className="text-sm font-semibold text-[#0E3975] group-hover:text-[#082652] transition-colors duration-300 font-sans">
-                              {item.title}
-                            </h4>
-                            <p className="text-[11px] text-[#64748B] font-light mt-1.5 leading-relaxed font-sans">
-                              {item.subtitle}
-                            </p>
+                <div className="max-w-7xl mx-auto px-6 sm:px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                  {MEGA_MENUS.departments.map((item: any) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.title}
+                        onClick={() => {
+                          setHoveredMenu(null);
+                          handleProgramItemClick(item);
+                        }}
+                        className="group relative bg-[#FAF9F6] hover:bg-white border border-neutral-100 hover:border-[#0E3975]/30 rounded-[20px] p-6 transition-all duration-300 cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_35px_rgba(14,57,117,0.06)] flex flex-col justify-between min-h-[170px]"
+                      >
+                        <div>
+                          <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] group-hover:bg-[#0E3975] group-hover:text-white rounded-xl w-fit mb-4 transition-all duration-300">
+                            <Icon className="w-4 h-4" />
                           </div>
-                          <div className="flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider text-[#0E3975] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 mt-4 uppercase">
-                            <span>Explore</span>
-                            <ChevronRight className="w-3 h-3" />
-                          </div>
+                          <h4 className="text-sm font-semibold text-[#0E3975] group-hover:text-[#082652] transition-colors duration-300 font-sans">
+                            {item.title}
+                          </h4>
+                          <p className="text-[11px] text-[#64748B] font-light mt-1.5 leading-relaxed font-sans">
+                            {item.description}
+                          </p>
                         </div>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <div className="max-w-7xl mx-auto px-6 sm:px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-                    {MEGA_MENUS.departments.map((item: any) => {
-                      const Icon = item.icon;
-                      return (
-                        <div
-                          key={item.title}
-                          onClick={() => {
-                            handleProgramItemClick(item);
-                          }}
-                          className="group relative bg-[#FAF9F6] hover:bg-white border border-neutral-100 hover:border-[#0E3975]/30 rounded-[20px] p-6 transition-all duration-300 cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_35px_rgba(14,57,117,0.06)] flex flex-col justify-between min-h-[170px]"
-                        >
-                          <div>
-                            <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] group-hover:bg-[#0E3975] group-hover:text-white rounded-xl w-fit mb-4 transition-all duration-300">
-                              <Icon className="w-4 h-4" />
-                            </div>
-                            <h4 className="text-sm font-semibold text-[#0E3975] group-hover:text-[#082652] transition-colors duration-300 font-sans">
-                              {item.title}
-                            </h4>
-                            <p className="text-[11px] text-[#64748B] font-light mt-1.5 leading-relaxed font-sans">
-                              {item.description}
-                            </p>
-                          </div>
-                          
-                          <div className="flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider text-[#0E3975] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 mt-4 uppercase">
-                            <span>Explore Department</span>
-                            <ChevronRight className="w-3 h-3" />
-                          </div>
+                        
+                        <div className="flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider text-[#0E3975] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 mt-4 uppercase">
+                          <span>Explore Ministry</span>
+                          <ChevronRight className="w-3 h-3" />
                         </div>
-                      );
-                    })}
-                  </div>
-                )}
+                      </div>
+                    );
+                  })}
+                </div>
               </motion.div>
             </div>
           )}
@@ -446,6 +406,21 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                   </div>
                 );
               })}
+
+              {/* Mobile Drawer Partner CTA */}
+              <div className="pt-3 mt-2 border-t border-neutral-100">
+                <button
+                  onClick={() => handleNavClick('partner')}
+                  className={cn(
+                    'w-full py-3.5 px-4 rounded-xl text-center text-sm font-bold transition-all cursor-pointer shadow-sm',
+                    activePage === 'partner'
+                      ? 'bg-[#0E3975] text-white ring-2 ring-[#0E3975]/30'
+                      : 'bg-[#0E3975] hover:bg-[#082652] text-white'
+                  )}
+                >
+                  Partner With Us
+                </button>
+              </div>
             </div>
           </motion.div>
         )}

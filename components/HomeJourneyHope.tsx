@@ -7,28 +7,28 @@ const STEPS = [
   {
     phase: 'Phase 01',
     title: 'Faith & Spiritual Renewal',
-    label: 'Fellowship Department',
+    label: 'Fellowship Ministry',
     desc: 'Spiritual foundation in Christ, regular scripture study, and prayer groups that build lasting moral conviction.',
     icon: Heart
   },
   {
     phase: 'Phase 02',
     title: 'Education & Literacy',
-    label: 'Education Department',
+    label: 'Education Ministry',
     desc: 'Empowering children with tuition support, school supplies, computer skills, and character mentorship.',
     icon: BookOpen
   },
   {
     phase: 'Phase 03',
     title: 'Economic Empowerment',
-    label: 'Economic Development',
+    label: 'Economic Development Ministry',
     desc: 'Creating savings circles, micro-grants, and vocational trade skills so families achieve self-reliance.',
     icon: Compass
   },
   {
     phase: 'Phase 04',
     title: 'Health & Community Care',
-    label: 'Body as God\'s Temple',
+    label: 'Body as God\'s Temple Ministry',
     desc: 'Promoting community health through nutrition support, housing care, elder assistance, and family counseling.',
     icon: Users
   }

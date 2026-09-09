@@ -31,23 +31,15 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
               className="flex items-center cursor-pointer group"
               onClick={() => onLinkClick('home')}
             >
-              <div className="relative w-12 h-12 mr-3 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-12 w-44 transition-transform duration-300 group-hover:scale-[1.02]">
                 <Image
-                  src="https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png"
-                  alt="The Return Celebration (TRC) Logo"
+                  src="https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png"
+                  alt="TCM"
                   fill
-                  sizes="48px"
-                  className="object-contain"
+                  sizes="176px"
+                  className="object-contain object-left"
                   referrerPolicy="no-referrer"
                 />
-              </div>
-              <div className="flex flex-col font-display text-left">
-                <span className="text-xl font-bold tracking-wide text-[#0E3975] group-hover:text-[#082652] transition-colors">
-                  TRC
-                </span>
-                <span className="text-[10px] tracking-widest font-mono text-[#0E3975] -mt-1 uppercase font-bold">
-                  The Return Celebration
-                </span>
               </div>
             </div>
 
@@ -72,7 +64,7 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
             <ul className="space-y-2.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               {[
                 { label: 'About', value: 'about' },
-                { label: 'Departments', value: 'spiritual-growth' },
+                { label: 'Ministries', value: 'spiritual-growth' },
                 { label: 'Partner With Us', value: 'partner' },
                 { label: 'Contact', value: 'contact' }
               ].map((link) => (
@@ -96,10 +88,10 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
             </ul>
           </div>
 
-          {/* Section 3: Strategic Departments */}
+          {/* Section 3: Strategic Ministries */}
           <div className="lg:col-span-3 space-y-4 text-left">
             <h4 className="text-xs font-mono font-bold text-[#0E3975] uppercase tracking-wider relative pb-2 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-6 after:bg-[#0E3975]">
-              Departments
+              Ministries
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               {[

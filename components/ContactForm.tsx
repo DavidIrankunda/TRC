@@ -240,11 +240,11 @@ export default function ContactForm() {
                       className="w-full bg-white border border-neutral-200 focus:border-[#0E3975] px-4 py-3.5 rounded-xl text-sm focus:outline-none transition-all text-[#0E3975]"
                     >
                       <option value="General Inquiry">General Inquiry</option>
-                      <option value="Become a Partner">Partnering & Sponsorship</option>
-                      <option value="Fellowship Programs">Fellowship Department</option>
-                      <option value="Education Department">Education Department</option>
-                      <option value="Economic Development">Economic Development</option>
-                      <option value="Community Wellbeing">Body as God&apos;s Temple</option>
+                      <option value="Become a Partner">Partnering &amp; Sponsorship</option>
+                      <option value="Fellowship Ministry">Fellowship Ministry</option>
+                      <option value="Education Ministry">Education Ministry</option>
+                      <option value="Economic Development Ministry">Economic Development Ministry</option>
+                      <option value="Body as God's Temple Ministry">Body as God&apos;s Temple Ministry</option>
                       <option value="Other">Other (Please Specify)</option>
                     </select>
                   </div>

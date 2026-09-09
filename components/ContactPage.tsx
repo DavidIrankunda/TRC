@@ -15,15 +15,15 @@ const FAQS = [
   },
   {
     q: 'What are the primary focus areas of TRC?',
-    a: 'TRC serves through four dedicated departments: 1) Fellowship Department, 2) Education Department, 3) Economic Development Department, and 4) Body as God\'s Temple Department (Health & Community Wellbeing).'
+    a: 'TRC serves through four dedicated ministries: 1) Fellowship Ministry, 2) Education Ministry, 3) Economic Development Ministry, and 4) Body as God\'s Temple Ministry (Health & Community Wellbeing).'
   },
   {
     q: 'How can our church or organization partner with TRC?',
     a: 'We welcome church and organizational alliances. Partners can collaborate on discipleship initiatives, educational support, community health outreach, and family economic programs.'
   },
   {
-    q: 'How can I support a specific department?',
-    a: 'When making a pledge or contribution, you can designate your support for any of our four core departments or general ministry operations.'
+    q: 'How can I support a specific ministry?',
+    a: 'When making a pledge or contribution, you can designate your support for any of our four core ministries or general ministry operations.'
   }
 ];
 
@@ -317,10 +317,10 @@ export default function ContactPage() {
                           className="w-full bg-[#FAF9F6] border border-neutral-200 focus:bg-white focus:border-[#0E3975] px-4 py-3.5 rounded-xl text-xs sm:text-sm focus:outline-none text-[#1E293B] transition-all font-sans"
                         >
                           <option value="General Inquiry">General Inquiry</option>
-                          <option value="Fellowship Department">Fellowship Department</option>
-                          <option value="Education Department">Education Department</option>
-                          <option value="Economic Development Department">Economic Development Department</option>
-                          <option value="Body As God's Temple Department">Body As God&apos;s Temple Department</option>
+                          <option value="Fellowship Ministry">Fellowship Ministry</option>
+                          <option value="Education Ministry">Education Ministry</option>
+                          <option value="Economic Development Ministry">Economic Development Ministry</option>
+                          <option value="Body As God's Temple Ministry">Body As God&apos;s Temple Ministry</option>
                           <option value="Partnership & Sponsorship">Partnership &amp; Sponsorship</option>
                           <option value="Prayer Request">Prayer Request</option>
                           <option value="Other">Other</option>

@@ -54,7 +54,7 @@ const PROGRAMS: ProgramItem[] = [
         number: '4',
         title: "TRC Worship Celebration",
         time: "Monthly Assembly",
-        desc: "A united worship celebration bringing together all departments and community members."
+        desc: "A united worship celebration bringing together all ministries and community members."
       }
     ],
     story: '',
@@ -63,7 +63,7 @@ const PROGRAMS: ProgramItem[] = [
     accentText: '1,200+ Discipled'
   },
   {
-    tag: 'Education Department',
+    tag: 'Education Ministry',
     title: 'Knowledge & Values Program',
     desc: 'Empowering children and youth with literacy, digital competencies, school sponsorships, and character mentorship so no student drops out due to financial limitations.',
     story: '“TRC sponsorship allowed me to remain in school and focus on my studies with confidence and dignity.”',
@@ -100,7 +100,7 @@ export default function HomeFeaturedPrograms() {
         <div className="max-w-3xl mx-auto text-center mb-20">
           <div className="inline-flex items-center gap-1.5 bg-[#EAF2FC] border border-[#0E3975]/15 px-3 py-1 rounded-full text-[#0E3975] mb-3">
             <Heart className="w-3.5 h-3.5 fill-[#0E3975]" />
-            <span className="text-[10px] font-mono tracking-widest font-bold uppercase">Department Highlights</span>
+            <span className="text-[10px] font-mono tracking-widest font-bold uppercase">Ministry Highlights</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] tracking-tight">
             Real Stories, Practical Transformation

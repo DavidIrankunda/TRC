@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { Landmark, Coins, Sparkles, Heart, Compass, ArrowRight, CheckCircle2, Award } from 'lucide-react';
+import { BookOpen, Landmark, ShieldCheck, Sparkles } from 'lucide-react';
 
 const ECONOMIC_PROGRAMS = [
   {
@@ -10,6 +10,7 @@ const ECONOMIC_PROGRAMS = [
     badge: 'Entrepreneurship & Micro-Capital',
     description: 'A Christian economic empowerment initiative providing business start-up support, entrepreneurship training, financial literacy, and mentoring for aspiring entrepreneurs.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782833408/businessclass_nfc4l3.jpg',
+    icon: Landmark,
     highlights: ['Business Start-up Support', 'Financial Literacy Training', 'Entrepreneurship Mentorship', 'Christian Stewardship']
   },
   {
@@ -17,6 +18,7 @@ const ECONOMIC_PROGRAMS = [
     badge: 'Community Cooperatives',
     description: 'Community-based savings and lending groups promoting saving culture, financial accountability, mutual support, and sustainable household development.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782833572/savingGroup_deoi8z.jpg',
+    icon: ShieldCheck,
     highlights: ['Community Savings Culture', 'Low-Interest Internal Loans', 'Financial Accountability', 'Household Stability']
   },
   {
@@ -24,109 +26,83 @@ const ECONOMIC_PROGRAMS = [
     badge: 'Creativity & Talent Showcase',
     description: 'A community celebration discovering and developing God-given talents, creativity, innovation, entrepreneurship, and leadership among youth and families.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353742/f4d2ada7-9513-4142-8724-79e60f61d341.png',
+    icon: Sparkles,
     highlights: ['Talent Discovery', 'Youth Innovation', 'Creative Arts & Crafts', 'Leadership Recognition']
   }
 ];
 
 export default function EconomicDevelopmentPage() {
   return (
-    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-20 text-left font-sans">
+    <div className="bg-[#F0EBE5] min-h-screen pb-20 space-y-16 text-left font-sans">
       
-      {/* Hero Header */}
-      <div className="relative h-[65vh] pt-24 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
+      {/* Visual Ministry Header Banner */}
+      <div className="relative h-[50vh] min-h-[380px] pt-20 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
         <Image
           src="https://res.cloudinary.com/dodxlcehh/image/upload/v1782833408/businessclass_nfc4l3.jpg"
-          alt="Economic Development Entrepreneurship Training"
+          alt="Economic Development Ministry - The Return Celebration"
           fill
           priority
-          className="object-cover object-center opacity-40"
+          sizes="100vw"
+          className="object-cover object-center opacity-35"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E3975] via-[#0E3975]/60 to-transparent z-0" />
-        
-        <div className="relative z-10 max-w-5xl mx-auto px-4 text-center space-y-6">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F0EBE5] via-[#0E3975]/80 to-[#0E3975]/50 z-0" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full border border-white/20 text-[#EAF2FC] text-xs font-mono font-bold uppercase tracking-widest"
+            className="inline-flex items-center gap-2 bg-[#EAF2FC] border border-[#0E3975]/20 px-4 py-1.5 rounded-full text-[#0E3975] mb-1 mx-auto"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#EAF2FC]" />
-            <span>Genesis 2:15</span>
+            <BookOpen className="w-3.5 h-3.5 text-[#0E3975]" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider">Biblical Ministry</span>
           </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-6xl font-display font-bold tracking-tight text-white leading-tight"
-          >
-            Economic Development Department
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-base sm:text-xl font-light text-[#EAF2FC]/90 max-w-2xl mx-auto leading-relaxed"
-          >
-            Equipping individuals and families to become financially responsible, productive, and self-reliant through biblical stewardship and entrepreneurship.
-          </motion.p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
+            Economic Development Ministry
+          </h1>
+          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-2xl mx-auto leading-relaxed font-sans">
+            TRC believes economic empowerment is part of restoring people into God&apos;s purpose. We provide opportunities that encourage responsibility, entrepreneurship and sustainable development.
+          </p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Intro Section */}
-        <section className="bg-white rounded-[32px] p-8 sm:p-14 border border-neutral-200/80 shadow-sm space-y-8">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-3.5 py-1 rounded-full w-fit border border-[#0E3975]/15">
-                Department Mission
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975] leading-tight">
-                Empowering Families Through Economic Transformation
-              </h2>
-              <p className="text-[#475569] text-sm sm:text-base leading-relaxed font-light font-sans">
-                TRC believes economic empowerment is part of restoring people into God&apos;s purpose. We provide opportunities that encourage responsibility, entrepreneurship and sustainable development.
-              </p>
-              <div className="p-4 bg-[#EAF2FC]/60 border border-[#0E3975]/15 rounded-2xl flex items-center gap-3">
-                <Compass className="w-5 h-5 text-[#0E3975] shrink-0" />
-                <p className="text-xs sm:text-sm font-semibold text-[#0E3975] font-display">
-                  &ldquo;And the Lord God took the man, and put him into the garden of Eden to dress it and to keep it.&rdquo; — Genesis 2:15
-                </p>
-              </div>
+        {/* Biblical Foundation Scripture Callout */}
+        <section className="max-w-4xl mx-auto bg-white rounded-[24px] p-6 sm:p-8 border border-neutral-200/80 shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl shrink-0 mt-0.5">
+              <BookOpen className="w-5 h-5" />
             </div>
-
-            <div className="lg:col-span-5 relative aspect-square sm:aspect-video lg:aspect-square rounded-3xl overflow-hidden shadow-md border border-neutral-200 bg-[#0E3975]">
-              <Image
-                src="https://res.cloudinary.com/dodxlcehh/image/upload/v1782833572/savingGroup_deoi8z.jpg"
-                alt="Village Savings Group gathering"
-                fill
-                className="object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E3975]/60 via-transparent to-transparent" />
+            <div className="space-y-1.5 text-left">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono uppercase font-bold tracking-wider text-[#0E3975] bg-[#EAF2FC] px-2.5 py-0.5 rounded-full">
+                  Biblical Foundation &mdash; Genesis 2:15
+                </span>
+              </div>
+              <p className="text-base sm:text-lg font-serif italic text-[#0E3975] font-semibold leading-relaxed">
+                &ldquo;The Lord God took the man and put him in the Garden of Eden to work it and take care of it.&rdquo;
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Programs */}
-        <section className="space-y-16">
+        {/* Core Ministry Programs */}
+        <section className="space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-              Core Initiatives
+              Core Ministry Programs
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
-              Economic Programs
+              Economic Development Initiatives
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] font-light leading-relaxed">
-              Establishing community savings groups, enterprise mentorship, and talent celebrations.
+              Equipping families and entrepreneurs with financial literacy, community cooperatives, and innovation platforms.
             </p>
           </div>
 
-          <div className="space-y-16">
+          <div className="space-y-12">
             {ECONOMIC_PROGRAMS.map((prog, idx) => {
+              const Icon = prog.icon;
               const isEven = idx % 2 === 0;
 
               return (
@@ -140,6 +116,7 @@ export default function EconomicDevelopmentPage() {
                     !isEven ? 'lg:flex-row-reverse' : ''
                   }`}
                 >
+                  {/* Image Side */}
                   <div className={`lg:col-span-6 relative aspect-video sm:aspect-[4/3] rounded-2xl overflow-hidden bg-[#0E3975] shadow-md ${!isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                     <Image
                       src={prog.image}
@@ -149,14 +126,20 @@ export default function EconomicDevelopmentPage() {
                       referrerPolicy="no-referrer"
                     />
                     <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-xl border border-neutral-200 text-[#0E3975] text-xs font-mono font-bold flex items-center gap-1.5 shadow-sm">
-                      <Landmark className="w-4 h-4 text-[#0E3975]" />
+                      <Icon className="w-4 h-4 text-[#0E3975]" />
                       <span>{prog.badge}</span>
                     </div>
                   </div>
 
-                  <div className={`lg:col-span-6 space-y-6 text-left ${!isEven ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl w-fit border border-[#0E3975]/15">
-                      <Coins className="w-6 h-6" />
+                  {/* Content Side */}
+                  <div className={`lg:col-span-6 space-y-6 ${!isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] rounded-xl">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#0E3975]">
+                        {prog.badge}
+                      </span>
                     </div>
 
                     <h3 className="text-2xl sm:text-3xl font-display font-bold text-[#0E3975]">
@@ -167,10 +150,11 @@ export default function EconomicDevelopmentPage() {
                       {prog.description}
                     </p>
 
+                    {/* Highlights list */}
                     <div className="pt-2 grid grid-cols-2 gap-2.5">
                       {prog.highlights.map((item) => (
                         <div key={item} className="flex items-center gap-2 text-xs font-semibold text-[#0E3975] bg-[#FAF9F6] p-2.5 rounded-xl border border-neutral-200/70">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0E3975] shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0E3975]" />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -193,46 +177,6 @@ export default function EconomicDevelopmentPage() {
           <p className="text-[#475569] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
             Through economic empowerment, TRC helps families move from dependency toward responsibility and opportunity.
           </p>
-        </section>
-
-        {/* Ending CTA */}
-        <section className="bg-[#0E3975] text-white border border-[#0E3975] rounded-[32px] p-8 sm:p-14 text-center shadow-xl max-w-5xl mx-auto space-y-6 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-[80px] pointer-events-none" />
-          
-          <div className="p-3 bg-white/10 border border-white/20 rounded-full w-fit mx-auto text-white">
-            <Heart className="w-6 h-6 fill-white text-white" />
-          </div>
-
-          <span className="text-[#EAF2FC] font-mono text-xs uppercase tracking-widest font-bold block bg-white/10 px-4 py-1 rounded-full w-fit mx-auto border border-white/15">
-            Support Self-Reliance
-          </span>
-
-          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
-            Invest In Family Self-Reliance
-          </h2>
-
-          <p className="text-[#EAF2FC]/90 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
-            Partner with TRC to expand micro-grants, village savings circles, and entrepreneurship mentorship.
-          </p>
-
-          <div className="pt-4 flex justify-center">
-            <a 
-              href="#contact-form"
-              onClick={() => {
-                const el = document.getElementById('contact-form');
-                if (el) {
-                  el.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                  window.location.hash = 'contact';
-                }
-              }} 
-              className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-white text-[#0E3975] font-bold px-8 py-4 rounded-full text-sm shadow-xl transition-all hover:scale-[1.02] cursor-pointer group"
-            >
-              <Heart className="w-4 h-4 fill-[#0E3975] text-[#0E3975]" />
-              <span>Partner With Economic Development</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-          </div>
         </section>
 
       </div>

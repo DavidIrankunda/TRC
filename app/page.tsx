@@ -21,18 +21,12 @@ import PartnerPage from '@/components/PartnerPage';
 
 // Home Page Section Components
 import HomePillarsSection from '@/components/HomePillarsSection';
-import HomeFeaturedPrograms from '@/components/HomeFeaturedPrograms';
-import HomeCitizenFirst from '@/components/HomeCitizenFirst';
-import HomeSpiritualGrowth from '@/components/HomeSpiritualGrowth';
-import HomeWhyWeExist from '@/components/HomeWhyWeExist';
-import HomeCommunitiesGrid from '@/components/HomeCommunitiesGrid';
 import HomeFinalCTA from '@/components/HomeFinalCTA';
 import HomeGallery from '@/components/HomeGallery';
-import PartnerSection from '@/components/PartnerSection';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
-  'Fellowship Department': [
+  'Fellowship Ministry': [
     'TRC Fellowship Assemblies',
     'Discipleship & Character Training',
     'Weekly Bible Study Groups',
@@ -40,19 +34,19 @@ const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
     'Youth Character & Purity',
     'Next-Gen Bible Learning'
   ],
-  'Education Department': [
+  'Education Ministry': [
     'Student Tuition Sponsorship',
     'Classroom Supply & Textbooks',
     'Digital Literacy & Computer Labs',
     'Character & Moral Mentorship'
   ],
-  'Economic Development': [
+  'Economic Development Ministry': [
     'Community Savings Circles',
     'Seed Micro-Grants',
     'Vocational & Trade Training',
     'Family Business Mentorship'
   ],
-  'Body as God\'s Temple': [
+  'Body as God\'s Temple Ministry': [
     'Single Mother & Family Support',
     'Home & Shelter Care',
     'Child Health & Nutrition',
@@ -71,7 +65,7 @@ export default function Home() {
     email: '',
     phone: '',
     country: '',
-    department: 'Fellowship Department',
+    department: 'Fellowship Ministry',
     program: 'TRC Fellowship Assemblies',
     message: ''
   });
@@ -136,7 +130,7 @@ export default function Home() {
           email: '',
           phone: '',
           country: '',
-          department: 'Fellowship Department',
+          department: 'Fellowship Ministry',
           program: 'TRC Fellowship Assemblies',
           message: ''
         });
@@ -174,17 +168,8 @@ export default function Home() {
               
               <MissionVision />
 
-              <HomePillarsSection />
-
-              <HomeFeaturedPrograms />
-
-              <HomeWhyWeExist />
-
-              <HomeCommunitiesGrid />
-
-              <PartnerSection 
-                onPartnerClick={() => setIsPartnerModalOpen(true)}
-                onLinkClick={changePage}
+              <HomePillarsSection 
+                onMinistryClick={changePage}
               />
 
               <HomeFinalCTA 
@@ -438,7 +423,7 @@ export default function Home() {
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] uppercase font-mono font-bold text-[#0E3975] block mb-1">Department <span className="text-rose-500">*</span></label>
+                        <label className="text-[10px] uppercase font-mono font-bold text-[#0E3975] block mb-1">Ministry <span className="text-rose-500">*</span></label>
                         <select
                           required
                           value={pledgeData.department}
@@ -452,10 +437,10 @@ export default function Home() {
                           }}
                           className="w-full bg-neutral-50 border border-neutral-200 focus:border-[#0E3975] px-2.5 py-2.5 rounded-xl text-xs focus:outline-none text-[#0E3975]"
                         >
-                          <option value="Fellowship Department">Fellowship Department</option>
-                          <option value="Education Department">Education Department</option>
-                          <option value="Economic Development">Economic Development</option>
-                          <option value="Body as God's Temple">Body as God&apos;s Temple</option>
+                          <option value="Fellowship Ministry">Fellowship Ministry</option>
+                          <option value="Education Ministry">Education Ministry</option>
+                          <option value="Economic Development Ministry">Economic Development Ministry</option>
+                          <option value="Body as God's Temple Ministry">Body as God&apos;s Temple Ministry</option>
                         </select>
                       </div>
                     </div>

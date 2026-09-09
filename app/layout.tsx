@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     siteName: "The Return Celebration (TRC)",
     images: [
       {
-        url: "https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png",
+        url: "https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png",
         width: 800,
         height: 800,
-        alt: "The Return Celebration Logo",
+        alt: "TCM - The Return Celebration Logo",
       }
     ],
     locale: "en_US",
@@ -44,15 +44,15 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "The Return Celebration (TRC) | Restoring Lives Through God's Purpose",
     description: "The Return Celebration exists to restore people to God's agenda through discipleship, education, economic empowerment and healthy living.",
-    images: ["https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png"],
+    images: ["https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png"],
   },
   icons: {
     icon: [
-      { url: "https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png", type: "image/png" }
+      { url: "https://res.cloudinary.com/dodxlcehh/image/upload/v1788986147/tcmIcon_mzlbal.jpg", type: "image/jpeg" }
     ],
-    shortcut: "https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png",
+    shortcut: "https://res.cloudinary.com/dodxlcehh/image/upload/v1788986147/tcmIcon_mzlbal.jpg",
     apple: [
-      { url: "https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png", sizes: "180x180", type: "image/png" }
+      { url: "https://res.cloudinary.com/dodxlcehh/image/upload/v1788986147/tcmIcon_mzlbal.jpg", sizes: "180x180", type: "image/jpeg" }
     ]
   }
 };
@@ -63,29 +63,29 @@ const jsonLd = {
   "name": "The Return Celebration",
   "alternateName": "TRC",
   "url": "https://thereturncelebration.org",
-  "logo": "https://res.cloudinary.com/dodxlcehh/image/upload/v1784979823/TRC_hbytj4.png",
+  "logo": "https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png",
   "email": "info@thereturncelebration.org",
   "description": "The Return Celebration exists to restore people to God's agenda through discipleship, education, economic empowerment and healthy living.",
   "slogan": "Because Every Return Deserves A Celebration",
   "department": [
     {
       "@type": "Organization",
-      "name": "Fellowship Department",
+      "name": "Fellowship Ministry",
       "description": "Restoring people into a living relationship with God through worship, discipleship, biblical teaching and Christian community."
     },
     {
       "@type": "Organization",
-      "name": "Education Department",
+      "name": "Education Ministry",
       "description": "Equipping individuals with knowledge, character, and practical skills preparing them for lifelong success."
     },
     {
       "@type": "Organization",
-      "name": "Economic Development Department",
+      "name": "Economic Development Ministry",
       "description": "Equipping individuals and families to become financially responsible, productive, and self-reliant."
     },
     {
       "@type": "Organization",
-      "name": "Body As God's Temple Department",
+      "name": "Body As God's Temple Ministry",
       "description": "Promoting healthy living, compassionate care, elderly care, and community wellbeing."
     }
   ]
@@ -100,7 +100,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body suppressHydrationWarning className="bg-white text-charcoal font-sans antialiased overflow-x-hidden selection:bg-primary/20 selection:text-primary">
+      <body suppressHydrationWarning className="bg-[#F0EBE5] text-charcoal font-sans antialiased overflow-x-hidden selection:bg-primary/20 selection:text-primary">
         {children}
       </body>
     </html>
