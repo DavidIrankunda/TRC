@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { BookOpen, ShieldCheck } from 'lucide-react';
+import { BookOpen, BookMarked, ShieldCheck } from 'lucide-react';
 
 const EDUCATION_PROGRAMS = [
   {
