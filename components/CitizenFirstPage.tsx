@@ -4,38 +4,63 @@ import Image from 'next/image';
 import { motion } from 'motion/react';
 import { BookOpen, HeartHandshake, Home, ShieldCheck, Sparkles } from 'lucide-react';
 
-const TEMPLE_PROGRAMS = [
+interface BibleVerse {
+  reference: string;
+  text: string;
+}
+
+interface ProgramItem {
+  title: string;
+  badge: string;
+  description: string;
+  image: string;
+  icon: typeof BookOpen;
+  bible_verse?: BibleVerse;
+  statistic?: string;
+  highlights: string[];
+}
+
+const TEMPLE_PROGRAMS: ProgramItem[] = [
   {
     title: 'Nursing Home',
     badge: 'Elderly Care (70+ Years)',
-    description: 'Providing compassionate care, dignity, companionship, and practical support for elderly people aged 70 years and above.',
+    description: 'In Leviticus 19:32, God commands, “You shall rise before the gray headed and honor the presence of an old man, and fear your God: I am the Lord.” This program is dedicated to caring for elderly people who are 70 years old and above, especially those who do not have children, family members, or relatives to support them. In African society, many elderly people are abandoned and neglected because they are no longer physically strong enough to work or contribute economically. Sadly, some are even falsely accused of witchcraft simply because of advanced age. Because of this rejection, many suffer in isolation and die in deep sorrow, believing they are cursed. Through this program, we visit elderly people in their homes to clean their living environments, wash their clothes, cook food for them, and share meals with them. We also bring medical personnel to check their health, provide medications, and organize gatherings where they can eat together, play games, and share stories. Most importantly, we show them that they are loved, valued, and not forgotten by God.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.44.22_mwpt2c.jpg',
     icon: HeartHandshake,
-    highlights: ['Companionship & Care', 'Dignity for Elders 70+', 'Nutrition & Wellness', 'Community Support']
+    bible_verse: {
+      reference: 'Leviticus 19:32',
+      text: 'You shall rise before the gray headed and honor the presence of an old man, and fear your God: I am the Lord.'
+    },
+    statistic: 'Dedicated care for elderly people aged 70+ who lack family support.',
+    highlights: ['Home visits, hygiene & meal preparation', 'Medical check-ups & necessary treatments', 'Recreational fellowship & community meals', 'Restoring dignity & demonstrating God’s love']
   },
   {
     title: 'Homes For Families',
-    badge: 'Shelter & Restoration',
-    description: 'Building safe and decent homes for vulnerable and homeless families, restoring dignity and creating hope for future generations.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781523214/support_rf0xwp.jpg',
+    badge: 'Shelter & Family Restoration',
+    description: 'In the Book of Job, Job says: “The stranger did not lodge in the street, But I opened my doors to the traveler” (Job 31:32). Through this program, we build decent houses for poor families who lack safe shelter. Many families live in fragile mud houses that collapse during heavy rains, destroying their belongings and leaving them homeless. Through this project, we build stable and safe homes for such families, restoring their dignity and protecting their children.',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1781523214/support_rf0xwp.jpg',
     icon: Home,
-    highlights: ['Safe Home Construction', 'Decent Living Conditions', 'Family Dignity', 'Generational Hope']
+    bible_verse: {
+      reference: 'Job 31:32',
+      text: 'The stranger did not lodge in the street, But I opened my doors to the traveler.'
+    },
+    highlights: ['Safe, durable home construction', 'Replacing unstable mud structures', 'Protecting vulnerable children and families', 'Restoring stability, safety, and human dignity']
   },
   {
-    title: 'TRC Youth Athletics & FC',
-    badge: 'Youth & Character Ministry',
-    description: 'A sports and discipline ministry developing physical fitness, teamwork, leadership and Christian character among young people.',
+    title: 'FC Goshen',
+    badge: 'Youth Athletics & Character',
+    description: 'We believe that God gave young people energy and physical strength for a purpose, but that energy must be guided wisely. Therefore, we use football (soccer) as an outreach platform to build discipline, promote healthy living, encourage teamwork, and create opportunities to share biblical values and life skills with youth.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782829995/fcgoshen_tcpzj5.jpg',
     icon: ShieldCheck,
-    highlights: ['Physical Fitness', 'Youth Discipline', 'Teamwork & Leadership', 'Christian Character']
+    highlights: ['Football (soccer) outreach platform', 'Physical strength guided for godly purpose', 'Teamwork, discipline & healthy lifestyle', 'Biblical life skills & youth mentoring']
   },
   {
     title: 'Gospel Cup',
-    badge: 'Community Tournament',
-    description: 'A community sports tournament promoting healthy living, unity, peacebuilding, youth engagement and sharing the Gospel.',
+    badge: 'Community Sports & Outreach',
+    description: 'The Gospel Cup is a community tournament that brings together youth from different villages and backgrounds through sports competitions. Alongside the games, the tournament provides opportunities for sharing the Gospel, promoting peace, teaching leadership, and addressing issues affecting young people such as violence and substance abuse.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.42.01_cchqsy.jpg',
     icon: Sparkles,
-    highlights: ['Healthy Living', 'Community Unity', 'Peacebuilding', 'Evangelism & Outreach']
+    highlights: ['Inter-village sports competitions', 'Sharing the Gospel & promoting peace', 'Youth leadership training', 'Preventing violence & substance abuse']
   }
 ];
 
@@ -47,7 +72,7 @@ export default function CitizenFirstPage() {
       <div className="relative h-[50vh] min-h-[380px] pt-20 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
         <Image
           src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.44.22_mwpt2c.jpg"
-          alt="Body as God's Temple Ministry - The Return Celebration"
+          alt="Health & Physical Development Ministry - The Return Celebration"
           fill
           priority
           sizes="100vw"
@@ -62,38 +87,19 @@ export default function CitizenFirstPage() {
             className="inline-flex items-center gap-2 bg-[#EAF2FC] border border-[#0E3975]/20 px-4 py-1.5 rounded-full text-[#0E3975] mb-1 mx-auto"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#0E3975]" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider">Biblical Ministry</span>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider">HPDM</span>
           </motion.div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
-            Body as God&apos;s Temple Ministry
+            Health &amp; Physical Development Ministry
           </h1>
-          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-2xl mx-auto leading-relaxed font-sans">
-            Promoting healthy living, compassionate care, and community wellbeing by encouraging people to honour God through caring for their bodies and serving others.
+          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-3xl mx-auto leading-relaxed font-sans">
+            Health &amp; Physical Development Ministry focuses on caring for the human body as the temple of the Holy Spirit through community health outreach, medical camps, sports, and compassionate care for the elderly and vulnerable.
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Biblical Foundation Scripture Callout */}
-        <section className="max-w-4xl mx-auto bg-white rounded-[24px] p-6 sm:p-8 border border-neutral-200/80 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl shrink-0 mt-0.5">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div className="space-y-1.5 text-left">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono uppercase font-bold tracking-wider text-[#0E3975] bg-[#EAF2FC] px-2.5 py-0.5 rounded-full">
-                  Biblical Foundation &mdash; Genesis 1:29
-                </span>
-              </div>
-              <p className="text-base sm:text-lg font-serif italic text-[#0E3975] font-semibold leading-relaxed">
-                &ldquo;Then God said, &lsquo;I give you every seed-bearing plant on the face of the whole earth and every tree that has fruit with seed in it. They will be yours for food.&rsquo;&rdquo;
-              </p>
-            </div>
-          </div>
-        </section>
-
         {/* Core Ministry Programs */}
         <section className="space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -101,7 +107,7 @@ export default function CitizenFirstPage() {
               Core Ministry Programs
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
-              Body as God&apos;s Temple Initiatives
+              Health &amp; Physical Development Initiatives
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] font-light leading-relaxed">
               Serving the elderly, sheltering vulnerable families, and nurturing youth health through sports and fellowship.
@@ -158,11 +164,34 @@ export default function CitizenFirstPage() {
                       {prog.description}
                     </p>
 
+                    {/* Bible Verse */}
+                    {prog.bible_verse && (
+                      <div className="p-4 sm:p-5 bg-[#EAF2FC]/70 border border-[#0E3975]/15 rounded-2xl space-y-2 text-left">
+                        <div className="flex items-center gap-2 text-[#0E3975]">
+                          <BookOpen className="w-4 h-4 shrink-0" />
+                          <span className="text-xs font-mono uppercase font-bold tracking-wider">
+                            Scripture &mdash; {prog.bible_verse.reference}
+                          </span>
+                        </div>
+                        <p className="text-sm sm:text-base font-serif italic text-[#0E3975] font-semibold leading-relaxed">
+                          &ldquo;{prog.bible_verse.text}&rdquo;
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Statistic Callout */}
+                    {prog.statistic && (
+                      <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-[#FAF9F6] rounded-xl border border-[#0E3975]/15 text-[#0E3975] text-xs font-mono font-bold">
+                        <span className="w-2 h-2 rounded-full bg-[#0E3975] shrink-0" />
+                        <span>{prog.statistic}</span>
+                      </div>
+                    )}
+
                     {/* Highlights list */}
-                    <div className="pt-2 grid grid-cols-2 gap-2.5">
+                    <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {prog.highlights.map((item) => (
                         <div key={item} className="flex items-center gap-2 text-xs font-semibold text-[#0E3975] bg-[#FAF9F6] p-2.5 rounded-xl border border-neutral-200/70">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0E3975]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0E3975] shrink-0" />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -174,16 +203,16 @@ export default function CitizenFirstPage() {
           </div>
         </section>
 
-        {/* Compassionate Care Impact */}
+        {/* Health Impact */}
         <section className="bg-[#EAF2FC] rounded-[32px] p-8 sm:p-12 border border-[#0E3975]/15 text-center space-y-4">
           <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-white px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
             Compassionate Care
           </span>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
-            Serving People Through Love
+            Health &amp; Physical Development Impact
           </h2>
           <p className="text-[#475569] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
-            Every act of compassion reflects God&apos;s heart and restores dignity within communities.
+            Through compassionate care, decent shelter, and youth sports, TRC helps people protect their health, restore their dignity, and honor God with their bodies.
           </p>
         </section>
 

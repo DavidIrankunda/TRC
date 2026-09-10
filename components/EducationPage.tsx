@@ -2,32 +2,50 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { BookOpen, BookMarked, ShieldCheck } from 'lucide-react';
+import { BookOpen, GraduationCap, Utensils } from 'lucide-react';
 
-const EDUCATION_PROGRAMS = [
+interface BibleVerse {
+  reference: string;
+  text: string;
+}
+
+interface ProgramItem {
+  title: string;
+  badge: string;
+  description: string;
+  image: string;
+  icon: typeof BookOpen;
+  bible_verse?: BibleVerse;
+  statistic?: string;
+  highlights: string[];
+}
+
+const EDUCATION_PROGRAMS: ProgramItem[] = [
   {
-    title: 'Zero Child Dropout Initiative',
-    badge: 'Scholarships & Support',
-    description: 'Providing scholarships, sponsorships, and educational support to talented children from vulnerable families, ensuring access to quality education.',
+    title: 'School Feeding Project',
+    badge: 'Daily Nutrition',
+    description: 'We provide meals (hot breakfast and lunch) every day. Currently, we are serving over 600 children between the ages of 3 and 12 from kindergarten, lower primary, and upper primary schools that provide Christian education. This helps the students learn in a good and supportive condition.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259941/BestKidsGoshen_qxbl8a.jpg',
-    icon: ShieldCheck,
-    highlights: ['Tuition Sponsorship', 'School Supplies & Books', 'Family Support', 'Academic Guidance']
+    icon: Utensils,
+    bible_verse: {
+      reference: 'James 2:15–16',
+      text: 'If a brother or sister is naked and destitute of daily food, and one of you says to them, ‘Depart in peace, be warmed and filled,’ but you do not give them the things which are needed for the body, what does it profit?'
+    },
+    statistic: 'Currently serving over 600 children between the ages of 3 and 12 every day.',
+    highlights: ['Hot Breakfast & Lunch Daily', 'Over 600 Children Served', 'Ages 3–12 (KG & Primary)', 'Supportive Learning Condition']
   },
   {
-    title: 'TRC English Pathway',
-    badge: 'Language & Communication',
-    description: 'Equipping students with practical English communication skills, enabling them to access global opportunities and confidently engage with the wider world.',
+    title: 'School For Christ Project',
+    badge: 'Christian Education',
+    description: 'We support the construction of Christian schools and the establishment of Christian school systems across Africa by providing biblical curricula and training. Every four months, we organize a Memory Verse Competition for the schools we partner with, with the goal of training children to know God and His Word while they are still young. In this project, we are currently partnering with 10 Christian schools.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/KidsinclassStuding_ho9xap.jpg',
-    icon: BookOpen,
-    highlights: ['Conversational Practice', 'Public Speaking Skills', 'Global Opportunities', 'Reading & Writing']
-  },
-  {
-    title: 'High School Outreaches',
-    badge: 'Mentorship & Values',
-    description: 'School-based programs inspiring students through biblical values, servant leadership, life skills, purity, career guidance, and positive decision-making.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.36.49_1_hfkjdl.jpg',
-    icon: BookMarked,
-    highlights: ['Servant Leadership', 'Career Counseling', 'Purity & Life Skills', 'Biblical Foundations']
+    icon: GraduationCap,
+    bible_verse: {
+      reference: 'Proverbs 22:6',
+      text: 'Train up a child in the way he should go, and when he is old, he will not depart from it.'
+    },
+    statistic: 'Currently partnering with 10 Christian schools across Africa.',
+    highlights: ['Christian School Construction Support', 'Biblical Curricula & Teacher Training', 'Quadrimonthly Memory Verse Competitions', '10 Partner Christian Schools']
   }
 ];
 
@@ -39,7 +57,7 @@ export default function EducationPage() {
       <div className="relative h-[50vh] min-h-[380px] pt-20 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
         <Image
           src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259941/BestKidsGoshen_qxbl8a.jpg"
-          alt="Education Ministry - The Return Celebration"
+          alt="Education Development Ministry - The Return Celebration"
           fill
           priority
           sizes="100vw"
@@ -54,38 +72,19 @@ export default function EducationPage() {
             className="inline-flex items-center gap-2 bg-[#EAF2FC] border border-[#0E3975]/20 px-4 py-1.5 rounded-full text-[#0E3975] mb-1 mx-auto"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#0E3975]" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider">Biblical Ministry</span>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider">EDM</span>
           </motion.div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
-            Education Ministry
+            Education Development Ministry
           </h1>
-          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-2xl mx-auto leading-relaxed font-sans">
-            The Education Ministry exists to provide opportunities that develop knowledge, character, confidence, and practical skills. Through education support and mentorship, we help individuals discover their God-given potential.
+          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-3xl mx-auto leading-relaxed font-sans">
+            Education Development Ministry focuses on supporting children through practical educational assistance and Christian education, helping students learn in good and supportive conditions while growing in the knowledge of God and His Word.
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Biblical Foundation Scripture Callout */}
-        <section className="max-w-4xl mx-auto bg-white rounded-[24px] p-6 sm:p-8 border border-neutral-200/80 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl shrink-0 mt-0.5">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div className="space-y-1.5 text-left">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono uppercase font-bold tracking-wider text-[#0E3975] bg-[#EAF2FC] px-2.5 py-0.5 rounded-full">
-                  Biblical Foundation &mdash; Genesis 2:16–17
-                </span>
-              </div>
-              <p className="text-base sm:text-lg font-serif italic text-[#0E3975] font-semibold leading-relaxed">
-                &ldquo;And the LORD God commanded the man, saying, &lsquo;You may freely eat from every tree of the garden; but you must not eat from the tree of the knowledge of good and evil, for on the day that you eat from it, you will certainly die.&rsquo;&rdquo;
-              </p>
-            </div>
-          </div>
-        </section>
-
         {/* Core Ministry Programs */}
         <section className="space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -93,10 +92,10 @@ export default function EducationPage() {
               Core Ministry Programs
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
-              Education Initiatives
+              Education Development Initiatives
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] font-light leading-relaxed">
-              Equipping students and youth through academic support, language mastery, and biblical mentorship.
+              Equipping children and schools with daily nutrition, biblical curricula, and supportive learning environments.
             </p>
           </div>
 
@@ -150,11 +149,34 @@ export default function EducationPage() {
                       {prog.description}
                     </p>
 
+                    {/* Bible Verse */}
+                    {prog.bible_verse && (
+                      <div className="p-4 sm:p-5 bg-[#EAF2FC]/70 border border-[#0E3975]/15 rounded-2xl space-y-2 text-left">
+                        <div className="flex items-center gap-2 text-[#0E3975]">
+                          <BookOpen className="w-4 h-4 shrink-0" />
+                          <span className="text-xs font-mono uppercase font-bold tracking-wider">
+                            Scripture &mdash; {prog.bible_verse.reference}
+                          </span>
+                        </div>
+                        <p className="text-sm sm:text-base font-serif italic text-[#0E3975] font-semibold leading-relaxed">
+                          &ldquo;{prog.bible_verse.text}&rdquo;
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Statistic Callout */}
+                    {prog.statistic && (
+                      <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-[#FAF9F6] rounded-xl border border-[#0E3975]/15 text-[#0E3975] text-xs font-mono font-bold">
+                        <span className="w-2 h-2 rounded-full bg-[#0E3975] shrink-0" />
+                        <span>{prog.statistic}</span>
+                      </div>
+                    )}
+
                     {/* Highlights list */}
-                    <div className="pt-2 grid grid-cols-2 gap-2.5">
+                    <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {prog.highlights.map((item) => (
                         <div key={item} className="flex items-center gap-2 text-xs font-semibold text-[#0E3975] bg-[#FAF9F6] p-2.5 rounded-xl border border-neutral-200/70">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0E3975]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0E3975] shrink-0" />
                           <span>{item}</span>
                         </div>
                       ))}

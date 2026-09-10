@@ -2,32 +2,94 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { BookOpen, Flame, HeartHandshake } from 'lucide-react';
+import { BookOpen, Flame, HeartHandshake, ShieldCheck, Sparkles } from 'lucide-react';
 
-const FELLOWSHIP_PROGRAMS = [
-  {
-    title: 'Connect Service',
-    badge: 'Monthly worship',
-    description: "Weekly worship gatherings including Men's Fellowship, Women's Fellowship, Youth Fellowship and Children's Fellowship.",
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg',
-    icon: HeartHandshake,
-    highlights: ["Men's Fellowship", "Women's Fellowship", "Youth Fellowship", "Children's Fellowship"]
-  },
+interface BibleVerse {
+  reference: string;
+  text: string;
+}
+
+interface ProgramItem {
+  title: string;
+  badge: string;
+  description: string;
+  image: string;
+  icon: typeof BookOpen;
+  bible_verse?: BibleVerse;
+  bible_references?: BibleVerse[];
+  statistic?: string;
+  highlights: string[];
+}
+
+const SPIRITUAL_PROGRAMS: ProgramItem[] = [
   {
     title: 'Bible Study',
     badge: 'Discipleship & Scripture',
-    description: 'Weekly discipleship program helping believers grow in Scripture and Christian living.',
+    description: 'Every Saturday morning, approximately 320 registered members gather for Bible study in 22 groups (small churches). We believe that God has given everyone the opportunity and privilege to open and read His Word personally; no one is supposed to depend on another person to read the Bible for them. We also believe that no one is wiser than another when it comes to understanding and explaining the Scriptures. Rather, we all depend on the Holy Spirit, who helps us understand the Word of God. We believe that when anyone gives his or her life to Jesus Christ, it is a commitment and a promise, and that the Holy Spirit is given to us as our Helper.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.48.23_yrkmnc.jpg',
     icon: BookOpen,
-    highlights: ['Verse-by-Verse Study', 'Christian Living Principles', 'Prayer & Reflection', 'Small Group Discussion']
+    bible_verse: {
+      reference: 'John 14:26',
+      text: 'But the Helper, the Holy Spirit, whom the Father will send in My name, He will teach you all things.'
+    },
+    statistic: 'Approximately 320 registered members in 22 groups (small churches) every Saturday morning.',
+    highlights: ['Approximately 320 registered members', '22 groups (small churches)', 'Personal Scripture engagement', 'Holy Spirit as our Helper']
   },
   {
-    title: 'Pastor For The People',
-    badge: 'Leadership & Pastoral Ministry',
-    description: "Leadership development initiative equipping pastors to faithfully preach God's Word and disciple believers.",
+    title: 'Discipleship School',
+    badge: 'Ministry Equipping',
+    description: 'The Bible says, “As iron sharpens iron, So a man sharpens the countenance of his friend” (Proverbs 27:17). In the same way, Jesus gave us the command to “Go therefore and make disciples of all the nations” (Matthew 28:19). It is within this biblical context that, during the six-month program, we invite well-trusted and spiritually mature men who are grounded in the Word of God to journey alongside the new staff, workers, and volunteers of TRC Ministry, sharing their testimonies, wisdom, and experiences to encourage, strengthen, and equip them for the work of ministry.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353841/773d7f25-d1da-46a1-b6de-e7474551e5ff.png',
+    icon: ShieldCheck,
+    bible_references: [
+      {
+        reference: 'Proverbs 27:17',
+        text: 'As iron sharpens iron, So a man sharpens the countenance of his friend.'
+      },
+      {
+        reference: 'Matthew 28:19',
+        text: 'Go therefore and make disciples of all the nations.'
+      }
+    ],
+    highlights: ['Six-month intensive equipping program', 'Mentorship by spiritually mature leaders', 'Equipping new staff, workers & volunteers', 'Rooted in biblical discipleship']
+  },
+  {
+    title: 'Pastors for The People',
+    badge: 'Shepherd Leadership',
+    description: 'The vision of this program is grounded in Ezekiel 34, where God warns the shepherds—Pastors, Bishops, Evangelists, and other Christian leaders—that they must faithfully care for His sheep (believers), rather than using them to fulfil their own desires. Therefore, on a quarterly basis, we organize training to equip pastors and leaders of Christian institutions with the knowledge, character, and practical skills needed to faithfully serve Christians and believers in the different communities where God has called them to minister.',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen23.43.33_fh4xc0.jpg',
     icon: Flame,
-    highlights: ['Biblical Exegesis', 'Servant Leadership', 'Pastoral Care Training', 'Community Shepherding']
+    bible_verse: {
+      reference: 'Ezekiel 34:2',
+      text: 'Son of man, prophesy against the shepherds of Israel, prophesy and say to them, ‘Thus says the Lord GOD to the shepherds: “Woe to the shepherds of Israel who feed themselves! Should not the shepherds feed the flocks?”'
+    },
+    highlights: ['Quarterly pastoral equipping conferences', 'Servant leadership & character formation', 'Equipping institutional leaders', 'Faithful community shepherding']
+  },
+  {
+    title: 'Youth Outreach',
+    badge: 'Youth & High Schools',
+    description: 'We believe that youth is a gift from God for a certain season; it is not a permanent gift—it comes and goes. During their teenage years, the devil may deceive young people into believing that they must simply enjoy the pleasures of the world. But the truth is that the choices they make today can create consequences that may cause them to suffer and experience emotional and mental struggles later in life. Our desire is to raise a generation that will not live with regret because of the choices they made during their youth. Therefore, through football matches and open-air evangelism in government high schools, we reach teenagers with biblical teaching on purity, avoiding alcohol, sexual immorality, smoking, and other harmful behaviours, while encouraging them to use their time wisely and honour God during their youth. Today, through these efforts, we are reaching more than 9,000 young people every month, teaching and encouraging them to make godly choices that will protect their future and help them live lives that honour God.',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.36.49_1_hfkjdl.jpg',
+    icon: Sparkles,
+    bible_verse: {
+      reference: 'Ecclesiastes 12:1',
+      text: 'Remember now your Creator in the days of your youth, Before the difficult days come...'
+    },
+    statistic: 'More than 9,000 young people reached every month.',
+    highlights: ['More than 9,000 young people reached every month', 'Open-air high school evangelism', 'Purity, character & avoiding harmful lifestyles', 'Football matches & youth engagements']
+  },
+  {
+    title: 'Connect Service',
+    badge: 'Monthly Unified Worship',
+    description: 'As believers and followers of Jesus Christ, we believe that when people meet as the Body of Christ for fellowship and worship, it is according to the purpose of the Lord. Therefore, every 3rd Sunday of the month, all beneficiaries of the TRC Ministry family—including staff, workers, volunteers, small church members, Men’s Ministry members, Women’s Ministry members, Youth Ministry members, and Children’s Ministry members—come together for the Monthly Connect Service. This gathering is a time for Holy Communion, testimonies, celebrating what the Lord has done, fellowship, and sharing the Word of God, as we strengthen one another in faith and remain united as the Body of Christ.',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740269/Goshen23.45.25_xayesw.jpg',
+    icon: HeartHandshake,
+    bible_verse: {
+      reference: 'Hebrews 10:24–25',
+      text: 'And let us consider one another to stir up love and good works, not forsaking the assembling of ourselves together…'
+    },
+    statistic: 'Every 3rd Sunday of the month uniting all TRC ministries and beneficiaries.',
+    highlights: ['Monthly Holy Communion & worship', 'Men, Women, Youth & Children united', 'Testimonies & celebrating God’s works', 'Strengthening unity as the Body of Christ']
   }
 ];
 
@@ -39,7 +101,7 @@ export default function SpiritualGrowthPage() {
       <div className="relative h-[50vh] min-h-[380px] pt-20 w-full flex items-center justify-center overflow-hidden bg-[#0E3975] text-white">
         <Image
           src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen23.43.33_fh4xc0.jpg"
-          alt="Fellowship Ministry - The Return Celebration"
+          alt="Spiritual Development Ministry - The Return Celebration"
           fill
           priority
           sizes="100vw"
@@ -54,38 +116,19 @@ export default function SpiritualGrowthPage() {
             className="inline-flex items-center gap-2 bg-[#EAF2FC] border border-[#0E3975]/20 px-4 py-1.5 rounded-full text-[#0E3975] mb-1 mx-auto"
           >
             <BookOpen className="w-3.5 h-3.5 text-[#0E3975]" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider">Biblical Ministry</span>
+            <span className="text-xs font-mono font-bold uppercase tracking-wider">SDM</span>
           </motion.div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white">
-            Fellowship Ministry
+            Spiritual Development Ministry
           </h1>
-          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-2xl mx-auto leading-relaxed font-sans">
-            The Fellowship Ministry exists to restore people into a living relationship with God through worship, discipleship, biblical teaching and Christian community.
+          <p className="text-sm sm:text-base font-light text-[#EAF2FC]/95 max-w-3xl mx-auto leading-relaxed font-sans">
+            Spiritual Development Ministry exists to help people grow in the knowledge of God&apos;s Word, develop spiritually mature lives, strengthen Christian leaders, reach young people with biblical teaching, and build a united community of believers.
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         
-        {/* Biblical Foundation Scripture Callout */}
-        <section className="max-w-4xl mx-auto bg-white rounded-[24px] p-6 sm:p-8 border border-neutral-200/80 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl shrink-0 mt-0.5">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div className="space-y-1.5 text-left">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono uppercase font-bold tracking-wider text-[#0E3975] bg-[#EAF2FC] px-2.5 py-0.5 rounded-full">
-                  Biblical Foundation &mdash; Genesis 3:9
-                </span>
-              </div>
-              <p className="text-base sm:text-lg font-serif italic text-[#0E3975] font-semibold leading-relaxed">
-                &ldquo;But the Lord God called to the man, &lsquo;Where are you?&rsquo;&rdquo;
-              </p>
-            </div>
-          </div>
-        </section>
-
         {/* Core Ministry Programs Section */}
         <section className="space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -93,15 +136,15 @@ export default function SpiritualGrowthPage() {
               Core Ministry Programs
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
-              Fellowship Initiatives
+              Spiritual Development Initiatives
             </h2>
             <p className="text-xs sm:text-sm text-[#64748B] font-light leading-relaxed">
-              Discover our primary gatherings and leadership movements designed for spiritual growth.
+              Growing in God&apos;s Word, equipping servant leaders, and reaching the next generation with biblical truth.
             </p>
           </div>
 
           <div className="space-y-12">
-            {FELLOWSHIP_PROGRAMS.map((prog, idx) => {
+            {SPIRITUAL_PROGRAMS.map((prog, idx) => {
               const Icon = prog.icon;
               const isEven = idx % 2 === 0;
 
@@ -150,11 +193,53 @@ export default function SpiritualGrowthPage() {
                       {prog.description}
                     </p>
 
+                    {/* Single Bible Verse */}
+                    {prog.bible_verse && (
+                      <div className="p-4 sm:p-5 bg-[#EAF2FC]/70 border border-[#0E3975]/15 rounded-2xl space-y-2 text-left">
+                        <div className="flex items-center gap-2 text-[#0E3975]">
+                          <BookOpen className="w-4 h-4 shrink-0" />
+                          <span className="text-xs font-mono uppercase font-bold tracking-wider">
+                            Scripture &mdash; {prog.bible_verse.reference}
+                          </span>
+                        </div>
+                        <p className="text-sm sm:text-base font-serif italic text-[#0E3975] font-semibold leading-relaxed">
+                          &ldquo;{prog.bible_verse.text}&rdquo;
+                        </p>
+                      </div>
+                    )}
+
+                    {/* Multiple Bible References */}
+                    {prog.bible_references && (
+                      <div className="p-4 sm:p-5 bg-[#EAF2FC]/70 border border-[#0E3975]/15 rounded-2xl space-y-3 text-left">
+                        {prog.bible_references.map((verse) => (
+                          <div key={verse.reference} className="space-y-1">
+                            <div className="flex items-center gap-2 text-[#0E3975]">
+                              <BookOpen className="w-4 h-4 shrink-0" />
+                              <span className="text-xs font-mono uppercase font-bold tracking-wider">
+                                Scripture &mdash; {verse.reference}
+                              </span>
+                            </div>
+                            <p className="text-sm sm:text-base font-serif italic text-[#0E3975] font-semibold leading-relaxed">
+                              &ldquo;{verse.text}&rdquo;
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Statistic Callout */}
+                    {prog.statistic && (
+                      <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-[#FAF9F6] rounded-xl border border-[#0E3975]/15 text-[#0E3975] text-xs font-mono font-bold">
+                        <span className="w-2 h-2 rounded-full bg-[#0E3975] shrink-0" />
+                        <span>{prog.statistic}</span>
+                      </div>
+                    )}
+
                     {/* Highlights list */}
-                    <div className="pt-2 grid grid-cols-2 gap-2.5">
+                    <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {prog.highlights.map((item) => (
                         <div key={item} className="flex items-center gap-2 text-xs font-semibold text-[#0E3975] bg-[#FAF9F6] p-2.5 rounded-xl border border-neutral-200/70">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0E3975]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#0E3975] shrink-0" />
                           <span>{item}</span>
                         </div>
                       ))}
@@ -164,6 +249,19 @@ export default function SpiritualGrowthPage() {
               );
             })}
           </div>
+        </section>
+
+        {/* Spiritual Impact Section */}
+        <section className="bg-[#EAF2FC] rounded-[32px] p-8 sm:p-12 border border-[#0E3975]/15 text-center space-y-4">
+          <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-white px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
+            Spiritual Transformation
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
+            Spiritual Development Impact
+          </h2>
+          <p className="text-[#475569] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
+            Through spiritual development, TRC helps people grow in God&apos;s Word, strengthen leaders, and build a united community of believers.
+          </p>
         </section>
 
       </div>
