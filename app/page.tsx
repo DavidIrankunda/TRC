@@ -77,10 +77,28 @@ export default function Home() {
       const pageToSet = (hash === 'departments' || hash === 'programs') ? 'spiritual-growth' : hash;
       const timer = setTimeout(() => {
         setActivePage(pageToSet);
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }, 0);
       return () => clearTimeout(timer);
     }
   }, []);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && ['home', 'about', 'departments', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
+        const pageToSet = (hash === 'departments' || hash === 'programs') ? 'spiritual-growth' : hash;
+        setActivePage(pageToSet);
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [activePage]);
 
   useEffect(() => {
     if (activePage === 'departments' || activePage === 'programs') {
@@ -93,7 +111,8 @@ export default function Home() {
 
   const changePage = (page: string) => {
     setActivePage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.history.pushState(null, '', '#' + page);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handlePledgeSubmit = async (e: React.FormEvent) => {
@@ -187,7 +206,7 @@ export default function Home() {
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.4 }}
             >
-              <AboutPage />
+              <AboutPage onMinistryClick={changePage} />
             </motion.div>
           )}
 

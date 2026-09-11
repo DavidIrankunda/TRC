@@ -1,10 +1,44 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'motion/react';
 import { 
-  BookOpen, Heart, Shield, Flame, HeartHandshake, Sprout, Compass, ShieldCheck
+  BookOpen, Heart, Shield, Flame, HeartHandshake, Sprout, Compass, ShieldCheck,
+  Landmark, ArrowRight, Target
 } from 'lucide-react';
+
+interface MinistryItem {
+  name: string;
+  short_name: string;
+  link: string;
+  icon: typeof BookOpen;
+}
+
+const MAIN_MINISTRIES: MinistryItem[] = [
+  {
+    name: 'Education Development Ministry',
+    short_name: 'EDM',
+    link: 'education',
+    icon: BookOpen
+  },
+  {
+    name: 'Spiritual Development Ministry',
+    short_name: 'SDM',
+    link: 'spiritual-growth',
+    icon: Flame
+  },
+  {
+    name: 'Economic Empowerment Ministry',
+    short_name: 'EEM',
+    link: 'economic-development',
+    icon: Landmark
+  },
+  {
+    name: 'Health & Physical Development Ministry',
+    short_name: 'HPDM',
+    link: 'citizen-first',
+    icon: ShieldCheck
+  }
+];
 
 const CORE_VALUES = [
   {
@@ -49,69 +83,145 @@ const CORE_VALUES = [
   }
 ];
 
-export default function AboutPage() {
+interface AboutPageProps {
+  onMinistryClick?: (page: string) => void;
+}
+
+export default function AboutPage({ onMinistryClick }: AboutPageProps = {}) {
+  const handleMinistryClick = (route: string) => {
+    if (onMinistryClick) {
+      onMinistryClick(route);
+    } else {
+      window.location.assign('#' + route);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  };
+
   return (
     <div className="bg-[#FAF9F6] min-h-screen pt-28 sm:pt-32 pb-20 text-[#1E293B] font-sans">
       
       {/* Intro Section: Who We Are */}
-      <section className="py-16 sm:py-20 bg-white border-b border-neutral-200/60 scroll-mt-24" id="who-we-are">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section className="py-16 sm:py-24 bg-white border-b border-neutral-200/60 scroll-mt-24" id="who-we-are">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-10">
             
-            {/* Image */}
-            <div className="lg:col-span-6 relative aspect-video sm:aspect-[4/3] rounded-[32px] overflow-hidden shadow-xl bg-[#0E3975]">
-              <Image
-                src="https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen17.20.08_ppspib.jpg"
-                alt="The Return Celebration Ministry Gathering"
-                fill
-                className="object-cover"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0E3975]/70 via-transparent to-transparent" />
-            </div>
-
-            {/* Content */}
-            <div className="lg:col-span-6 space-y-6 text-left">
-              <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-3 py-1 rounded-full w-fit border border-[#0E3975]/15">
+            {/* Header / Intro */}
+            <div className="text-center max-w-3xl mx-auto space-y-4">
+              <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold inline-block bg-[#EAF2FC] px-4 py-1.5 rounded-full border border-[#0E3975]/15">
                 Identity &amp; Purpose
               </span>
-              <h1 className="text-3xl sm:text-5xl font-display font-bold text-[#0E3975]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold text-[#0E3975] tracking-tight">
                 Who We Are
               </h1>
-              
-              <p className="text-[#475569] text-base sm:text-lg font-light leading-relaxed">
-                The Return Celebration (TRC) exists to restore people to God&apos;s purpose through discipleship, education, economic empowerment and healthy living. Every transformed life becomes a testimony that glorifies God.
+              <p className="text-[#475569] text-base sm:text-xl font-light leading-relaxed max-w-2xl mx-auto">
+                TRC is a community-based Christian organization operating in Rwanda, Africa.
               </p>
+            </div>
 
-              {/* Mission & Vision Cards */}
-              <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                <div className="bg-[#FAF9F6] border border-[#0E3975]/20 rounded-2xl p-5 text-left">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div className="p-2 bg-[#EAF2FC] rounded-lg text-[#0E3975]">
-                      <Compass className="w-4 h-4" />
-                    </div>
-                    <h3 className="text-base font-display font-bold text-[#0E3975]">Our Mission</h3>
+            {/* Vision & Mission Cards */}
+            <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              <div className="bg-[#EAF2FC] border border-[#0E3975]/20 rounded-3xl p-6 sm:p-7 text-left shadow-sm flex flex-col justify-between space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-[#0E3975] rounded-xl text-white shrink-0">
+                    <Flame className="w-5 h-5" />
                   </div>
-                  <p className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed">
-                    Returning people to God&apos;s agenda.
-                  </p>
+                  <h2 className="text-lg font-display font-bold text-[#0E3975]">Vision</h2>
                 </div>
+                <p className="text-sm sm:text-base text-[#0E3975] font-semibold leading-relaxed">
+                  Building communities that stand firmly on the truth of the Word of God.
+                </p>
+              </div>
 
-                <div className="bg-[#EAF2FC] border border-[#0E3975]/20 rounded-2xl p-5 text-left">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div className="p-2 bg-[#0E3975] rounded-lg text-white">
-                      <Flame className="w-4 h-4" />
-                    </div>
-                    <h3 className="text-base font-display font-bold text-[#0E3975]">Our Vision</h3>
+              <div className="bg-[#FAF9F6] border border-[#0E3975]/20 rounded-3xl p-6 sm:p-7 text-left shadow-sm flex flex-col justify-between space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-[#EAF2FC] rounded-xl text-[#0E3975] shrink-0">
+                    <Compass className="w-5 h-5" />
                   </div>
-                  <p className="text-xs sm:text-sm text-[#0E3975] font-semibold leading-relaxed">
-                    Raising a generation that knows God and walks in His word.
-                  </p>
+                  <h2 className="text-lg font-display font-bold text-[#0E3975]">Mission</h2>
                 </div>
+                <p className="text-sm sm:text-base text-[#475569] font-normal leading-relaxed">
+                  To transform the whole person Spiritually, Educationally, Economically, and physically through Christ-centred community development.
+                </p>
               </div>
             </div>
 
+            {/* Whole-Person Transformation Explanation */}
+            <div className="max-w-4xl mx-auto bg-[#FAF9F6] border border-[#0E3975]/15 rounded-3xl p-6 sm:p-8 text-left shadow-sm space-y-3">
+              <div className="flex items-center gap-2.5 text-[#0E3975]">
+                <div className="p-2 bg-[#EAF2FC] rounded-xl text-[#0E3975]">
+                  <Target className="w-4 h-4 shrink-0" />
+                </div>
+                <h3 className="text-sm sm:text-base font-display font-bold uppercase tracking-wider text-[#0E3975]">
+                  Our Approach
+                </h3>
+              </div>
+              <p className="text-sm sm:text-base text-[#475569] font-light leading-relaxed">
+                We believe that if we only address one problem, we may help a person temporarily.{' '}
+                <span className="font-semibold text-[#0E3975]">
+                  But if we address the whole person and the whole community, we can create lasting transformation.
+                </span>{' '}
+                That is why TRC works through our main Ministries.
+              </p>
+            </div>
+
           </div>
+        </div>
+      </section>
+
+      {/* Our Main Ministries Section */}
+      <section className="py-20 bg-[#FAF9F6] border-b border-neutral-200/60 scroll-mt-24" id="main-ministries">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
+              Four Main Ministries
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
+              Our Main Ministries
+            </h2>
+            <p className="text-xs sm:text-sm text-[#64748B] font-light leading-relaxed">
+              TRC works through four main Ministries to support whole-person and whole-community transformation.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {MAIN_MINISTRIES.map((ministry) => {
+              const Icon = ministry.icon;
+              return (
+                <a
+                  key={ministry.short_name}
+                  href={`#${ministry.link}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleMinistryClick(ministry.link);
+                  }}
+                  className="group bg-white hover:bg-[#EAF2FC]/40 border border-neutral-200/80 hover:border-[#0E3975]/30 p-6 rounded-3xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between text-left cursor-pointer"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div className="p-3 rounded-2xl bg-[#EAF2FC] text-[#0E3975] group-hover:bg-[#0E3975] group-hover:text-white transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0E3975] bg-[#EAF2FC] px-2.5 py-1 rounded-full border border-[#0E3975]/15">
+                        {ministry.short_name}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-base font-display font-bold text-[#0E3975] leading-snug">
+                        {ministry.name}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="pt-5 mt-4 border-t border-neutral-200/70 flex items-center justify-between text-xs font-semibold text-[#0E3975] group-hover:underline">
+                    <span>Explore Ministry</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+
         </div>
       </section>
 
