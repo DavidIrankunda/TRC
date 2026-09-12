@@ -43,10 +43,6 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
               </div>
             </div>
 
-            <p className="text-[#64748B] text-xs sm:text-sm font-light leading-relaxed">
-              The Return Celebration (TRC) is an international Christian ministry dedicated to restoring people into God&apos;s agenda through discipleship, education, economic empowerment, and holistic health.
-            </p>
-
             {/* Tagline Badge */}
             <div className="bg-[#EAF2FC] border border-[#0E3975]/15 rounded-2xl p-4 flex items-center justify-between gap-3 max-w-sm">
               <Quote className="w-4 h-4 text-[#0E3975] shrink-0" />

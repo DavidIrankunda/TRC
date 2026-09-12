@@ -13,7 +13,6 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Home', value: 'home' },
   { label: 'About', value: 'about' },
   { label: 'Ministries', value: 'departments' },
   { label: 'Contact', value: 'contact' },

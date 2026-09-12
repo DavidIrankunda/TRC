@@ -108,7 +108,7 @@ export default function AboutPage({ onMinistryClick }: AboutPageProps = {}) {
             {/* Header / Intro */}
             <div className="text-center max-w-3xl mx-auto space-y-4">
               <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold inline-block bg-[#EAF2FC] px-4 py-1.5 rounded-full border border-[#0E3975]/15">
-                Identity &amp; Purpose
+                Welcome To TRC
               </span>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold text-[#0E3975] tracking-tight">
                 Who We Are
@@ -173,9 +173,6 @@ export default function AboutPage({ onMinistryClick }: AboutPageProps = {}) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block bg-[#EAF2FC] px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-              Four Main Ministries
-            </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
               Our Main Ministries
             </h2>
