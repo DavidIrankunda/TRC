@@ -3,29 +3,8 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Mail, MapPin, CheckCircle, Send, 
-  ChevronDown, Heart, Briefcase, AlertCircle, Quote, Phone, Users
+  Mail, CheckCircle, Send, Briefcase, AlertCircle, Quote, Phone
 } from 'lucide-react';
-import { cn } from '@/lib/utils';
-
-const FAQS = [
-  {
-    q: 'How does The Return Celebration (TRC) ensure administrative integrity?',
-    a: 'TRC operates under strict checks-and-balances corporate accountability. All operations are overseen by our General Assembly and Executive Leadership Council, with complete transparency provided to partners.'
-  },
-  {
-    q: 'What are the primary focus areas of TRC?',
-    a: 'TRC serves through four dedicated ministries: 1) Fellowship Ministry, 2) Education Ministry, 3) Economic Development Ministry, and 4) Body as God\'s Temple Ministry (Health & Community Wellbeing).'
-  },
-  {
-    q: 'How can our church or organization partner with TRC?',
-    a: 'We welcome church and organizational alliances. Partners can collaborate on discipleship initiatives, educational support, community health outreach, and family economic programs.'
-  },
-  {
-    q: 'How can I support a specific ministry?',
-    a: 'When making a pledge or contribution, you can designate your support for any of our four core ministries or general ministry operations.'
-  }
-];
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -37,7 +16,6 @@ export default function ContactPage() {
   });
   const [subjectOther, setSubjectOther] = useState('');
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [activeFaqIndex, setActiveFaqIndex] = useState<number | null>(null);
 
   const formSectionRef = useRef<HTMLDivElement>(null);
 
@@ -93,12 +71,8 @@ export default function ContactPage() {
     }
   };
 
-  const toggleFaq = (idx: number) => {
-    setActiveFaqIndex(activeFaqIndex === idx ? null : idx);
-  };
-
   return (
-    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-20 text-[#1E293B]">
+    <div className="bg-[#FAF9F6] min-h-screen pb-20 space-y-12 text-[#1E293B]">
       
       {/* Contact Hero */}
       <div className="relative bg-[#0E3975] text-white pt-32 pb-20 text-center overflow-hidden">
@@ -116,31 +90,8 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Sections Highlights */}
-        <section className="grid md:grid-cols-2 gap-8">
-          <div className="bg-white rounded-3xl p-8 border border-neutral-200/80 shadow-sm space-y-4 text-left">
-            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl w-fit border border-[#0E3975]/15">
-              <Mail className="w-5 h-5" />
-            </div>
-            <h3 className="text-xl font-display font-bold text-[#0E3975]">Get In Touch</h3>
-            <p className="text-xs sm:text-sm text-[#475569] font-light leading-relaxed font-sans">
-              Whether you want to learn more, partner with us, support our mission or request information, our team is ready to connect.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-3xl p-8 border border-neutral-200/80 shadow-sm space-y-4 text-left">
-            <div className="p-3 bg-[#EAF2FC] text-[#0E3975] rounded-2xl w-fit border border-[#0E3975]/15">
-              <Users className="w-5 h-5" />
-            </div>
-            <h3 className="text-xl font-display font-bold text-[#0E3975]">Prayer &amp; Ministry Connection</h3>
-            <p className="text-xs sm:text-sm text-[#475569] font-light leading-relaxed font-sans">
-              We believe in the power of prayer and community. Reach out and connect with our ministry family.
-            </p>
-          </div>
-        </section>
-
         {/* Contact Information & Form Grid */}
         <section className="grid lg:grid-cols-12 gap-12 items-start">
           
@@ -157,12 +108,14 @@ export default function ContactPage() {
               <div className="space-y-4">
                 <div className="flex gap-4 items-start">
                   <div className="p-3 bg-[#EAF2FC] rounded-xl text-[#0E3975] flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-[#0E3975]" />
+                    <Phone className="w-5 h-5 text-[#0E3975]" />
                   </div>
                   <div>
-                    <h4 className="text-xs uppercase tracking-widest text-[#64748B] font-mono font-bold">Location</h4>
+                    <h4 className="text-xs uppercase tracking-widest text-[#64748B] font-mono font-bold">Phone Number</h4>
                     <p className="text-[#1E293B] text-sm font-medium mt-1">
-                      The Return Celebration Ministry International Headquarters
+                      <a href="tel:+250782071345" className="hover:text-[#0E3975] hover:underline">
+                        +250 782 071 345
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -408,51 +361,6 @@ export default function ContactPage() {
             </AnimatePresence>
           </div>
 
-        </section>
-
-        {/* FAQs */}
-        <section className="bg-white rounded-[32px] p-8 sm:p-12 border border-neutral-200/80 shadow-sm space-y-8 max-w-4xl mx-auto text-left">
-          <div className="text-center max-w-xl mx-auto">
-            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block mb-2 bg-[#EAF2FC] px-3 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-              Support
-            </span>
-            <h2 className="text-3xl font-display font-bold text-[#0E3975]">Frequently Asked Questions</h2>
-          </div>
-
-          <div className="space-y-4">
-            {FAQS.map((faq, idx) => {
-              const isOpen = activeFaqIndex === idx;
-              return (
-                <div 
-                  key={faq.q} 
-                  className="border-b border-neutral-100 pb-4 transition-all"
-                >
-                  <button
-                    onClick={() => toggleFaq(idx)}
-                    className="w-full flex justify-between items-center text-left py-3 text-[#0E3975] font-display font-bold text-sm sm:text-base hover:text-[#082652] transition-colors cursor-pointer"
-                  >
-                    <span>{faq.q}</span>
-                    <ChevronDown className={cn("w-4 h-4 text-[#0E3975] transition-transform duration-300 shrink-0", isOpen && "rotate-180")} />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="text-[#475569] text-xs sm:text-sm font-light leading-relaxed font-sans pt-1 pb-3">
-                          {faq.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
         </section>
 
       </div>
