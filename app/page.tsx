@@ -122,7 +122,7 @@ export default function Home() {
     setPledgeStatus('pledging');
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/thereturncelebration@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/info@trcmin.org.rw", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

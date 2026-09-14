@@ -125,7 +125,7 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
               <li className="flex gap-2.5 text-left items-start">
                 <Mail className="w-4 h-4 text-[#0E3975] flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-1">
-                  <a href="mailto:info@thereturncelebration.org" className="hover:text-[#0E3975] hover:underline">info@thereturncelebration.org</a>
+                  <a href="mailto:info@trcmin.org.rw" className="hover:text-[#0E3975] hover:underline">info@trcmin.org.rw</a>
                 </div>
               </li>
             </ul>

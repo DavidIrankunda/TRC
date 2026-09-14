@@ -78,7 +78,7 @@ export default function PartnerPage() {
     const finalSupportType = formData.supportType === 'Other' ? `Other: ${formData.supportTypeOther}` : formData.supportType;
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/info@thereturncelebration.org", {
+      const response = await fetch("https://formsubmit.co/ajax/info@trcmin.org.rw", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -64,7 +64,7 @@ const jsonLd = {
   "alternateName": "TRC",
   "url": "https://thereturncelebration.org",
   "logo": "https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png",
-  "email": "info@thereturncelebration.org",
+  "email": "info@trcmin.org.rw",
   "description": "The Return Celebration exists to restore people to God's agenda through discipleship, education, economic empowerment and healthy living.",
   "slogan": "Because Every Return Deserves A Celebration",
   "department": [

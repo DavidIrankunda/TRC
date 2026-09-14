@@ -30,7 +30,7 @@ export default function ContactForm() {
     setStatus('submitting');
     
     try {
-      const response = await fetch("https://formsubmit.co/ajax/thereturncelebration@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/info@trcmin.org.rw", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -102,10 +102,9 @@ export default function ContactForm() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs uppercase tracking-widest font-mono text-[#EAF2FC]/80">Email Contacts</h4>
+                    <h4 className="text-xs uppercase tracking-widest font-mono text-[#EAF2FC]/80">Official Email</h4>
                     <div className="text-sm font-medium mt-1 flex flex-col gap-1 text-white">
-                      <a href="mailto:info@thereturncelebration.org" className="hover:underline">info@thereturncelebration.org</a>
-                      <a href="mailto:support@thereturncelebration.org" className="hover:underline">support@thereturncelebration.org</a>
+                      <a href="mailto:info@trcmin.org.rw" className="hover:underline">info@trcmin.org.rw</a>
                     </div>
                   </div>
                 </div>

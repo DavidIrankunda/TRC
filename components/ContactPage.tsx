@@ -38,7 +38,7 @@ export default function ContactPage() {
     setSubmitStatus('submitting');
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/info@thereturncelebration.org", {
+      const response = await fetch("https://formsubmit.co/ajax/info@trcmin.org.rw", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -127,8 +127,8 @@ export default function ContactPage() {
                   <div>
                     <h4 className="text-xs uppercase tracking-widest text-[#64748B] font-mono font-bold">Official Email</h4>
                     <p className="text-[#1E293B] text-sm font-medium mt-1">
-                      <a href="mailto:info@thereturncelebration.org" className="hover:text-[#0E3975] hover:underline">
-                        info@thereturncelebration.org
+                      <a href="mailto:info@trcmin.org.rw" className="hover:text-[#0E3975] hover:underline">
+                        info@trcmin.org.rw
                       </a>
                     </p>
                   </div>
