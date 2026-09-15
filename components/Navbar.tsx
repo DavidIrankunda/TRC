@@ -21,25 +21,25 @@ const NAV_ITEMS = [
 const MEGA_MENUS: Record<string, any> = {
   departments: [
     {
-      title: "Fellowship Ministry",
-      description: "Restoring people into fellowship with God through worship, discipleship and Bible study.",
-      link: "spiritual-growth",
-      icon: Compass
-    },
-    {
-      title: "Education Ministry",
+      title: "Education Development Ministry",
       description: "Equipping minds with godly wisdom, scholarship support and English pathway guidance.",
       link: "education",
       icon: BookOpen
     },
     {
-      title: "Economic Development Ministry",
+      title: "Spiritual Development Ministry",
+      description: "Restoring people into fellowship with God through worship, discipleship and Bible study.",
+      link: "spiritual-growth",
+      icon: Compass
+    },
+    {
+      title: "Economic Empowerment Ministry",
       description: "Empowering families through Christian micro-capital, entrepreneurship and job skills.",
       link: "economic-development",
       icon: Landmark
     },
     {
-      title: "Body as God's Temple Ministry",
+      title: "Health & Physical Development Ministry",
       description: "Promoting physical health, dignified home construction and youth athletics.",
       link: "citizen-first",
       icon: Shield
