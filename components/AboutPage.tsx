@@ -43,7 +43,7 @@ const MAIN_MINISTRIES: MinistryItem[] = [
 const CORE_VALUES = [
   {
     title: 'Faith',
-    desc: 'Rooted in biblical truth and unwavering trust in God’s promises for every individual.',
+    desc: 'Rooted in biblical truth and unwavering trust in God’s promises for every individual. ',
     icon: Flame
   },
   {
@@ -63,7 +63,7 @@ const CORE_VALUES = [
   },
   {
     title: 'Servant Leadership',
-    desc: 'Leading by example with humility, dedication, and a heart committed to serving others.',
+    desc: 'Leading by example with humility, dedication, and a heart committed to serving others. ',
     icon: Compass
   },
   {
