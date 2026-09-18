@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { BookOpen, Flame, HeartHandshake, ShieldCheck, Sparkles } from 'lucide-react';
+import { BookOpen, Flame, HeartHandshake, ShieldCheck, Users } from 'lucide-react';
 
 interface BibleVerse {
   reference: string;
@@ -57,7 +57,7 @@ const SPIRITUAL_PROGRAMS: ProgramItem[] = [
     title: 'Pastors for The People',
     badge: 'Shepherd Leadership',
     description: 'The vision of this program is grounded in Ezekiel 34, where God warns the shepherds—Pastors, Bishops, Evangelists, and other Christian leaders—that they must faithfully care for His sheep (believers), rather than using them to fulfil their own desires. Therefore, on a quarterly basis, we organize training to equip pastors and leaders of Christian institutions with the knowledge, character, and practical skills needed to faithfully serve Christians and believers in the different communities where God has called them to minister.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740268/Goshen23.43.33_fh4xc0.jpg',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1781172297/GoshenMission17.48.58_cos5wm.jpg',
     icon: Flame,
     bible_verse: {
       reference: 'Ezekiel 34:2',
@@ -69,8 +69,8 @@ const SPIRITUAL_PROGRAMS: ProgramItem[] = [
     title: 'Youth Outreach',
     badge: 'Youth & High Schools',
     description: 'We believe that youth is a gift from God for a certain season; it is not a permanent gift—it comes and goes. During their teenage years, the devil may deceive young people into believing that they must simply enjoy the pleasures of the world. But the truth is that the choices they make today can create consequences that may cause them to suffer and experience emotional and mental struggles later in life. Our desire is to raise a generation that will not live with regret because of the choices they made during their youth. Therefore, through football matches and open-air evangelism in government high schools, we reach teenagers with biblical teaching on purity, avoiding alcohol, sexual immorality, smoking, and other harmful behaviours, while encouraging them to use their time wisely and honour God during their youth. Today, through these efforts, we are reaching more than 9,000 young people every month, teaching and encouraging them to make godly choices that will protect their future and help them live lives that honour God.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.36.49_1_hfkjdl.jpg',
-    icon: Sparkles,
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1780740270/Goshen23.34.35_1_tbsdou.jpg',
+    icon: Users,
     bible_verse: {
       reference: 'Ecclesiastes 12:1',
       text: 'Remember now your Creator in the days of your youth, Before the difficult days come...'

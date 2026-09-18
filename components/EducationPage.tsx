@@ -25,7 +25,7 @@ const EDUCATION_PROGRAMS: ProgramItem[] = [
     title: 'School Feeding Project',
     badge: 'Daily Nutrition',
     description: 'We provide meals (hot breakfast and lunch) every day. Currently, we are serving over 600 children between the ages of 3 and 12 from kindergarten, lower primary, and upper primary schools that provide Christian education. This helps the students learn in a good and supportive condition.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259941/BestKidsGoshen_qxbl8a.jpg',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1780740270/Goshen23.34.35_wvrgrz.jpg',
     icon: Utensils,
     bible_verse: {
       reference: 'James 2:15–16',
@@ -38,7 +38,7 @@ const EDUCATION_PROGRAMS: ProgramItem[] = [
     title: 'School For Christ Project',
     badge: 'Christian Education',
     description: 'We support the construction of Christian schools and the establishment of Christian school systems across Africa by providing biblical curricula and training. Every four months, we organize a Memory Verse Competition for the schools we partner with, with the goal of training children to know God and His Word while they are still young. In this project, we are currently partnering with 10 Christian schools.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1781259942/KidsinclassStuding_ho9xap.jpg',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1789762761/teacher_u6pxpi.jpg',
     icon: GraduationCap,
     bible_verse: {
       reference: 'Proverbs 22:6',

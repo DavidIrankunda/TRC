@@ -25,7 +25,7 @@ const ECONOMIC_PROGRAMS: ProgramItem[] = [
     title: 'Goshen Christian Fund',
     badge: 'Start-Up Capital & Enterprise',
     description: 'These funds aim to support men and women by providing access to start-up capital so that they can begin businesses, become financially productive, and grow economically. We believe that no one was created to suffer from a lack of basic needs in life. From the beginning, as recorded in the Book of Genesis, God provided what humanity needed and entrusted people with the responsibility to cultivate, work, and care for what He had provided. Likewise, throughout the Book of Proverbs, God teaches that people should use their hands, work diligently, and become productive, trusting Him for the blessing that follows faithful labour. However, because the world has been affected by sin and corrupted systems, many barriers hinder people from becoming economically productive. Political, religious, and social systems can sometimes create circumstances in which some people find themselves trapped in extreme poverty. At the same time, we also recognize that some people remain unproductive because of laziness or because they have developed a dependence on receiving everything freely without being willing to work for it. Therefore, this fund seeks to help people overcome such barriers by giving them an opportunity to work, create, build, and become financially independent through honest labour and responsible use of the opportunities God provides.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782833408/businessclass_nfc4l3.jpg',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1780740267/Goshen17.14.40_yjn0he.jpg',
     icon: Landmark,
     bible_verse: {
       reference: 'Proverbs 12:11',
@@ -37,7 +37,7 @@ const ECONOMIC_PROGRAMS: ProgramItem[] = [
     title: 'Hope For Women',
     badge: 'Widows & Single Mothers',
     description: 'The Bible shows how Jesus paid special attention to widows and single mothers, and we carry that same heart of compassion. In this century, we have witnessed many wars that have taken the lives of men, as well as intense family conflicts that have resulted in many divorces, placing children in vulnerable situations. Therefore, this program is specifically designed for women who find themselves in such circumstances. It seeks to support them by providing vocational skills, supporting their children in their education, and helping them establish small businesses so that they can become more self-reliant and provide a better future for their families.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1785353742/f4d2ada7-9513-4142-8724-79e60f61d341.png',
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1789762761/wommen_n1webm.jpg',
     icon: HeartHandshake,
     bible_verse: {
       reference: 'Psalm 68:5',

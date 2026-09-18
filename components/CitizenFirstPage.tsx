@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { BookOpen, HeartHandshake, Home, ShieldCheck, Sparkles } from 'lucide-react';
+import { BookOpen, HeartHandshake, Home, ShieldCheck, Trophy } from 'lucide-react';
 
 interface BibleVerse {
   reference: string;
@@ -47,7 +47,7 @@ const TEMPLE_PROGRAMS: ProgramItem[] = [
     highlights: ['Safe, durable home construction', 'Replacing unstable mud structures', 'Protecting vulnerable children and families', 'Restoring stability, safety, and human dignity']
   },
   {
-    title: 'FC Goshen',
+    title: 'Sport for Christ',
     badge: 'Youth Athletics & Character',
     description: 'We believe that God gave young people energy and physical strength for a purpose, but that energy must be guided wisely. Therefore, we use football (soccer) as an outreach platform to build discipline, promote healthy living, encourage teamwork, and create opportunities to share biblical values and life skills with youth.',
     image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1782829995/fcgoshen_tcpzj5.jpg',
@@ -58,8 +58,8 @@ const TEMPLE_PROGRAMS: ProgramItem[] = [
     title: 'Gospel Cup',
     badge: 'Community Sports & Outreach',
     description: 'The Gospel Cup is a community tournament that brings together youth from different villages and backgrounds through sports competitions. Alongside the games, the tournament provides opportunities for sharing the Gospel, promoting peace, teaching leadership, and addressing issues affecting young people such as violence and substance abuse.',
-    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/q_auto/f_auto/v1780740270/Goshen23.42.01_cchqsy.jpg',
-    icon: Sparkles,
+    image: 'https://res.cloudinary.com/dodxlcehh/image/upload/v1789762866/goshenSport_vplorq.jpg',
+    icon: Trophy,
     highlights: ['Inter-village sports competitions', 'Sharing the Gospel & promoting peace', 'Youth leadership training', 'Preventing violence & substance abuse']
   }
 ];
