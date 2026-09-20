@@ -26,7 +26,13 @@ import HomeGallery from '@/components/HomeGallery';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
-  'Fellowship Ministry': [
+  'Education Development Ministry': [
+    'Student Tuition Sponsorship',
+    'Classroom Supply & Textbooks',
+    'Digital Literacy & Computer Labs',
+    'Character & Moral Mentorship'
+  ],
+  'Spiritual Development Ministry': [
     'TRC Fellowship Assemblies',
     'Discipleship & Character Training',
     'Weekly Bible Study Groups',
@@ -34,19 +40,13 @@ const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
     'Youth Character & Purity',
     'Next-Gen Bible Learning'
   ],
-  'Education Ministry': [
-    'Student Tuition Sponsorship',
-    'Classroom Supply & Textbooks',
-    'Digital Literacy & Computer Labs',
-    'Character & Moral Mentorship'
-  ],
-  'Economic Development Ministry': [
+  'Economic Empowerment Ministry': [
     'Community Savings Circles',
     'Seed Micro-Grants',
     'Vocational & Trade Training',
     'Family Business Mentorship'
   ],
-  'Body as God\'s Temple Ministry': [
+  'Health & Physical Development Ministry': [
     'Single Mother & Family Support',
     'Home & Shelter Care',
     'Child Health & Nutrition',
@@ -65,8 +65,8 @@ export default function Home() {
     email: '',
     phone: '',
     country: '',
-    department: 'Fellowship Ministry',
-    program: 'TRC Fellowship Assemblies',
+    department: 'Education Development Ministry',
+    program: 'Student Tuition Sponsorship',
     message: ''
   });
   const [pledgeStatus, setPledgeStatus] = useState<'idle' | 'pledging' | 'success'>('idle');
@@ -149,8 +149,8 @@ export default function Home() {
           email: '',
           phone: '',
           country: '',
-          department: 'Fellowship Ministry',
-          program: 'TRC Fellowship Assemblies',
+          department: 'Education Development Ministry',
+          program: 'Student Tuition Sponsorship',
           message: ''
         });
       } else {
@@ -456,10 +456,10 @@ export default function Home() {
                           }}
                           className="w-full bg-neutral-50 border border-neutral-200 focus:border-[#0E3975] px-2.5 py-2.5 rounded-xl text-xs focus:outline-none text-[#0E3975]"
                         >
-                          <option value="Fellowship Ministry">Fellowship Ministry</option>
-                          <option value="Education Ministry">Education Ministry</option>
-                          <option value="Economic Development Ministry">Economic Development Ministry</option>
-                          <option value="Body as God's Temple Ministry">Body as God&apos;s Temple Ministry</option>
+                          <option value="Education Development Ministry">Education Development Ministry</option>
+                          <option value="Spiritual Development Ministry">Spiritual Development Ministry</option>
+                          <option value="Economic Empowerment Ministry">Economic Empowerment Ministry</option>
+                          <option value="Health & Physical Development Ministry">Health &amp; Physical Development Ministry</option>
                         </select>
                       </div>
                     </div>

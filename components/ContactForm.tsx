@@ -240,10 +240,10 @@ export default function ContactForm() {
                     >
                       <option value="General Inquiry">General Inquiry</option>
                       <option value="Become a Partner">Partnering &amp; Sponsorship</option>
-                      <option value="Fellowship Ministry">Fellowship Ministry</option>
-                      <option value="Education Ministry">Education Ministry</option>
-                      <option value="Economic Development Ministry">Economic Development Ministry</option>
-                      <option value="Body as God's Temple Ministry">Body as God&apos;s Temple Ministry</option>
+                      <option value="Education Development Ministry">Education Development Ministry</option>
+                      <option value="Spiritual Development Ministry">Spiritual Development Ministry</option>
+                      <option value="Economic Empowerment Ministry">Economic Empowerment Ministry</option>
+                      <option value="Health & Physical Development Ministry">Health &amp; Physical Development Ministry</option>
                       <option value="Other">Other (Please Specify)</option>
                     </select>
                   </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Mail, Phone, MapPin, Heart, ArrowUp, Send, Facebook, Twitter, Instagram, ChevronRight, Quote } from 'lucide-react';
+import { Mail, MapPin, Heart, ArrowUp, ChevronRight, Quote } from 'lucide-react';
 
 interface FooterProps {
   onLinkClick: (page: string) => void;
@@ -91,10 +91,10 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               {[
-                { label: 'Fellowship', value: 'spiritual-growth' },
-                { label: 'Education', value: 'education' },
-                { label: 'Economic Development', value: 'economic-development' },
-                { label: 'Body As God\'s Temple', value: 'citizen-first' }
+                { label: 'Education Development Ministry', value: 'education' },
+                { label: 'Spiritual Development Ministry', value: 'spiritual-growth' },
+                { label: 'Economic Empowerment Ministry', value: 'economic-development' },
+                { label: 'Health & Physical Development Ministry', value: 'citizen-first' }
               ].map((link, idx) => (
                 <li key={idx} className="text-left">
                   <button
@@ -102,25 +102,25 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
                       onLinkClick(link.value);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="hover:text-[#0E3975] text-[#475569] transition-colors flex items-center gap-1 cursor-pointer text-left duration-200"
+                    className="hover:text-[#0E3975] text-[#475569] transition-colors flex items-start gap-1.5 cursor-pointer text-left duration-200"
                   >
-                    <ChevronRight className="w-3 h-3 text-[#0E3975]" />
-                    <span>{link.label}</span>
+                    <ChevronRight className="w-3 h-3 text-[#0E3975] shrink-0 mt-1" />
+                    <span className="leading-snug">{link.label}</span>
                   </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Section 4: Contact & Follow Us */}
+          {/* Section 4: Contact & Location */}
           <div className="lg:col-span-3 space-y-4 text-left">
             <h4 className="text-xs font-mono font-bold text-[#0E3975] uppercase tracking-wider relative pb-2 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-6 after:bg-[#0E3975]">
-              Follow Us
+              Contact Us
             </h4>
             <ul className="space-y-3.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               <li className="flex gap-2.5 text-left items-start">
                 <MapPin className="w-4 h-4 text-[#0E3975] flex-shrink-0 mt-0.5" />
-                <span className="leading-snug">The Return Celebration Ministry International Headquarters</span>
+                <span className="leading-snug">796 Vernon rd Greenville pa 16125</span>
               </li>
               <li className="flex gap-2.5 text-left items-start">
                 <Mail className="w-4 h-4 text-[#0E3975] flex-shrink-0 mt-0.5" />
@@ -130,19 +130,7 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
               </li>
             </ul>
 
-            <div className="pt-2 flex items-center gap-3">
-              <a href="#" className="p-2.5 bg-[#EAF2FC] hover:bg-[#0E3975] text-[#0E3975] hover:text-white rounded-full transition-colors border border-[#0E3975]/15" aria-label="Facebook">
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a href="#" className="p-2.5 bg-[#EAF2FC] hover:bg-[#0E3975] text-[#0E3975] hover:text-white rounded-full transition-colors border border-[#0E3975]/15" aria-label="Twitter">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" className="p-2.5 bg-[#EAF2FC] hover:bg-[#0E3975] text-[#0E3975] hover:text-white rounded-full transition-colors border border-[#0E3975]/15" aria-label="Instagram">
-                <Instagram className="w-4 h-4" />
-              </a>
-            </div>
-
-            <div className="pt-1">
+            <div className="pt-2">
               <button
                 onClick={onPartnerClick}
                 className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"

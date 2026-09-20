@@ -270,10 +270,10 @@ export default function ContactPage() {
                           className="w-full bg-[#FAF9F6] border border-neutral-200 focus:bg-white focus:border-[#0E3975] px-4 py-3.5 rounded-xl text-xs sm:text-sm focus:outline-none text-[#1E293B] transition-all font-sans"
                         >
                           <option value="General Inquiry">General Inquiry</option>
-                          <option value="Fellowship Ministry">Fellowship Ministry</option>
-                          <option value="Education Ministry">Education Ministry</option>
-                          <option value="Economic Development Ministry">Economic Development Ministry</option>
-                          <option value="Body As God's Temple Ministry">Body As God&apos;s Temple Ministry</option>
+                          <option value="Education Development Ministry">Education Development Ministry</option>
+                          <option value="Spiritual Development Ministry">Spiritual Development Ministry</option>
+                          <option value="Economic Empowerment Ministry">Economic Empowerment Ministry</option>
+                          <option value="Health & Physical Development Ministry">Health &amp; Physical Development Ministry</option>
                           <option value="Partnership & Sponsorship">Partnership &amp; Sponsorship</option>
                           <option value="Prayer Request">Prayer Request</option>
                           <option value="Other">Other</option>
