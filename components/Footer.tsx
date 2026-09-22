@@ -29,7 +29,10 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
           <div className="lg:col-span-4 space-y-6 text-left">
             <div 
               className="flex items-center cursor-pointer group"
-              onClick={() => onLinkClick('home')}
+              onClick={() => {
+                onLinkClick('about');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             >
               <div className="relative h-12 w-44 transition-transform duration-300 group-hover:scale-[1.02]">
                 <Image

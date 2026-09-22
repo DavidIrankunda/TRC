@@ -4,13 +4,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Heart, X, CheckCircle } from 'lucide-react';
 import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import MissionVision from '@/components/MissionVision';
 import Footer from '@/components/Footer';
 
 // Page components
 import AboutPage from '@/components/AboutPage';
-import ProgramsPage from '@/components/ProgramsPage';
 import EducationPage from '@/components/EducationPage';
 import EconomicDevelopmentPage from '@/components/EconomicDevelopmentPage';
 import CitizenFirstPage from '@/components/CitizenFirstPage';
@@ -19,9 +16,7 @@ import ImpactPage from '@/components/ImpactPage';
 import ContactPage from '@/components/ContactPage';
 import PartnerPage from '@/components/PartnerPage';
 
-// Home Page Section Components
-import HomePillarsSection from '@/components/HomePillarsSection';
-import HomeFinalCTA from '@/components/HomeFinalCTA';
+// Additional Components
 import HomeGallery from '@/components/HomeGallery';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
@@ -57,7 +52,7 @@ const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
 };
 
 export default function Home() {
-  const [activePage, setActivePage] = useState('home');
+  const [activePage, setActivePage] = useState('about');
   const [isPartnerModalOpen, setIsPartnerModalOpen] = useState(false);
   const [pledgeData, setPledgeData] = useState({
     name: '',
@@ -73,7 +68,7 @@ export default function Home() {
 
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
-    if (hash && ['home', 'about', 'departments', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
+    if (hash && ['about', 'departments', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
       const pageToSet = (hash === 'departments' || hash === 'programs') ? 'spiritual-growth' : hash;
       const timer = setTimeout(() => {
         setActivePage(pageToSet);
@@ -86,10 +81,12 @@ export default function Home() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash && ['home', 'about', 'departments', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
+      if (hash && ['about', 'departments', 'programs', 'education', 'economic-development', 'citizen-first', 'spiritual-growth', 'gallery', 'impact', 'contact', 'partner'].includes(hash)) {
         const pageToSet = (hash === 'departments' || hash === 'programs') ? 'spiritual-growth' : hash;
         setActivePage(pageToSet);
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } else {
+        setActivePage('about');
       }
     };
     window.addEventListener('hashchange', handleHashChange);
@@ -172,32 +169,6 @@ export default function Home() {
 
       <main className="min-h-screen bg-[#FAF9F6] overflow-x-hidden">
         <AnimatePresence mode="wait">
-          {activePage === 'home' && (
-            <motion.div
-              key="home"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-            >
-              <Hero 
-                onExploreClick={() => changePage('about')} 
-                onPartnerClick={() => setIsPartnerModalOpen(true)}
-              />
-              
-              <MissionVision />
-
-              <HomePillarsSection 
-                onMinistryClick={changePage}
-              />
-
-              <HomeFinalCTA 
-                onPartnerClick={() => setIsPartnerModalOpen(true)}
-                onExploreClick={() => changePage('about')}
-              />
-            </motion.div>
-          )}
-
           {activePage === 'about' && (
             <motion.div
               key="about"

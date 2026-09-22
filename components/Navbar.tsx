@@ -183,7 +183,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
               className="flex items-center cursor-pointer group shrink-0"
               onClick={() => {
                 setHoveredMenu(null);
-                setActivePage('home');
+                setActivePage('about');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
