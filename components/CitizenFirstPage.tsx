@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { BookOpen, HeartHandshake, Home, ShieldCheck, Trophy } from 'lucide-react';
+import { BookOpen, HeartHandshake, Home, ShieldCheck, Trophy, Heart, ExternalLink } from 'lucide-react';
+import { DONATE_URL } from '@/lib/constants';
 
 interface BibleVerse {
   reference: string;
@@ -214,6 +215,18 @@ export default function CitizenFirstPage() {
           <p className="text-[#475569] text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
             Through compassionate care, decent shelter, and youth sports, TRC helps people protect their health, restore their dignity, and honor God with their bodies.
           </p>
+          <div className="pt-2">
+            <a
+              href={DONATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs sm:text-sm font-bold px-7 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
+            >
+              <Heart className="w-4 h-4 fill-white shrink-0" />
+              <span>Donate to Support This Ministry</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+            </a>
+          </div>
         </section>
 
       </div>

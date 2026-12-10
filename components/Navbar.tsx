@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Menu, X, ChevronRight, ChevronDown, Compass, Shield, BookOpen, Landmark } from 'lucide-react';
+import { Menu, X, ChevronRight, ChevronDown, Compass, Shield, BookOpen, Landmark, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
+import { DONATE_URL } from '@/lib/constants';
 
 interface NavbarProps {
   activePage: string;
@@ -249,19 +250,28 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
               })}
             </nav>
 
-            {/* Desktop Right Action: Partner With Us */}
-            <div className="hidden md:flex items-center">
+            {/* Desktop Right Actions: Partner With Us & Donate */}
+            <div className="hidden md:flex items-center gap-2.5">
               <button
                 onClick={() => handleNavClick('partner')}
                 className={cn(
-                  'px-5 py-2 text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer shadow-sm',
+                  'px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer border',
                   activePage === 'partner'
-                    ? 'bg-[#0E3975] text-white ring-2 ring-[#0E3975]/30'
-                    : 'bg-[#0E3975] hover:bg-[#082652] text-white hover:shadow-md'
+                    ? 'bg-[#0E3975] text-white border-[#0E3975] ring-2 ring-[#0E3975]/30 shadow-sm'
+                    : 'bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border-[#0E3975]/20'
                 )}
               >
                 Partner With Us
               </button>
+              <a
+                href={DONATE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2 text-sm font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm hover:shadow-md transition-all duration-300 inline-flex items-center gap-1.5"
+              >
+                <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
+                <span>Donate</span>
+              </a>
             </div>
 
             {/* Mobile hamburger menu trigger */}
@@ -406,15 +416,25 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                 );
               })}
 
-              {/* Mobile Drawer Partner CTA */}
-              <div className="pt-3 mt-2 border-t border-neutral-100">
+              {/* Mobile Drawer Donate & Partner CTAs */}
+              <div className="pt-3 mt-2 border-t border-neutral-100 grid grid-cols-1 gap-2.5">
+                <a
+                  href={DONATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full py-3.5 px-4 rounded-xl text-center text-sm font-bold bg-[#0E3975] hover:bg-[#082652] text-white transition-all shadow-sm inline-flex items-center justify-center gap-2"
+                >
+                  <Heart className="w-4 h-4 fill-current shrink-0" />
+                  <span>Donate Now</span>
+                </a>
                 <button
                   onClick={() => handleNavClick('partner')}
                   className={cn(
-                    'w-full py-3.5 px-4 rounded-xl text-center text-sm font-bold transition-all cursor-pointer shadow-sm',
+                    'w-full py-3.5 px-4 rounded-xl text-center text-sm font-bold transition-all cursor-pointer border',
                     activePage === 'partner'
-                      ? 'bg-[#0E3975] text-white ring-2 ring-[#0E3975]/30'
-                      : 'bg-[#0E3975] hover:bg-[#082652] text-white'
+                      ? 'bg-[#0E3975] text-white border-[#0E3975] ring-2 ring-[#0E3975]/30 shadow-sm'
+                      : 'bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border-[#0E3975]/20'
                   )}
                 >
                   Partner With Us

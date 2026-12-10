@@ -19,6 +19,7 @@ import PartnerPage from '@/components/PartnerPage';
 // Additional Components
 import HomeGallery from '@/components/HomeGallery';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import { DONATE_URL } from '@/lib/constants';
 
 const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
   'Education Development Ministry': [
@@ -475,20 +476,32 @@ export default function Home() {
                       </a>
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={pledgeStatus === 'pledging'}
-                      className="w-full bg-[#0E3975] hover:bg-[#082652] disabled:bg-neutral-300 font-bold text-white px-6 py-3.5 rounded-full flex items-center justify-center gap-2 text-xs shadow-md transition-all mt-2 cursor-pointer duration-300"
-                    >
-                      {pledgeStatus === 'pledging' ? (
-                        <span>Submitting...</span>
-                      ) : (
-                        <>
-                          <Heart className="w-3.5 h-3.5 fill-white" />
-                          <span>Submit Partner Form</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-col gap-2 pt-2">
+                      <button
+                        type="submit"
+                        disabled={pledgeStatus === 'pledging'}
+                        className="w-full bg-[#0E3975] hover:bg-[#082652] disabled:bg-neutral-300 font-bold text-white px-6 py-3.5 rounded-full flex items-center justify-center gap-2 text-xs shadow-md transition-all cursor-pointer duration-300"
+                      >
+                        {pledgeStatus === 'pledging' ? (
+                          <span>Submitting...</span>
+                        ) : (
+                          <>
+                            <Heart className="w-3.5 h-3.5 fill-white" />
+                            <span>Submit Partner Form</span>
+                          </>
+                        )}
+                      </button>
+
+                      <a
+                        href={DONATE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border border-[#0E3975]/20 font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 text-xs transition-all duration-300"
+                      >
+                        <Heart className="w-3.5 h-3.5 fill-[#0E3975]" />
+                        <span>Or Donate Directly Online</span>
+                      </a>
+                    </div>
                   </motion.form>
                 )}
               </AnimatePresence>

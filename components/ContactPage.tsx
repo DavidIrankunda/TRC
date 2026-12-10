@@ -3,8 +3,9 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Mail, CheckCircle, Send, Briefcase, AlertCircle, Quote, Phone
+  Mail, CheckCircle, Send, Briefcase, AlertCircle, Quote, Phone, Heart, ExternalLink
 } from 'lucide-react';
+import { DONATE_URL } from '@/lib/constants';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -159,6 +160,18 @@ export default function ContactPage() {
               <p className="text-[#EAF2FC]/90 text-xs sm:text-sm leading-relaxed font-light">
                 We welcome churches, organizations, and individuals into strategic partnership to expand discipleship, education, economic empowerment, and health programs.
               </p>
+              <div className="pt-1">
+                <a
+                  href={DONATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF2FC] text-[#0E3975] text-xs font-bold px-6 py-3 rounded-full shadow-sm transition-all duration-300"
+                >
+                  <Heart className="w-3.5 h-3.5 fill-[#0E3975] shrink-0" />
+                  <span>Donate Now</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-75 shrink-0" />
+                </a>
+              </div>
             </div>
 
           </div>

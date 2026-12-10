@@ -4,8 +4,9 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Heart, CheckCircle, Sparkles, Send, ShieldCheck, Users, BookOpen, Landmark, Activity, AlertCircle, ExternalLink, ArrowRight
+  Heart, CheckCircle, Send, Users, BookOpen, Landmark, Activity, AlertCircle, ExternalLink, ArrowRight
 } from 'lucide-react';
+import { DONATE_URL } from '@/lib/constants';
 
 const PARTNERSHIP_AREAS = [
   {
@@ -134,6 +135,25 @@ export default function PartnerPage() {
           <p className="text-sm font-light text-[#EAF2FC]/90 max-w-2xl mx-auto mt-4 leading-relaxed font-sans">
             Join us in restoring lives, strengthening families and transforming communities.
           </p>
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={DONATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF2FC] text-[#0E3975] font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm shadow-lg transition-all duration-300"
+            >
+              <Heart className="w-4 h-4 fill-[#0E3975] shrink-0" />
+              <span>Donate Online</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-75 shrink-0" />
+            </a>
+            <a
+              href="#partner-form-section"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-full text-xs sm:text-sm transition-all duration-300"
+            >
+              <span>Become A Partner</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -150,6 +170,18 @@ export default function PartnerPage() {
           <p className="text-[#475569] text-sm sm:text-base font-light leading-relaxed font-sans max-w-2xl mx-auto">
             Your partnership helps us expand discipleship, education, economic empowerment and community transformation initiatives across all four ministries.
           </p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={DONATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all duration-300"
+            >
+              <Heart className="w-4 h-4 fill-white shrink-0" />
+              <span>Give Directly Online</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+            </a>
+          </div>
         </section>
 
         {/* Partnership Areas Grid */}
@@ -269,6 +301,26 @@ export default function PartnerPage() {
             <p className="text-[#64748B] text-xs sm:text-sm font-light font-sans leading-relaxed max-w-lg mx-auto">
               Complete the partner form below. Our leadership team will connect with you to align our shared mission.
             </p>
+          </div>
+
+          {/* Quick Direct Giving Callout */}
+          <div className="bg-[#EAF2FC]/70 border border-[#0E3975]/15 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-center sm:text-left space-y-0.5">
+              <h3 className="text-sm font-display font-bold text-[#0E3975]">Prefer to give right away?</h3>
+              <p className="text-xs text-[#475569] font-light">
+                Make a secure one-time or recurring gift through our online giving portal.
+              </p>
+            </div>
+            <a
+              href={DONATE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-bold px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 shrink-0"
+            >
+              <Heart className="w-3.5 h-3.5 fill-white shrink-0" />
+              <span>Donate Now</span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
+            </a>
           </div>
 
           <AnimatePresence mode="wait">

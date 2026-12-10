@@ -5,6 +5,7 @@ import {
   BookOpen, Heart, Shield, Flame, HeartHandshake, Sprout, Compass, ShieldCheck,
   Landmark, ArrowRight, Target
 } from 'lucide-react';
+import { DONATE_URL } from '@/lib/constants';
 
 interface MinistryItem {
   name: string;
@@ -116,6 +117,24 @@ export default function AboutPage({ onMinistryClick }: AboutPageProps = {}) {
               <p className="text-[#475569] text-base sm:text-xl font-light leading-relaxed max-w-2xl mx-auto">
                 TRC is a community-based Christian organization operating in Rwanda, Africa.
               </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href={DONATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-sm font-semibold px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
+                >
+                  <Heart className="w-4 h-4 fill-white shrink-0" />
+                  <span>Donate Now</span>
+                </a>
+                <a
+                  href="#main-ministries"
+                  className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border border-[#0E3975]/20 text-sm font-semibold px-6 py-3 rounded-full transition-all duration-300"
+                >
+                  <span>Explore Ministries</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
             </div>
 
             {/* Vision & Mission Cards */}

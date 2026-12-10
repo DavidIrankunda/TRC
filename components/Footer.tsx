@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { Mail, MapPin, Heart, ArrowUp, ChevronRight, Quote } from 'lucide-react';
+import { DONATE_URL } from '@/lib/constants';
 
 interface FooterProps {
   onLinkClick: (page: string) => void;
@@ -133,12 +134,20 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
               </li>
             </ul>
 
-            <div className="pt-2">
-              <button
-                onClick={onPartnerClick}
-                className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
+            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+              <a
+                href={DONATE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
               >
                 <Heart className="w-3.5 h-3.5 fill-white shrink-0" />
+                <span>Donate Now</span>
+              </a>
+              <button
+                onClick={onPartnerClick}
+                className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border border-[#0E3975]/20 text-xs font-semibold px-5 py-2.5 rounded-full transition-all duration-300 cursor-pointer"
+              >
                 <span>Partner With Us</span>
               </button>
             </div>
