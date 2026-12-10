@@ -173,12 +173,12 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
       {/* Primary Header Glassmorphic Wrapper */}
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full border-b px-4 sm:px-8 md:px-12 py-3',
+          'fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out w-full border-b px-4 sm:px-6 lg:px-10 py-2.5 sm:py-3',
           'bg-[rgba(255,255,255,0.95)] backdrop-blur-md border-[rgba(0,0,0,0.06)] shadow-[0_4px_30px_rgba(0,0,0,0.08)]'
         )}
       >
         <div className="max-w-7xl mx-auto w-full relative">
-          <div className="flex items-center justify-between h-14">
+          <div className="flex items-center justify-between gap-2 lg:gap-4 h-14">
             {/* Brand Logo */}
             <div 
               className="flex items-center cursor-pointer group shrink-0"
@@ -188,12 +188,12 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
-              <div className="relative h-10 sm:h-12 w-32 sm:w-40 transition-transform duration-300 group-hover:scale-[1.02]">
+              <div className="relative h-10 sm:h-11 lg:h-12 w-28 sm:w-32 lg:w-40 transition-transform duration-300 group-hover:scale-[1.02]">
                 <Image
                   src="https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png"
                   alt="TCM"
                   fill
-                  sizes="(max-width: 640px) 128px, 160px"
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 128px, 160px"
                   priority
                   className="object-contain object-left"
                   referrerPolicy="no-referrer"
@@ -201,8 +201,8 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
               </div>
             </div>
 
-            {/* Desktop Navigation Menu Links (Centered) */}
-            <nav className="hidden md:flex items-center justify-center space-x-2 h-full md:absolute md:left-1/2 md:-translate-x-1/2">
+            {/* Tablet & Desktop Navigation Menu Links */}
+            <nav className="hidden md:flex items-center justify-center gap-1 lg:gap-2 h-full lg:absolute lg:left-1/2 lg:-translate-x-1/2">
               {NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.value || 
                   (item.value === 'departments' && ['education', 'economic-development', 'spiritual-growth', 'citizen-first'].includes(activePage));
@@ -212,7 +212,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                 return (
                   <div
                     key={item.value}
-                    className="relative py-2"
+                    className="relative py-2 shrink-0"
                   >
                     <button
                       onClick={(e) => {
@@ -224,7 +224,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                         }
                       }}
                       className={cn(
-                        'relative px-4 py-2 text-sm font-semibold tracking-wide transition-all rounded-full cursor-pointer flex items-center gap-1.5 border duration-300',
+                        'relative whitespace-nowrap px-3 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm font-semibold tracking-wide transition-all rounded-full cursor-pointer flex items-center gap-1 lg:gap-1.5 border duration-300',
                         isActive || isMenuOpen
                           ? 'text-[#0E3975] bg-[#EAF2FC] border-[#0E3975]/30 shadow-sm shadow-[#0E3975]/10' 
                           : 'text-[#1E293B] hover:text-[#0E3975] hover:bg-[#EAF2FC]/50 border-transparent'
@@ -233,7 +233,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                       <span>{item.label}</span>
                       {hasMega && (
                         <ChevronDown className={cn(
-                          "w-3.5 h-3.5 transition-transform duration-300 opacity-70 text-[#0E3975]",
+                          "w-3.5 h-3.5 transition-transform duration-300 opacity-70 text-[#0E3975] shrink-0",
                           isMenuOpen && "rotate-180 opacity-100"
                         )} />
                       )}
@@ -241,7 +241,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                     {isActive && (
                       <motion.span
                         layoutId="activeNavBubble"
-                        className="absolute bottom-[-4px] left-4 right-4 h-[3px] rounded-full bg-[#0E3975] z-10 shadow-sm shadow-[#0E3975]/50"
+                        className="absolute bottom-[-4px] left-3 right-3 lg:left-4 lg:right-4 h-[3px] rounded-full bg-[#0E3975] z-10 shadow-sm shadow-[#0E3975]/50"
                         transition={{ type: 'spring', stiffness: 350, damping: 25 }}
                       />
                     )}
@@ -250,12 +250,12 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
               })}
             </nav>
 
-            {/* Desktop Right Actions: Partner With Us & Donate */}
-            <div className="hidden md:flex items-center gap-2.5">
+            {/* Tablet & Desktop Right Actions: Partner With Us & Donate */}
+            <div className="hidden md:flex items-center gap-2 lg:gap-2.5 shrink-0">
               <button
                 onClick={() => handleNavClick('partner')}
                 className={cn(
-                  'px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer border',
+                  'whitespace-nowrap px-3.5 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm font-semibold rounded-full transition-all duration-300 cursor-pointer border shrink-0',
                   activePage === 'partner'
                     ? 'bg-[#0E3975] text-white border-[#0E3975] ring-2 ring-[#0E3975]/30 shadow-sm'
                     : 'bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border-[#0E3975]/20'
@@ -267,18 +267,27 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                 href={DONATE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2 text-sm font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm hover:shadow-md transition-all duration-300 inline-flex items-center gap-1.5"
+                className="whitespace-nowrap px-3.5 lg:px-5 py-1.5 lg:py-2 text-[13px] lg:text-sm font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm hover:shadow-md transition-all duration-300 inline-flex items-center gap-1.5 shrink-0"
               >
                 <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span>Donate</span>
               </a>
             </div>
 
-            {/* Mobile hamburger menu trigger */}
-            <div className="md:hidden flex items-center">
+            {/* Mobile & Small-Tablet Actions: Quick Donate + Hamburger */}
+            <div className="md:hidden flex items-center gap-2 shrink-0">
+              <a
+                href={DONATE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap px-3.5 py-2 text-xs font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm transition-all duration-300 inline-flex items-center gap-1.5"
+              >
+                <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
+                <span>Donate</span>
+              </a>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="text-[#0E3975] hover:text-[#082652] p-2.5 rounded-xl bg-[#EAF2FC]/60 hover:bg-[#EAF2FC] focus:outline-none transition-colors"
+                className="text-[#0E3975] hover:text-[#082652] p-2 rounded-xl bg-[#EAF2FC]/60 hover:bg-[#EAF2FC] focus:outline-none transition-colors"
                 aria-label="Toggle Menu"
               >
                 {isMobileMenuOpen ? (
@@ -300,9 +309,9 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="w-full max-w-[1200px] bg-white border border-neutral-100 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-[24px] pointer-events-auto overflow-hidden text-left"
+                className="w-full max-w-[1200px] bg-white border border-neutral-100 shadow-[0_20px_50px_rgba(0,0,0,0.12)] rounded-[24px] pointer-events-auto overflow-y-auto max-h-[calc(100vh-6rem)] text-left"
               >
-                <div className="max-w-7xl mx-auto px-6 sm:px-10 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+                <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-6 lg:py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 text-left">
                   {MEGA_MENUS.departments.map((item: any) => {
                     const Icon = item.icon;
                     return (
@@ -312,10 +321,10 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                           setHoveredMenu(null);
                           handleProgramItemClick(item);
                         }}
-                        className="group relative bg-[#FAF9F6] hover:bg-white border border-neutral-100 hover:border-[#0E3975]/30 rounded-[20px] p-6 transition-all duration-300 cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_35px_rgba(14,57,117,0.06)] flex flex-col justify-between min-h-[170px]"
+                        className="group relative bg-[#FAF9F6] hover:bg-white border border-neutral-100 hover:border-[#0E3975]/30 rounded-[20px] p-5 lg:p-6 transition-all duration-300 cursor-pointer shadow-[0_2px_10px_rgba(0,0,0,0.01)] hover:shadow-[0_12px_35px_rgba(14,57,117,0.06)] flex flex-col justify-between min-h-[155px] lg:min-h-[170px]"
                       >
                         <div>
-                          <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] group-hover:bg-[#0E3975] group-hover:text-white rounded-xl w-fit mb-4 transition-all duration-300">
+                          <div className="p-2.5 bg-[#EAF2FC] text-[#0E3975] group-hover:bg-[#0E3975] group-hover:text-white rounded-xl w-fit mb-3 lg:mb-4 transition-all duration-300">
                             <Icon className="w-4 h-4" />
                           </div>
                           <h4 className="text-sm font-semibold text-[#0E3975] group-hover:text-[#082652] transition-colors duration-300 font-sans">
@@ -326,7 +335,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
                           </p>
                         </div>
                         
-                        <div className="flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider text-[#0E3975] opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 mt-4 uppercase">
+                        <div className="flex items-center gap-1 text-[10px] font-mono font-bold tracking-wider text-[#0E3975] opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:translate-y-1 lg:group-hover:translate-y-0 transition-all duration-300 mt-4 uppercase">
                           <span>Explore Ministry</span>
                           <ChevronRight className="w-3 h-3" />
                         </div>
@@ -340,7 +349,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
         </AnimatePresence>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile & Small-Tablet Navigation Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
@@ -348,7 +357,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-x-4 top-20 z-40 md:hidden bg-white border border-neutral-200/80 rounded-3xl shadow-2xl overflow-y-auto max-h-[82vh] backdrop-blur-xl"
+            className="fixed inset-x-4 sm:left-auto sm:right-6 sm:w-[380px] top-20 z-40 md:hidden bg-white border border-neutral-200/80 rounded-3xl shadow-2xl overflow-y-auto max-h-[82vh] backdrop-blur-xl"
           >
             <div className="px-5 pt-5 pb-6 space-y-3 text-left">
               {NAV_ITEMS.map((item) => {
