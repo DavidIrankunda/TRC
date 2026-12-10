@@ -5,7 +5,7 @@ import {
   BookOpen, Heart, Shield, Flame, HeartHandshake, Sprout, Compass, ShieldCheck,
   Landmark, ArrowRight, Target
 } from 'lucide-react';
-import { DONATE_URL } from '@/lib/constants';
+import { useDonateModal } from '@/components/DonateContext';
 
 interface MinistryItem {
   name: string;
@@ -89,6 +89,7 @@ interface AboutPageProps {
 }
 
 export default function AboutPage({ onMinistryClick }: AboutPageProps = {}) {
+  const { openDonateModal } = useDonateModal();
   const handleMinistryClick = (route: string) => {
     if (onMinistryClick) {
       onMinistryClick(route);
@@ -118,15 +119,14 @@ export default function AboutPage({ onMinistryClick }: AboutPageProps = {}) {
                 TRC is a community-based Christian organization operating in Rwanda, Africa.
               </p>
               <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-                <a
-                  href={DONATE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-sm font-semibold px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
+                <button
+                  type="button"
+                  onClick={openDonateModal}
+                  className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-sm font-semibold px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
                 >
                   <Heart className="w-4 h-4 fill-white shrink-0" />
                   <span>Donate Now</span>
-                </a>
+                </button>
                 <a
                   href="#main-ministries"
                   className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border border-[#0E3975]/20 text-sm font-semibold px-6 py-3 rounded-full transition-all duration-300"

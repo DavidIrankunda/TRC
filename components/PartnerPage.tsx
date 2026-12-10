@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   Heart, CheckCircle, Send, Users, BookOpen, Landmark, Activity, AlertCircle, ExternalLink, ArrowRight
 } from 'lucide-react';
-import { DONATE_URL } from '@/lib/constants';
+import { useDonateModal } from '@/components/DonateContext';
 
 const PARTNERSHIP_AREAS = [
   {
@@ -36,6 +36,7 @@ const PARTNERSHIP_AREAS = [
 ];
 
 export default function PartnerPage() {
+  const { openDonateModal } = useDonateModal();
   const [formData, setFormData] = useState({
     fullName: '',
     organization: '',
@@ -79,7 +80,7 @@ export default function PartnerPage() {
     const finalSupportType = formData.supportType === 'Other' ? `Other: ${formData.supportTypeOther}` : formData.supportType;
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/info@trcmin.org.rw", {
+      const response = await fetch("https://formsubmit.co/ajax/trcafrica2026@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -136,16 +137,14 @@ export default function PartnerPage() {
             Join us in restoring lives, strengthening families and transforming communities.
           </p>
           <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={DONATE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF2FC] text-[#0E3975] font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm shadow-lg transition-all duration-300"
+            <button
+              type="button"
+              onClick={openDonateModal}
+              className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF2FC] text-[#0E3975] font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm shadow-lg transition-all duration-300 cursor-pointer"
             >
               <Heart className="w-4 h-4 fill-[#0E3975] shrink-0" />
               <span>Donate Online</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-75 shrink-0" />
-            </a>
+            </button>
             <a
               href="#partner-form-section"
               className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-6 py-3.5 rounded-full text-xs sm:text-sm transition-all duration-300"
@@ -171,16 +170,14 @@ export default function PartnerPage() {
             Your partnership helps us expand discipleship, education, economic empowerment and community transformation initiatives across all four ministries.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={DONATE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all duration-300"
+            <button
+              type="button"
+              onClick={openDonateModal}
+              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm shadow-md transition-all duration-300 cursor-pointer"
             >
               <Heart className="w-4 h-4 fill-white shrink-0" />
               <span>Give Directly Online</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
-            </a>
+            </button>
           </div>
         </section>
 
@@ -311,16 +308,14 @@ export default function PartnerPage() {
                 Make a secure one-time or recurring gift through our online giving portal.
               </p>
             </div>
-            <a
-              href={DONATE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-bold px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 shrink-0"
+            <button
+              type="button"
+              onClick={openDonateModal}
+              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-bold px-6 py-3 rounded-full shadow-sm hover:shadow-md transition-all duration-300 shrink-0 cursor-pointer"
             >
               <Heart className="w-3.5 h-3.5 fill-white shrink-0" />
               <span>Donate Now</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
-            </a>
+            </button>
           </div>
 
           <AnimatePresence mode="wait">

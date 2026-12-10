@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css'; // Global styles
+import { DonateProvider } from '@/components/DonateContext';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -64,7 +65,7 @@ const jsonLd = {
   "alternateName": "TRC",
   "url": "https://thereturncelebration.org",
   "logo": "https://res.cloudinary.com/dodxlcehh/image/upload/v1788986102/tcmLogo_jx5fqb.png",
-  "email": "info@trcmin.org.rw",
+  "email": "trcafrica2026@gmail.com",
   "description": "The Return Celebration exists to restore people to God's agenda through discipleship, education, economic empowerment and healthy living.",
   "slogan": "Because Every Return Deserves A Celebration",
   "department": [
@@ -101,7 +102,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         />
       </head>
       <body suppressHydrationWarning className="bg-[#F0EBE5] text-charcoal font-sans antialiased overflow-x-hidden selection:bg-primary/20 selection:text-primary">
-        {children}
+        <DonateProvider>{children}</DonateProvider>
       </body>
     </html>
   );

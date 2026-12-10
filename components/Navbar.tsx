@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Menu, X, ChevronRight, ChevronDown, Compass, Shield, BookOpen, Landmark, Heart } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
-import { DONATE_URL } from '@/lib/constants';
+import { useDonateModal } from '@/components/DonateContext';
 
 interface NavbarProps {
   activePage: string;
@@ -55,6 +55,7 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
   const [expandedMobileItem, setExpandedMobileItem] = useState<string | null>('departments');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [scrollTarget, setScrollTarget] = useState<{ id: string; block: ScrollIntoViewOptions['block'] } | null>(null);
+  const { openDonateModal } = useDonateModal();
 
   // Monitor Scroll Progress & Sticky Layout Navbar
   useEffect(() => {
@@ -263,28 +264,32 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
               >
                 Partner With Us
               </button>
-              <a
-                href={DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="whitespace-nowrap px-3.5 lg:px-5 py-1.5 lg:py-2 text-[13px] lg:text-sm font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm hover:shadow-md transition-all duration-300 inline-flex items-center gap-1.5 shrink-0"
+              <button
+                type="button"
+                onClick={() => {
+                  setHoveredMenu(null);
+                  openDonateModal();
+                }}
+                className="whitespace-nowrap px-3.5 lg:px-5 py-1.5 lg:py-2 text-[13px] lg:text-sm font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm hover:shadow-md transition-all duration-300 inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span>Donate</span>
-              </a>
+              </button>
             </div>
 
             {/* Mobile & Small-Tablet Actions: Quick Donate + Hamburger */}
             <div className="md:hidden flex items-center gap-2 shrink-0">
-              <a
-                href={DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="whitespace-nowrap px-3.5 py-2 text-xs font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm transition-all duration-300 inline-flex items-center gap-1.5"
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  openDonateModal();
+                }}
+                className="whitespace-nowrap px-3.5 py-2 text-xs font-semibold rounded-full bg-[#0E3975] hover:bg-[#082652] text-white shadow-sm transition-all duration-300 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Heart className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span>Donate</span>
-              </a>
+              </button>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="text-[#0E3975] hover:text-[#082652] p-2 rounded-xl bg-[#EAF2FC]/60 hover:bg-[#EAF2FC] focus:outline-none transition-colors"
@@ -427,16 +432,17 @@ export default function Navbar({ activePage, setActivePage, onPartnerClick }: Na
 
               {/* Mobile Drawer Donate & Partner CTAs */}
               <div className="pt-3 mt-2 border-t border-neutral-100 grid grid-cols-1 gap-2.5">
-                <a
-                  href={DONATE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-full py-3.5 px-4 rounded-xl text-center text-sm font-bold bg-[#0E3975] hover:bg-[#082652] text-white transition-all shadow-sm inline-flex items-center justify-center gap-2"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    openDonateModal();
+                  }}
+                  className="w-full py-3.5 px-4 rounded-xl text-center text-sm font-bold bg-[#0E3975] hover:bg-[#082652] text-white transition-all shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Heart className="w-4 h-4 fill-current shrink-0" />
                   <span>Donate Now</span>
-                </a>
+                </button>
                 <button
                   onClick={() => handleNavClick('partner')}
                   className={cn(

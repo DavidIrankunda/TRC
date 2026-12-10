@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { Mail, MapPin, Heart, ArrowUp, ChevronRight, Quote } from 'lucide-react';
-import { DONATE_URL } from '@/lib/constants';
+import { useDonateModal } from '@/components/DonateContext';
 
 interface FooterProps {
   onLinkClick: (page: string) => void;
@@ -10,6 +10,7 @@ interface FooterProps {
 }
 
 export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
+  const { openDonateModal } = useDonateModal();
   
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -124,26 +125,25 @@ export default function Footer({ onLinkClick, onPartnerClick }: FooterProps) {
             <ul className="space-y-3.5 text-xs sm:text-sm font-light text-left text-[#475569]">
               <li className="flex gap-2.5 text-left items-start">
                 <MapPin className="w-4 h-4 text-[#0E3975] flex-shrink-0 mt-0.5" />
-                <span className="leading-snug">796 Vernon rd Greenville pa 16125</span>
+                <span className="leading-snug">Ondangwa Outlying, Namibia</span>
               </li>
               <li className="flex gap-2.5 text-left items-start">
                 <Mail className="w-4 h-4 text-[#0E3975] flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-1">
-                  <a href="mailto:info@trcmin.org.rw" className="hover:text-[#0E3975] hover:underline">info@trcmin.org.rw</a>
+                  <a href="mailto:trcafrica2026@gmail.com" className="hover:text-[#0E3975] hover:underline">trcafrica2026@gmail.com</a>
                 </div>
               </li>
             </ul>
 
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
-              <a
-                href={DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
+              <button
+                type="button"
+                onClick={openDonateModal}
+                className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
               >
                 <Heart className="w-3.5 h-3.5 fill-white shrink-0" />
                 <span>Donate Now</span>
-              </a>
+              </button>
               <button
                 onClick={onPartnerClick}
                 className="inline-flex items-center gap-2 bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border border-[#0E3975]/20 text-xs font-semibold px-5 py-2.5 rounded-full transition-all duration-300 cursor-pointer"

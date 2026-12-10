@@ -19,7 +19,7 @@ import PartnerPage from '@/components/PartnerPage';
 // Additional Components
 import HomeGallery from '@/components/HomeGallery';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { DONATE_URL } from '@/lib/constants';
+import { useDonateModal } from '@/components/DonateContext';
 
 const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
   'Education Development Ministry': [
@@ -53,6 +53,7 @@ const DEPARTMENT_PROGRAMS_MAP: Record<string, string[]> = {
 };
 
 export default function Home() {
+  const { openDonateModal } = useDonateModal();
   const [activePage, setActivePage] = useState('about');
   const [isPartnerModalOpen, setIsPartnerModalOpen] = useState(false);
   const [pledgeData, setPledgeData] = useState({
@@ -120,7 +121,7 @@ export default function Home() {
     setPledgeStatus('pledging');
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/info@trcmin.org.rw", {
+      const response = await fetch("https://formsubmit.co/ajax/trcafrica2026@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -492,15 +493,17 @@ export default function Home() {
                         )}
                       </button>
 
-                      <a
-                        href={DONATE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border border-[#0E3975]/20 font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 text-xs transition-all duration-300"
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsPartnerModalOpen(false);
+                          openDonateModal();
+                        }}
+                        className="w-full bg-[#EAF2FC] hover:bg-[#dce8f9] text-[#0E3975] border border-[#0E3975]/20 font-bold px-6 py-3 rounded-full flex items-center justify-center gap-2 text-xs transition-all duration-300 cursor-pointer"
                       >
                         <Heart className="w-3.5 h-3.5 fill-[#0E3975]" />
                         <span>Or Donate Directly Online</span>
-                      </a>
+                      </button>
                     </div>
                   </motion.form>
                 )}

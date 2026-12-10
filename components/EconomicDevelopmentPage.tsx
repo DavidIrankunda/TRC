@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
-import { BookOpen, HeartHandshake, Landmark, ShieldCheck, Heart, ExternalLink } from 'lucide-react';
-import { DONATE_URL } from '@/lib/constants';
+import { BookOpen, HeartHandshake, Landmark, ShieldCheck, Heart } from 'lucide-react';
+import { useDonateModal } from '@/components/DonateContext';
 
 interface BibleVerse {
   reference: string;
@@ -61,6 +61,7 @@ const ECONOMIC_PROGRAMS: ProgramItem[] = [
 ];
 
 export default function EconomicDevelopmentPage() {
+  const { openDonateModal } = useDonateModal();
   return (
     <div className="bg-[#F0EBE5] min-h-screen pb-20 space-y-16 text-left font-sans">
       
@@ -211,16 +212,14 @@ export default function EconomicDevelopmentPage() {
             Through economic empowerment, TRC helps families and communities move from poverty and dependency toward productivity, self-reliance, and responsibility.
           </p>
           <div className="pt-2">
-            <a
-              href={DONATE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs sm:text-sm font-bold px-7 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300"
+            <button
+              type="button"
+              onClick={openDonateModal}
+              className="inline-flex items-center gap-2 bg-[#0E3975] hover:bg-[#082652] text-white text-xs sm:text-sm font-bold px-7 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
             >
               <Heart className="w-4 h-4 fill-white shrink-0" />
               <span>Donate to Support This Ministry</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
-            </a>
+            </button>
           </div>
         </section>
 

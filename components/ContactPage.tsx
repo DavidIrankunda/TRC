@@ -3,11 +3,12 @@
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  Mail, CheckCircle, Send, Briefcase, AlertCircle, Quote, Phone, Heart, ExternalLink
+  Mail, CheckCircle, Send, Briefcase, AlertCircle, Quote, Phone, Heart
 } from 'lucide-react';
-import { DONATE_URL } from '@/lib/constants';
+import { useDonateModal } from '@/components/DonateContext';
 
 export default function ContactPage() {
+  const { openDonateModal } = useDonateModal();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -39,7 +40,7 @@ export default function ContactPage() {
     setSubmitStatus('submitting');
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/info@trcmin.org.rw", {
+      const response = await fetch("https://formsubmit.co/ajax/trcafrica2026@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -128,8 +129,8 @@ export default function ContactPage() {
                   <div>
                     <h4 className="text-xs uppercase tracking-widest text-[#64748B] font-mono font-bold">Official Email</h4>
                     <p className="text-[#1E293B] text-sm font-medium mt-1">
-                      <a href="mailto:info@trcmin.org.rw" className="hover:text-[#0E3975] hover:underline">
-                        info@trcmin.org.rw
+                      <a href="mailto:trcafrica2026@gmail.com" className="hover:text-[#0E3975] hover:underline">
+                        trcafrica2026@gmail.com
                       </a>
                     </p>
                   </div>
@@ -161,16 +162,14 @@ export default function ContactPage() {
                 We welcome churches, organizations, and individuals into strategic partnership to expand discipleship, education, economic empowerment, and health programs.
               </p>
               <div className="pt-1">
-                <a
-                  href={DONATE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF2FC] text-[#0E3975] text-xs font-bold px-6 py-3 rounded-full shadow-sm transition-all duration-300"
+                <button
+                  type="button"
+                  onClick={openDonateModal}
+                  className="inline-flex items-center gap-2 bg-white hover:bg-[#EAF2FC] text-[#0E3975] text-xs font-bold px-6 py-3 rounded-full shadow-sm transition-all duration-300 cursor-pointer"
                 >
                   <Heart className="w-3.5 h-3.5 fill-[#0E3975] shrink-0" />
                   <span>Donate Now</span>
-                  <ExternalLink className="w-3.5 h-3.5 opacity-75 shrink-0" />
-                </a>
+                </button>
               </div>
             </div>
 
