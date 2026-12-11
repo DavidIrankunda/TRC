@@ -3,7 +3,7 @@
 import { motion } from 'motion/react';
 import { 
   BookOpen, Heart, Shield, Flame, HeartHandshake, Sprout, Compass, ShieldCheck,
-  Landmark, ArrowRight, Target
+  Landmark, ArrowRight, Target, Users, Droplets, Sun
 } from 'lucide-react';
 import { useDonateModal } from '@/components/DonateContext';
 
@@ -41,46 +41,102 @@ const MAIN_MINISTRIES: MinistryItem[] = [
   }
 ];
 
-const CORE_VALUES = [
+interface FaithArticle {
+  number: number;
+  title: string;
+  body: string;
+  scriptures: string;
+  icon: typeof BookOpen;
+  fullWidth?: boolean;
+  pillars?: {
+    title: string;
+    desc: string;
+    icon: typeof BookOpen;
+  }[];
+  closing?: string;
+}
+
+const STATEMENT_OF_FAITH: FaithArticle[] = [
   {
-    title: 'Faith',
-    desc: 'Rooted in biblical truth and unwavering trust in God’s promises for every individual. ',
-    icon: Flame
+    number: 1,
+    title: 'The Holy Bible',
+    body: 'We believe that the Holy Bible, consisting of the Old and New Testaments, is the inspired Word of God. We believe that God’s Word contains the truth necessary to guide humanity into His purposes and that all our teachings, decisions, and activities must remain rooted in Scripture.',
+    scriptures: '2 Timothy 3:16–17; Psalm 119:105; John 17:17.',
+    icon: BookOpen,
+    fullWidth: true
   },
   {
-    title: 'Love',
-    desc: 'Reflecting the unconditional love, warmth, and grace of Jesus Christ to all people.',
-    icon: Heart
-  },
-  {
-    title: 'Integrity',
-    desc: 'Walking in absolute honesty, transparency, and moral uprightness in every action.',
-    icon: ShieldCheck
-  },
-  {
-    title: 'Compassion',
-    desc: 'Extending practical care, kindness, and support to the vulnerable and hurting.',
-    icon: HeartHandshake
-  },
-  {
-    title: 'Servant Leadership',
-    desc: 'Leading by example with humility, dedication, and a heart committed to serving others. ',
-    icon: Compass
-  },
-  {
-    title: 'Biblical Truth',
-    desc: 'Grounded firmly on the Holy Scriptures as our unshakeable divine guide and standard.',
-    icon: BookOpen
-  },
-  {
-    title: 'Stewardship',
-    desc: 'Faithfully and transparently managing God’s resources with wisdom and accountability.',
+    number: 2,
+    title: 'God the Creator and the Trinity',
+    body: 'We believe in one eternal, living, and sovereign God, who exists eternally in three Persons: God the Father, God the Son, and God the Holy Spirit. We believe that God is the Creator of heaven and earth and that all creation exists for His glory.',
+    scriptures: 'Genesis 1:1; Matthew 28:19; 2 Corinthians 13:14.',
     icon: Shield
   },
   {
-    title: 'Transformation',
-    desc: 'Cultivating holistic spiritual, personal, and community growth that glorifies God.',
-    icon: Sprout
+    number: 3,
+    title: 'Humanity Created in the Image of God',
+    body: 'We believe that God created humanity in His own image and likeness, male and female. We believe that human life is sacred and that every individual deserves love, respect, compassion, and an opportunity to fulfil God’s purpose.',
+    scriptures: 'Genesis 1:26–27; Psalm 139:13–16.',
+    icon: Users
+  },
+  {
+    number: 4,
+    title: 'Personal Relationship with God',
+    body: 'We believe that God desires a personal relationship with humanity. Every believer is called to develop a life of prayer, worship, and study of the Bible in order to know and experience the love of God personally.',
+    scriptures: 'John 14:6; James 4:8; 1 John 1:3.',
+    icon: Heart
+  },
+  {
+    number: 5,
+    title: 'Fellowship, Love and Unity',
+    body: 'We believe that God created humanity for relationship and fellowship. We believe that believers are called to love one another, live in peace, bear one another’s burdens, forgive, serve, and work together as one body in Christ. We reject division, hatred, selfishness, and discrimination, and uphold the biblical values of love, humility, reconciliation, and mutual responsibility.',
+    scriptures: 'John 13:34–35; Acts 2:42–47; Ephesians 4:3–6.',
+    icon: HeartHandshake
+  },
+  {
+    number: 6,
+    title: 'Water Baptism',
+    body: 'We believe in water baptism by full immersion as a biblical act of obedience and public declaration of faith in Jesus Christ. Baptism symbolizes identification with Christ in His death, burial, and resurrection and the believer’s commitment to a new life in Him.',
+    scriptures: 'Matthew 28:19; Acts 2:38; Romans 6:3–4.',
+    icon: Droplets
+  },
+  {
+    number: 7,
+    title: 'Eternal Life and the Return of Christ',
+    body: 'We believe in eternal life through Jesus Christ, the resurrection of the dead, the final judgment, and the eternal destiny of humanity. We believe that Jesus Christ will return as promised and that those who belong to Him will live eternally in the presence of God.',
+    scriptures: 'John 3:16; John 11:25–26; 1 Thessalonians 4:16–17; Revelation 21:1–4.',
+    icon: Sun
+  },
+  {
+    number: 8,
+    title: 'Holistic Human and Community Development',
+    body: 'We believe that genuine transformation must address the whole person because humanity is created by God with physical, economic, spiritual, and educational needs and responsibilities. Inspired by God’s original design in Genesis 1–3, we are committed to promoting:',
+    pillars: [
+      {
+        title: 'Physical Development',
+        desc: 'Caring for health, nutrition, food security, clean water, sanitation, and the well-being of vulnerable people.',
+        icon: ShieldCheck
+      },
+      {
+        title: 'Economic Development',
+        desc: 'Promoting responsible stewardship, financial literacy, savings, entrepreneurship, productive work, and economic empowerment.',
+        icon: Landmark
+      },
+      {
+        title: 'Spiritual Development',
+        desc: 'Leading people into the knowledge of God through biblical teaching, prayer, worship, discipleship, and fellowship.',
+        icon: Flame
+      },
+      {
+        title: 'Educational Development',
+        desc: 'Promoting knowledge, wisdom, quality education, character formation, and life skills.',
+        icon: BookOpen
+      }
+    ],
+    closing: 'We believe that these four areas are interconnected and must be pursued together to build healthy individuals and stronger communities.',
+    scriptures: 'Genesis 1:28–30; Genesis 2:8–15; Proverbs 1:7; Matthew 22:37–39.',
+    icon: Sprout,
+    fullWidth: true
   }
 ];
 
@@ -264,44 +320,98 @@ export default function AboutPage({ onMinistryClick }: AboutPageProps = {}) {
         </div>
       </section>
 
-      {/* Core Values */}
-      <section className="py-24 bg-white" id="core-values">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Statement of Faith */}
+      <section className="py-24 bg-white scroll-mt-24" id="statement-of-faith">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold block mb-2 bg-[#EAF2FC] px-4 py-1 rounded-full w-fit mx-auto border border-[#0E3975]/15">
-              Guiding Principles
+          <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
+            <span className="text-[#0E3975] font-mono text-xs uppercase tracking-widest font-bold inline-block bg-[#EAF2FC] px-4 py-1.5 rounded-full border border-[#0E3975]/15">
+              Biblical Convictions
             </span>
-            <h2 className="text-3xl font-display font-bold text-[#0E3975]">Our Core Values</h2>
-            <p className="text-xs sm:text-sm text-[#64748B] font-light mt-2 leading-relaxed">
-              Eight foundational values that shape our character, decisions, and community outreach.
-            </p>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#0E3975]">
+              Statement of Faith
+            </h2>
+            <div className="bg-[#EAF2FC]/70 border border-[#0E3975]/15 rounded-2xl p-5 sm:p-6 text-left sm:text-center space-y-2.5">
+              <p className="text-xs sm:text-sm font-semibold text-[#0E3975]">
+                Our Vision: Building communities that stand firmly on the truth of the Word of God.
+              </p>
+              <p className="text-xs sm:text-sm text-[#475569] font-light leading-relaxed font-sans">
+                The Return Celebration (TRC) is founded upon the conviction that God&apos;s Word is the ultimate authority for faith, life, ministry, and community transformation. This Statement of Faith expresses the biblical truths we believe, teach, and uphold as an organization.
+              </p>
+            </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CORE_VALUES.map((value, idx) => {
-              const Icon = value.icon;
+          <div className="grid md:grid-cols-2 gap-6">
+            {STATEMENT_OF_FAITH.map((article, idx) => {
+              const Icon = article.icon;
               return (
-                <motion.div
-                  key={value.title}
+                <motion.article
+                  key={article.number}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.05 }}
-                  className="bg-[#FAF9F6] border border-neutral-200/80 p-6 rounded-3xl shadow-sm hover:shadow-md hover:border-[#0E3975]/30 transition-all duration-300 flex flex-col justify-between text-left"
+                  transition={{ duration: 0.45, delay: idx * 0.04 }}
+                  className={`bg-[#FAF9F6] border border-neutral-200/80 p-6 sm:p-8 rounded-3xl shadow-sm hover:shadow-md hover:border-[#0E3975]/30 transition-all duration-300 flex flex-col justify-between text-left space-y-5 ${
+                    article.fullWidth ? 'md:col-span-2' : ''
+                  }`}
                 >
-                  <div className="space-y-3">
-                    <div className="p-3 rounded-2xl w-fit bg-[#EAF2FC] text-[#0E3975]">
-                      <Icon className="w-5 h-5" />
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <div className="p-3 rounded-2xl w-fit bg-[#EAF2FC] text-[#0E3975] shrink-0">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <h3 className="text-base sm:text-lg font-display font-bold text-[#0E3975] leading-snug">
+                          {article.number}. {article.title}
+                        </h3>
+                      </div>
+                      <span className="text-xs font-mono font-bold text-[#0E3975] bg-white border border-[#0E3975]/15 px-2.5 py-1 rounded-full shrink-0">
+                        0{article.number}
+                      </span>
                     </div>
-                    <div>
-                      <h3 className="text-base font-display font-bold text-[#0E3975]">{value.title}</h3>
-                      <p className="text-[#64748B] text-xs leading-relaxed font-light mt-1.5 font-sans">
-                        {value.desc}
+
+                    <p className="text-[#475569] text-xs sm:text-sm leading-relaxed font-light font-sans">
+                      {article.body}
+                    </p>
+
+                    {article.pillars && (
+                      <div className="grid sm:grid-cols-2 gap-3.5 pt-1">
+                        {article.pillars.map((pillar) => {
+                          const PillarIcon = pillar.icon;
+                          return (
+                            <div
+                              key={pillar.title}
+                              className="bg-white border border-neutral-200/80 rounded-2xl p-4 space-y-1.5"
+                            >
+                              <div className="flex items-center gap-2 text-[#0E3975]">
+                                <PillarIcon className="w-4 h-4 shrink-0" />
+                                <h4 className="text-xs sm:text-sm font-display font-bold text-[#0E3975]">
+                                  {pillar.title}
+                                </h4>
+                              </div>
+                              <p className="text-xs text-[#475569] font-light leading-relaxed font-sans">
+                                {pillar.desc}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {article.closing && (
+                      <p className="text-[#0E3975] text-xs sm:text-sm font-medium leading-relaxed font-sans pt-1">
+                        {article.closing}
                       </p>
-                    </div>
+                    )}
                   </div>
-                </motion.div>
+
+                  <div className="pt-3 border-t border-neutral-200/70 flex items-start gap-2 text-[#0E3975]">
+                    <BookOpen className="w-3.5 h-3.5 shrink-0 mt-0.5 opacity-80" />
+                    <span className="text-xs font-mono font-semibold leading-relaxed">
+                      {article.scriptures}
+                    </span>
+                  </div>
+                </motion.article>
               );
             })}
           </div>
